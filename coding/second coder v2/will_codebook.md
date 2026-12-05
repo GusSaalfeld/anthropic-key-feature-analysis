@@ -29,6 +29,12 @@ Used for theme 6 (stance expressing forecasts, plans and suppositions): the shar
   - *Would have* tied to a real past time reports a past view or disposition: "two years ago, I [[would]] have
     recommended..." is D. *Would* with *otherwise* or an unreal *if* imagines a case: "questions we [[would]]n't
     otherwise be able to answer" is S.
+  - Research questions: *would* in a clause introduced by a study verb reporting a study that was done, in any
+    tense ("we wanted to know / tested / studied / asked / investigate / to see whether-how..."), is D, whatever the
+    subject and whether or not the answer is shown. Planned or hoped-for studies ("we will test whether X
+    [[would]]...") stay S. Exception: survey or interview questions that ask respondents to forecast or imagine
+    ("asked when they thought AI [[would]]...", "asked how they [[would]] respond if...") are S: the stance is the
+    respondents'.
   - If both fit, or neither does, code ? with a note.
 
 *Version 1 → 2:* P, I and H → S. D, R and X unchanged. The S vs D test was rewritten on 2026-12-03, before any
@@ -39,4 +45,6 @@ replaced where they resembled sheet items. These change the version 1 boundaries
 *Version 2.1 → 2.2 (2026-12-05, the author's decision, AFTER the test on rows 75-124):* quotations opening earlier
 (closing-mark rule), tokenisation, text-as-subject *we hope this will show* (D), *would have* with a real past time
 (D) vs *otherwise* (S). They come from the reconciliation (will_reconciliation.csv) and do not change the
-reported agreement.
+reported agreement. Added the same day, from the recomputation of the shares: the research-question rule (restoring
+version 1's rule with a line-only, tense-neutral test) and its exception for respondents' forecasts. It moves two
+final codes to D: id 34 (`pilot_differences.csv`) and id 88 (`final_code_changes.csv`).

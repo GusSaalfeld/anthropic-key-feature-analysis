@@ -207,15 +207,17 @@ reporting others' words.
 - The article has more first person than its own paper (17/20).
 **Check by reading:** "AI" is tagged as a proper noun, and *write* is often code. The direction holds without them
 (`review_sensitivity.txt`).
-**Who "we" is** (100 first-person pronouns coded, `coding/will_we/will_we_summary.txt`; Claude's version 1 codes.
-Second-coded by the author by hand under we codebook 2.3: 23/23 agree on held-out rows, 48/48 on the development rows):
-- 48% the authors or research team, 32% Anthropic as an organisation: 80% first-hand [67-90%; survey package,
-  clustered by article].
-- 7% inclusive, 8% quoted, 5% "US" mistagged.
-- Press releases (50 coded): 68% of their *we* is quoted [53-81%] and 14% the writer's or institution's own voice
-  [6-27%]. So the contrast is coded on both sides: first-hand *we* in Anthropic, quoted *we* in press releases.
-- The author's second coding agrees with Claude's codes, which supports the theme and its nuance: a third of the
-  voice is corporate. To do: recompute the shares from the reconciled codes under codebook 2.4.
+**Who "we" is** (100 first-person pronouns coded; final codes under we codebook 2.4, `coding/will_we/codes_final.txt`:
+75 rows coded by both - the author by hand - and agreed or reconciled, the rest Claude's; second coding 23/23 on
+held-out rows, 48/48 on the development rows; intervals from the survey package, clustered by article,
+`coding_intervals_R.txt`):
+- 81% first-hand: the authors, their team or Anthropic [68-91%].
+- 10% quoted, 4% inclusive, 5% not first person ("US" mistagged).
+- Press releases (50 coded): 74% of their *we* is quoted [59-86%] and 8% the writer's or institution's own voice
+  [2-19%]. So the contrast is coded on both sides: first-hand *we* in Anthropic, quoted *we* in press releases.
+- Claude's version 1 codes split first-hand *we* into the authors (48%) and Anthropic as an organisation (32%). The
+  second coding merged the two, so that split is Claude's alone and unverified: report "a third of the voice is
+  corporate" only as such, or not at all.
 **Checks:** none flagged.
 
 ## 2. Conversational involvement
@@ -405,19 +407,23 @@ recommendation to "minimise expressions of authorial stance", Anthropic is unlik
 - prediction modals vs press releases: L (+0.47 at equal length);
 - present tense: T, H, and it did not replicate in the chapter comparison;
 - *be* vs students: L, H.
-**What the prediction modals do** (150 coded, `coding/will_we/will_we_summary.txt`; Claude's version 1 codes.
-Second-coded by the author by hand under will codebook 2.1: kappa 0.73 [0.53, 0.89] on 50 held-out rows; the
-shares below still use the version 1 codes and are to be recomputed under codebook 2.2 with the reconciled codes;
-intervals from the survey package, clustered by article (coding_intervals_R.txt),
-because up to 7 of the 100 Anthropic tokens come from one article):
-- Description of what a system or process does is the largest single use: 30% [19-44%].
-- 57% [45-68%] express the writer's stance: hypothetical reasoning 29% (mostly *would*), prediction 18%,
-  intention 10%. About half of the stance uses (29 of 57) are hypothetical.
-- 11% are quoted.
-- In the press releases, 52% are quotations and 32% [19-47%] the writer's stance.
-- Stance uses per 1,000 words: Anthropic about 3.3 times the press releases [2.1-5.2].
-- If confirmed, "predictive" is too narrow: about half the stance is *hypothetical*. A possible name is
-  "Hypothetical and predictive, not prescriptive, stance". Decide after the second coding.
+**What the prediction modals do** (150 coded; final codes under will codebook 2.2, `coding/will_we/codes_final.txt`:
+120 rows coded by both - the author by hand - and agreed or reconciled, 30 Claude's alone; one row (id 88) moved
+to description by the research-question rule added afterwards; second coding kappa 0.73
+[0.53, 0.89] on 50 held-out rows; intervals from the survey package, clustered by article
+(`coding_intervals_R.txt`), because up to 7 of the 100 Anthropic tokens come from one article):
+- Description of what a system or process does is the largest use: 51% [39-63%].
+- 42% [31-54%] express the writer's stance: forecasts, plans and suppositions.
+- 5% are quoted.
+- In the press releases, 48% [34-63%] are the writer's stance and 44% [30-59%] quotations.
+- Stance uses per 1,000 words: Anthropic about **1.6 times** the press releases [1.1-2.4].
+- **Changed by the codebook, 2026-12-05.** Claude's version 1 codes gave 57% stance in Anthropic, 32% in press
+  releases and a ratio of 3.3 [2.1-5.2]. Two rules the second coding settled explain the change: hypothetical
+  *would* that sets a baseline, measure or method, and text-guiding *we'll*, are description (Anthropic's stance
+  share falls); indirect speech is coded by content, so a press release's paraphrase of a researcher's forecast is
+  stance, not a quotation (the press releases' stance share rises). The claim survives - more stance than press
+  releases per 1,000 words - but at about half the size. The split of stance into hypothetical, predictive and
+  intention uses is version 1 only (the short codebook merged them), so it is no longer reported.
 **Peer labs:** no feature is distinct from both.
 - Negation is above both (+1.05 / +0.49), but not without announcements.
 - **Prediction modals** (corrected after the second review):

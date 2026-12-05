@@ -67,7 +67,7 @@ optional_steps <- c(
     tar_target(excerpts, run("analysis/theme_excerpts.R", R("theme excerpts.md"), s_common, s_excerpts, per_text, key_features, data_files),
                format = "file")),
   if (CODED) list(
-    tar_target(codes, files("coding/will_we/*.csv", "coding/will_we/codes_claude.txt",
+    tar_target(codes, files("coding/will_we/*.csv", "coding/will_we/codes_claude.txt", "coding/will_we/codes_final.txt",
                             "coding/imperatives/imperatives_sample.csv", "coding/communication verbs coded sample.csv",
                             "coding/links/links_coded_by_claude.csv", "coding/second coder/*.csv"), format = "file", cue = ALWAYS),
     tar_target(coding_ci, run("analysis/coding_intervals.R", R("coding_intervals_R.txt"), codes, mat_out), format = "file"),

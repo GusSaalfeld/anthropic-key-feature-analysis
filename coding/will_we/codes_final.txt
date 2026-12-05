@@ -1,0 +1,302 @@
+# Final will/we codes for the reported shares (make_final_codes.py; will codebook 2.2, we codebook 2.4).
+# Format: id code source
+112 R pilot, both
+81 S pilot, both
+33 S pilot, both
+10 D pilot, both
+137 S pilot, both
+55 S pilot, both
+136 S pilot, both
+90 S pilot, both
+70 S pilot, both
+76 D pilot, both
+42 D pilot, both
+149 S pilot, both
+58 D pilot, both
+60 S pilot, both
+14 S pilot, both
+50 R pilot, both
+128 R pilot, both
+41 D pilot, both
+103 S pilot, both
+59 S pilot, both
+43 S pilot, both
+121 R pilot, both
+147 S pilot, both
+31 D pilot, both
+142 R pilot, both
+118 R pilot, both
+23 S pilot, both
+2 D pilot, both
+69 D pilot, both
+73 D pilot, both
+119 S pilot, both
+146 S pilot, both
+66 X pilot, both
+116 R pilot, both
+78 S pilot, both
+40 R pilot, both
+21 D pilot, resolved
+48 D pilot, resolved
+102 D pilot, both
+44 S pilot, both
+141 S pilot, both
+4 D pilot, both
+3 R pilot, both
+28 S pilot, both
+71 D pilot, both
+114 S pilot, both
+89 S pilot, both
+94 S pilot, both
+11 D pilot, both
+124 S pilot, both
+80 S pilot, both
+83 S pilot, both
+117 R pilot, both
+75 D pilot, both
+34 D pilot, resolved
+35 D pilot, both
+37 R pilot, both
+144 R pilot, both
+39 D pilot, both
+106 S pilot, both
+18 D pilot, resolved
+52 D pilot, both
+7 D pilot, both
+9 D pilot, both
+74 D pilot, both
+36 D pilot, both
+105 S pilot, both
+129 S pilot, both
+95 S pilot, both
+125 S pilot, both
+79 D pilot, both
+26 D pilot, both
+5 S pilot, both
+32 D pilot, both
+6 D both
+17 S both
+109 S both
+1 S both
+134 R both
+86 D reconciled
+104 R both
+30 D both
+100 D Claude only (second coder unsure)
+143 R both
+57 S both
+15 D Claude only (second coder unsure)
+85 D both
+67 D both
+108 S both
+93 D both
+27 S reconciled
+130 R both
+84 S both
+135 S both
+56 S both
+99 D both
+107 R both
+45 X both
+46 S reconciled
+111 D both
+68 D both
+150 S both
+132 S both
+72 S both
+96 D both
+131 R both
+87 D both
+51 D reconciled
+20 S both
+61 D both
+123 D both
+126 S both
+139 R reconciled
+88 D both, changed by rule
+120 S both
+133 R Claude only (second coder unsure)
+101 S both
+63 D reconciled
+110 R both
+8 S both
+138 R both
+29 R Claude only (second coder unsure)
+115 S reconciled
+24 S reconciled
+92 D Claude only
+65 D Claude only
+122 R Claude only
+47 S Claude only
+62 D Claude only
+22 S Claude only
+38 S Claude only
+64 S Claude only
+54 S Claude only
+53 S Claude only
+97 S Claude only
+77 D Claude only
+91 S Claude only
+13 S Claude only
+82 S Claude only
+16 S Claude only
+98 D Claude only
+140 D Claude only
+49 D Claude only
+127 R Claude only
+148 R Claude only
+12 D Claude only
+145 S Claude only
+25 S Claude only
+19 D Claude only
+113 R Claude only
+166 Q both
+269 X both
+230 Q reconciled
+187 N both
+229 F both
+202 F both
+209 F both
+239 F both
+251 Q both
+159 Q both
+190 F both
+151 F both
+281 Q both
+195 F both
+252 X both
+300 Q both
+216 F both
+232 F both
+262 Q both
+271 F both
+213 F both
+157 F both
+267 Q both
+244 F both
+265 Q both
+225 F both
+260 Q both
+274 Q both
+295 N reconciled
+243 F both
+172 F both
+240 F both
+198 F both
+222 F both
+191 F both
+264 Q both
+192 F both
+197 Q both
+234 F both
+285 Q both
+249 F both
+203 Q both
+292 Q both
+173 X both
+189 F both
+181 F both
+219 F both
+186 F both
+287 Q both
+180 F both
+206 N both
+196 F both
+215 N both
+266 Q both
+282 Q both
+217 F both
+299 Q both
+168 F both
+208 F both
+177 F both
+179 F both
+237 F both
+261 Q both
+224 F both
+220 F both
+276 F both
+279 Q both
+247 F both
+288 Q both
+263 N reconciled
+170 F both
+200 Q both
+165 F both
+296 N reconciled
+275 Q both
+201 F Claude only
+153 F Claude only
+259 X Claude only
+298 Q Claude only
+236 F Claude only
+169 F Claude only
+235 F Claude only
+291 X Claude only
+182 F Claude only
+207 F Claude only
+211 F Claude only
+277 Q Claude only
+256 N Claude only
+293 Q Claude only
+286 Q Claude only
+163 N Claude only
+210 F Claude only
+223 X Claude only
+278 Q Claude only
+253 Q Claude only
+226 X Claude only
+185 Q Claude only
+283 Q Claude only
+238 F Claude only
+183 F Claude only
+156 F Claude only
+188 F Claude only
+248 F Claude only
+228 F Claude only
+164 F Claude only
+258 Q Claude only
+294 N Claude only
+280 Q Claude only
+233 F Claude only
+268 Q Claude only
+154 F Claude only
+272 Q Claude only
+205 F Claude only
+161 F Claude only
+255 Q Claude only
+171 F Claude only
+194 F Claude only
+218 F Claude only
+254 Q Claude only
+155 F Claude only
+160 F Claude only
+231 F Claude only
+257 Q Claude only
+199 F Claude only
+184 F Claude only
+297 F Claude only
+176 Q Claude only
+158 F Claude only
+162 X Claude only
+227 F Claude only
+246 F Claude only
+250 F Claude only
+175 F Claude only
+204 F Claude only
+193 F Claude only
+270 F Claude only
+242 F Claude only
+212 F Claude only
+245 F Claude only
+214 F Claude only
+152 Q Claude only
+273 Q Claude only
+167 F Claude only
+289 Q Claude only
+284 Q Claude only
+290 Q Claude only
+241 Q Claude only
+178 F Claude only
+174 X Claude only
+221 F Claude only

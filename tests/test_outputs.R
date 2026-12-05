@@ -556,14 +556,14 @@ test_that("coded samples: counts, shares and the unclustered intervals in coding
     ci <- round(100 * binom.test(r[1], r[2])$conf.int)          # no clustering: the exact (Clopper-Pearson) interval
     expect_true(all(abs(r[4:5] - ci) <= 1), info = corp) }
   S <- read.csv("coding/will_we/will_we_sample.csv", stringsAsFactors = FALSE, fileEncoding = "UTF-8-BOM")
-  cl <- grep("^[0-9]+\\s", readLines("coding/will_we/codes_claude.txt", encoding = "UTF-8"), value = TRUE)
+  cl <- grep("^[0-9]+\\s", readLines("coding/will_we/codes_final.txt", encoding = "UTF-8"), value = TRUE)
   S$code <- sub("^[0-9]+\\s+(\\S+).*$", "\\1", cl)[match(S$id, as.integer(sub("\\s.*$", "", cl)))]
   expect_false(anyNA(S$code))
   for (corp in c("Anthropic", "SPR")) {
     w <- S[S$feature == "will" & S$corpus == corp, ]; r <- row_(paste("WILL -", corp), "writer's stance")
-    expect_equal(r[1:2], c(sum(w$code %in% c("P", "I", "H")), nrow(w)), info = corp)
-    w <- S[S$feature == "we" & S$corpus == corp, ]; r <- row_(paste("WE -", corp), "own voice (A+O)")
-    expect_equal(r[1:2], c(sum(w$code %in% c("A", "O")), nrow(w)), info = corp) }
+    expect_equal(r[1:2], c(sum(w$code == "S"), nrow(w)), info = corp)
+    w <- S[S$feature == "we" & S$corpus == corp, ]; r <- row_(paste("WE -", corp), "own voice (F)")
+    expect_equal(r[1:2], c(sum(w$code == "F"), nrow(w)), info = corp) }
 })
 
 test_that("draft themes.md: every hand-copied theme-table cell matches the generated theme tables.md", {

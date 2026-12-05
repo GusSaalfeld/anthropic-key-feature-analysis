@@ -2,7 +2,7 @@
 # Wilson code (2026-12-02). One method for every sample: a design-based proportion with its 95% interval by
 # svyciprop(method = "beta") (Korn & Graubard), with the ARTICLE as the cluster wherever the sample records it,
 # because tokens from one article are not independent.
-#   will/we        coding/will_we (sample + Claude's codes): clustered by article
+#   will/we        coding/will_we (sample + the final codes, codes_final.txt): clustered by article
 #   imperatives    coding/imperatives/imperatives_sample.csv: clustered by article
 #   comm. verbs    coding/communication verbs coded sample.csv: no article recorded, so tokens are independent
 #                  (equivalent to an exact binomial interval)
@@ -11,12 +11,14 @@
 # The ratio of stance uses (Anthropic / press releases, per 1,000 words) uses the delta method on the log scale,
 # with MAT's prediction-modal rates treated as fixed (as before). MAT's average rows are excluded from those rates
 # (summarise_will_we.py included them).
-# All codes are Claude's and unverified until the author's second coding.
+# will/we (2026-12-05): the final codes under will codebook 2.2 and we codebook 2.4 - agreed by both coders,
+# reconciled, or Claude's alone where only Claude coded (codes_final.txt, made by make_final_codes.py; each code's
+# source is recorded). Imperatives and communication verbs: Claude's version 1 codes.
 # Output: key feature results/coding_intervals_R.txt.  Run from the corpus root: Rscript analysis/coding_intervals.R
 
 suppressMessages(library(survey))
 P <- "coding"
-out <- c(sprintf("Coded shares with 95%% intervals (survey %s, svyciprop method \"beta\"; R %s.%s). Codes: Claude only, unverified.",
+out <- c(sprintf("Coded shares with 95%% intervals (survey %s, svyciprop method \"beta\"; R %s.%s). will/we: final codes (agreed, reconciled or Claude only); imperatives, communication verbs: Claude's codes.",
                  packageVersion("survey"), R.version$major, R.version$minor), "")
 say <- function(...) out <<- c(out, sprintf(...))
 
@@ -37,13 +39,12 @@ line <- function(lab, s) say("  %-46s %3d/%-3d %3.0f%% [%2.0f-%2.0f%%]", lab, s[
 
 # --- will / we ---------------------------------------------------------------------------------------------
 S <- read.csv(file.path(P, "will_we", "will_we_sample.csv"), fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE)
-cl <- readLines(file.path(P, "will_we", "codes_claude.txt"), encoding = "UTF-8")
-cl <- do.call(rbind, strsplit(trimws(cl[grepl("^[0-9]", cl)]), "[ \t]+"))
+cl <- readLines(file.path(P, "will_we", "codes_final.txt"), encoding = "UTF-8")
+cl <- do.call(rbind, lapply(strsplit(trimws(cl[grepl("^[0-9]", cl)]), "[ \t]+"), `[`, 1:2))   # id, code (then the source)
 S$code <- cl[match(S$id, as.integer(cl[, 1])), 2]
 stopifnot(!anyNA(S$code))
-NAMES <- c(P = "authorial prediction", I = "intention/commitment", H = "hypothetical reasoning", D = "description",
-           R = "reported/quoted", X = "tagging error", A = "authors/researchers (own voice)",
-           O = "the organisation", N = "inclusive/generic", Q = "quoted")
+NAMES <- c(S = "stance (forecast, plan, supposition)", D = "description", R = "reported/quoted", X = "not this feature",
+           F = "first-hand (authors, team, organisation)", N = "inclusive/generic", Q = "quoted")
 rate <- function(glob, drop) {
   st <- do.call(rbind, lapply(Sys.glob(glob), read.csv, check.names = FALSE))
   st <- st[!st$Filename %in% drop, ]                      # MAT's average row per folder
@@ -60,11 +61,11 @@ for (f in c("will", "we")) for (corp in c("Anthropic", "SPR")) {
       max(table(g$article)))
   for (c in names(sort(table(g$code), decreasing = TRUE))) line(sprintf("%s %s", c, NAMES[c]), share(g, c, "article"))
   if (f == "will") {
-    s <- share(g, c("P", "I", "H"), "article"); stance[[corp]] <- s
-    line("writer's stance (P+I+H)", s)
+    s <- share(g, "S", "article"); stance[[corp]] <- s
+    line("writer's stance (S)", s)
     say("    ~ %.2f stance uses per 1,000 words (prediction modals %.2f per 1,000)", R[corp] * s["p"], R[corp])
   } else {
-    line("own voice (A+O)", share(g, c("A", "O"), "article")); line("quoted (Q)", share(g, "Q", "article"))
+    line("own voice (F)", share(g, "F", "article")); line("quoted (Q)", share(g, "Q", "article"))
   }
 }
 a <- stance$Anthropic; s <- stance$SPR
