@@ -1,0 +1,68 @@
+theme,theme name,label,MAT,MFTE,note
+1,1. First-hand reporting,first-person pronouns,FPP1,PP1all,
+1,1. First-hand reporting,proper nouns,nn_proper,NNP,
+1,1. First-hand reporting,public verbs,[PUBV],,
+1,1. First-hand reporting,"activity verbs, % of verbs",,ACTshare,doing rather than saying
+2,2. Conversational involvement,contractions,[CONT],CONT,
+2,2. Conversational involvement,adverbs,RB,RB,
+2,2. Conversational involvement,clausal and,ANDC,,
+2,2. Conversational involvement,pro-verb do,[PROD],,
+2,2. Conversational involvement,pronoun it,PIT,PIT,
+2,2. Conversational involvement,stranded prepositions,[STPR],STPR,taggers count differently (per-text r 0.55)
+2,2. Conversational involvement,indefinite pronouns,INPR,QUPR,taggers count differently (r 0.24)
+2,2. Conversational involvement,wh-clauses,[WHCL],WHSC,
+2,2. Conversational involvement,omitted that,[THATD],THATD,
+2,2. Conversational involvement,private verbs,[PRIV],,
+2,2. Conversational involvement,demonstrative pronouns,DEMP,,
+2,2. Conversational involvement,imperatives,,VIMP,62% address the reader (100 coded)
+3,"3. Less nominal, more clausal wording",all nouns,nn_all_st,NN,
+3,"3. Less nominal, more clausal wording",prepositions,PIN,IN,
+3,"3. Less nominal, more clausal wording",attributive adjectives,JJ,JJAT,
+3,"3. Less nominal, more clausal wording",phrasal coordination,PHC,,
+3,"3. Less nominal, more clausal wording",nominalisations,NOMZ,NOMZall,MFTE: Biber's rule on MFTE's nouns
+3,"3. Less nominal, more clausal wording",finite verbs,,VBfinite,
+3,"3. Less nominal, more clausal wording",lexical verbs (Biber 2006 classes),,VBclass,
+3,"3. Less nominal, more clausal wording",activity verbs,,ACT,mostly verb density
+3,"3. Less nominal, more clausal wording",lexical density,,LDE,a summary measure
+4,4. Varied vocabulary in short words,lexical diversity (TTR),TTR,,"MAT's TTR: different words in the first 400 (texts of 400+ words); MATTR400 check, not tagger output, in key_features.txt"
+4,4. Varied vocabulary in short words,word length,AWL,AWL,
+5,"5. No ""scientific style""",all passives,[PASS]+[BYPA],PASSall,
+5,"5. No ""scientific style""",agentless passives,[PASS],PASS,
+5,"5. No ""scientific style""",definite article the,all_def_art,,counted in MAT's tagged text
+5,"5. No ""scientific style""",by-passives,[BYPA],,
+5,"5. No ""scientific style""",past-participle clauses,[PASTP],,
+6,"6. Stance expressing forecasts, plans and suppositions (what will or would be, not what must be)",prediction modals,PRMD,MDPREDall,
+6,"6. Stance expressing forecasts, plans and suppositions (what will or would be, not what must be)",negation,XX0,XX0,
+6,"6. Stance expressing forecasts, plans and suppositions (what will or would be, not what must be)",suasive verbs,[SUAV],,
+6,"6. Stance expressing forecasts, plans and suppositions (what will or would be, not what must be)",present tense,VPRT,VPRT,
+6,"6. Stance expressing forecasts, plans and suppositions (what will or would be, not what must be)",necessity modals,NEMD,MDNE,
+6,"6. Stance expressing forecasts, plans and suppositions (what will or would be, not what must be)",be as main verb,[BEMA],BEMA,
+6,"6. Stance expressing forecasts, plans and suppositions (what will or would be, not what must be)",private verbs,[PRIV],,
+7,7. Not argued like a student report,necessity modals,NEMD,MDNE,
+7,7. Not argued like a student report,linking adverbials,CONJ,,
+7,7. Not argued like a student report,concessive subordinators,CONC,CONC,
+7,7. Not argued like a student report,existential there,EX,EX,
+7,7. Not argued like a student report,nominalisations,NOMZ,NOMZall,
+7,7. Not argued like a student report,be as main verb,[BEMA],BEMA,
+7,7. Not argued like a student report,by-passives,[BYPA],,
+Ungrouped,Ungrouped,emphatics,EMPH,EMPH,82% more/most in MAT
+Ungrouped,Ungrouped,common nouns,nn_common,NNcommon,
+Ungrouped,Ungrouped,place nouns,,nn_place,main analysis: MFTE
+Ungrouped,Ungrouped,place adverbials,PLACE,PLACE,taggers count differently (r 0.53)
+Ungrouped,Ungrouped,time adverbials,TIME,TIME,
+Ungrouped,Ungrouped,communication verbs,,vb_comm,main analysis: MFTE
+Ungrouped,Ungrouped,time adjectives,,jj_time,main analysis: MFTE
+Ungrouped,Ungrouped,hedges,HDG,HDG,
+Ungrouped,Ungrouped,because,CAUS,CUZ,taggers count differently (r 0.65)
+Ungrouped,Ungrouped,wh-questions,[WHQU],WHQU,
+Ungrouped,Ungrouped,yes/no questions,,YNQU,
+Ungrouped,Ungrouped,to-infinitives,TO,,
+Ungrouped,Ungrouped,that-clauses after verbs,THVC,,
+Ungrouped,Ungrouped,present-participle clauses,[PRESP],,
+Ungrouped,Ungrouped,that-relatives,TOBJ,THRC,MAT: object position only
+Features only MFTE counts,Features only MFTE counts,quantifiers,,QUAN,
+Features only MFTE counts,Features only MFTE counts,  of which each/every,,QUANeach,
+Features only MFTE counts,Features only MFTE counts,  other quantifiers,,QUANother,
+Features only MFTE counts,Features only MFTE counts,progressive aspect,,PROG,
+Features only MFTE counts,Features only MFTE counts,aspectual verbs,,ASPECT,
+Features only MFTE counts,Features only MFTE counts,relational adjectives,,JJREL,

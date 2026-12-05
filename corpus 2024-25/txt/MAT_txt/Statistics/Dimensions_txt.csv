@@ -1,0 +1,57 @@
+Filename,Dimension1,Dimension2,Dimension3,Dimension4,Dimension5,Dimension6,Closest Text Type
+2024-12-12 clio,-14.35,-3.78,7.08,-1.51,5.42,-0.59,Scientific exposition
+2024-12-18 alignment-faking,-3.05,-3.22,2.57,3.78,4.79,0.72,Involved persuasion
+2024-12-19 building-effective-agents,-10.87,-2.04,4.32,1.26,3.84,0.14,Scientific exposition
+2025-01-06 swe-bench-sonnet,-8.09,-2.84,1.51,1.1,2.33,0.21,General narrative exposition
+2025-02-03 constitutional-classifiers,-15.16,-3.23,5.02,1.59,4.23,-0.31,Scientific exposition
+2025-02-10 the-anthropic-economic-index,-12.96,-3.35,3.47,-2.1,6.41,-0.65,Scientific exposition
+2025-02-20 crosscoder-model-diffing,-11.71,-4.69,-2.28,1.45,5.14,6.86,Scientific exposition
+2025-02-25 forecasting-rare-behaviors,-8.65,-1.72,2.71,2.34,3.53,-1.03,General narrative exposition
+2025-03-13 auditing-hidden-objectives,-0.96,-0.62,1.4,-0.29,2.94,1.52,Involved persuasion
+2025-03-19 strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team,-20.55,-3.96,7,-2.74,2.52,2.26,Learned exposition
+2025-03-20 claude-think-tool,-9.96,-4.33,2.73,-1.65,-0.6,-2.16,General narrative exposition
+2025-03-27 anthropic-economic-index-insights-from-claude-sonnet-3-7,-14.37,-5.45,7.48,-5.82,11.21,1.36,Scientific exposition
+2025-03-27 tracing-thoughts-language-model,-3.48,-1.89,0.97,2.42,2.5,1.55,General narrative exposition
+2025-04-03 reasoning-models-dont-say-think,-0.28,-0.83,1.36,2.27,1.57,-0.4,Involved persuasion
+2025-04-08 anthropic-education-report-how-university-students-use-claude,-15.05,-3.11,5.88,-3.39,2.94,0.33,Learned exposition
+2025-04-18 claude-code-best-practices,-10.39,-3.02,3.05,3.7,4.27,-1.33,General narrative exposition
+2025-04-21 values-wild,-4.18,-3.8,3.21,1.44,2.46,0.11,General narrative exposition
+2025-04-24 exploring-model-welfare,-3.26,-2.86,4.32,2.15,-2.74,4.49,Involved persuasion
+2025-04-28 impact-software-development,-10.76,-4.33,5.27,-2,3.62,0.4,Scientific exposition
+2025-05-29 open-source-circuit-tracing,-16.95,-5.65,4.37,-2.91,-0.33,-0.43,Learned exposition
+2025-06-13 cyber-toolkits,-20.2,-2.53,6.57,-4.25,1.14,-1.33,Learned exposition
+2025-06-13 multi-agent-research-system,-14.12,-2.83,2.61,-1.83,4.36,0.05,Scientific exposition
+2025-06-16 shade-arena-sabotage-monitoring,-2.61,-1.56,1.87,1.63,2.68,1.03,Involved persuasion
+2025-06-18 confidential-inference-trusted-vms,-5.3,-3.66,2.29,2.4,1.31,2.31,General narrative exposition
+2025-06-20 agentic-misalignment,-10.29,-1.26,3.02,0.4,2.19,1.64,General narrative exposition
+2025-06-26 desktop-extensions,-14.97,-2.47,4.8,-0.54,-0.35,-0.81,Learned exposition
+2025-06-27 how-people-use-claude-for-support-advice-and-companionship,-14.04,-4.19,5.77,-3.34,2.27,0.6,Learned exposition
+2025-06-27 project-vend-1,-7.53,-0.89,2.98,2.55,2.87,-0.33,General narrative exposition
+2025-07-15 claude-4-cyber,-18.77,-4.38,10.44,-4.47,7.08,-2.09,Learned exposition
+2025-08-01 persona-vectors,-7.78,-3.28,2.24,-1.88,2.37,1.9,General narrative exposition
+2025-08-09 cyber-competitions,-13.97,-2.13,4.14,-1.18,0.31,-0.58,Learned exposition
+2025-08-15 end-subset-conversations,-14.67,-5.51,5.42,6.96,3.13,0.46,Scientific exposition
+2025-08-21 nuclear-safeguards-for-ai,-10.73,-1.21,4.81,-1.82,3.91,3.45,Scientific exposition
+2025-08-27 anthropic-education-report-how-educators-use-claude,-11.89,-3.13,6.26,-1.94,3.21,-0.17,Scientific exposition
+2025-09-05 biorisk,-12.71,-4.9,4.42,-0.16,2.31,0.48,Scientific exposition
+2025-09-11 writing-tools-for-agents,-10.42,-2.75,6.18,3.72,2.51,-1.54,General narrative exposition
+2025-09-15 anthropic-economic-index-september-2025-report,-17.12,-4.14,4.56,-4.07,3.31,0.19,Learned exposition
+2025-09-15 economic-index-geography,-9.42,-3.77,2.05,-1.84,2.75,0.33,General narrative exposition
+2025-09-17 a-postmortem-of-three-recent-issues,-14.5,-2.92,3.43,0.14,1.09,1.4,Learned exposition
+2025-09-29 building-ai-cyber-defenders,-12.25,-2.88,7.64,-1.7,1.18,1,Learned exposition
+2025-09-29 effective-context-engineering-for-ai-agents,-15.17,-3.1,2.79,2.11,1.68,-0.15,Learned exposition
+2025-10-06 petri-open-source-auditing,-12.48,-4.58,3.14,-2.32,1.08,-0.65,General narrative exposition
+2025-10-09 small-samples-poison,-12.18,-2.62,1.79,-0.93,2.07,0.38,General narrative exposition
+2025-10-14 economic-policy-responses,-16.19,-2.45,7.05,1.6,0.79,0.76,Learned exposition
+2025-10-16 equipping-agents-for-the-real-world-with-agent-skills,-11.08,-4.26,6.03,2.85,1.32,0.26,General narrative exposition
+2025-10-20 claude-code-sandboxing,-6.82,-6.15,4.48,5.91,0.09,1.98,General narrative exposition
+2025-10-29 introspection,0.75,-1.2,2.71,2.33,2.16,2.58,Involved persuasion
+2025-11-04 code-execution-with-mcp,-11.72,-0.96,6.86,-0.0600000000000003,2.42,-0.73,General narrative exposition
+2025-11-12 project-fetch-robot-dog,-10.08,-1.45,1.11,0.47,0.58,-0.24,General narrative exposition
+2025-11-13 political-even-handedness,-9.84,-3.58,4.35,1.25,2.67,0.31,General narrative exposition
+2025-11-21 emergent-misalignment-reward-hacking,-2.65,-1.35,0.849999999999999,0.9,3.17,1.6,General narrative exposition
+2025-11-24 advanced-tool-use,-17.12,-3.76,4.54,-3.29,1.4,-2.12,Learned exposition
+2025-11-24 prompt-injection-defenses,-12.98,-2.79,4.45,-0.96,6.12,-0.22,Scientific exposition
+2025-11-25 estimating-productivity-gains,-10.36,-3.85,3.73,-2.16,3.2,1.42,Scientific exposition
+2025-11-26 effective-harnesses-for-long-running-agents,-10.29,-2.9,0.44,5.43,2.87,0,General narrative exposition
+txt,-10.85,-3.09,3.95,0.05,2.68,0.48,General narrative exposition

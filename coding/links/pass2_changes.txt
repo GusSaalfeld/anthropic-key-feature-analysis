@@ -1,0 +1,65 @@
+# Second pass (full reread, grouped by first-pass code, final rules applied to every link). id old new reason
+493 S X describes an earlier experiment's method, not a finding
+744 S X "read more" about external work = explanation behind the link
+745 S X "read more" about external work
+746 S X "read more" about external work
+750 S X "see the authors' blog for more details"
+751 S X "see the preprint for more details"
+840 S X describes the harness from previous work (method)
+1138 S X "efforts we describe in depth in" = explanation
+1160 S X describes the monitors (method)
+1163 S X describes the monitors (method)
+1165 S X describes the monitoring process
+1255 S X a named term (antipodal duality)
+1263 S X method of earlier testing
+1264 S X explains the concept of N-day exploits
+1314 S X names an earlier piece without a finding
+1746 S X system cards as an example of a practice
+26 X S "as reported by" = source attribution (function first)
+27 X S "as reported by" = source attribution
+88 X O acknowledgement of a partner (as 28)
+200 X S "METR's measure ... shows that" = evidence (function first)
+201 X S same sentence
+408 X S the project is offered as evidence ("demonstrated a version of this")
+478 X S "As mentioned in our previous report, [finding]" = attribution
+11 X S provenance: "derived from the [[DefiHackLabs repository]]"
+24 X S provenance: "derived from the [[DefiHackLabs repository]]"
+486 X S provenance: "The data source for this exercise is"
+918 X S provenance of the GDP figures
+919 X S provenance of the population figures
+920 X S provenance of the GDP figures
+921 X S provenance of the layoffs rate
+1339 X S provenance: "The measurements used to create this map are from"
+1340 X S provenance
+1341 X S provenance
+1342 X S provenance
+1343 X S provenance
+1344 X S provenance
+739 X S provenance: "sourced from the [[V8 Exploit Tracker]]"
+753 X S provenance: "problems sourced from"
+1176 X S provenance: "Images came from"
+1218 X S provenance of the counts
+1219 X S provenance: "a ranking from public datasets"
+1220 X S provenance
+1306 X S provenance: "genomes from the [[1000 Genomes Project]]"
+871 X S provenance: "an example request from a public dataset"
+872 X S provenance: "the examples in the table come from"
+875 X S provenance
+938 X O credit line for the research partner (as 28 and 88)
+1057 X S same claim as 1058 (S): the collections' sizes
+1222 X S "echoes the results of [[Project Deal]]" = attribution of results
+1321 X S the benchmark is the source of the numbers in the sentence
+1509 X S "As we noted in our [[September 9 post]], [claim]" = attribution
+1686 X O affiliation inside the author credit line (people are O)
+350 O P link to Opus 3's newsletter (as 354, 355)
+362 O D footnote "Available here" = the article's own PDF report
+484 O D the article's own PDF report
+681 O D the article's own PDF report
+798 O D the article's own PDF report
+878 O D the article's own PDF report
+910 O D the article's own PDF report
+966 O D the article's own PDF report
+1227 O D the article's own PDF report
+1292 O D the article's own PDF report
+1390 O D the article's own PDF report
+1638 O D the article's own PDF report

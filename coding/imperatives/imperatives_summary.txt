@@ -1,0 +1,21 @@
+Imperatives in the Anthropic articles: 100 coded (random sample of the 576 tokens MFTE tagged VIMP; seed 2022).
+One coder (Claude); the blind sheet imperatives_coding_sheet.csv is for a second coder. Codebook: codebook.txt.
+
+  T  textual act (see Figure/Appendix, read more)        24   24%  [17%-33%]   from 17 articles
+  P  physical act (advice, recommendations)              19   19%  [13%-28%]   from 9 articles
+  C  cognitive act (note, consider, recall)              19   19%  [13%-28%]   from 13 articles
+  Q  quoted (prompts, instructions to a model, others)   13   13%  [8%-21%]   from 12 articles
+  X  not an imperative (tagging error)                   25   25%  [18%-34%]   from 21 articles
+
+  addressed to the reader (T + P + C): 62/100 = 62% [52%-71%]
+  physical acts come mostly from advice articles: 2026-11-13 building-strong-safety-evaluations (5), 2026-01-09 demystifying-evals-for-ai-agents (4), 2026-10-01 claude-shaped-science (4)
+
+Imperatives tagged by MFTE, mean per 1,000 words: Anthropic 1.50, press releases 0.21, student reports 0.51.
+Directives to the reader in Anthropic: 62% of 1.50 = 0.93 per 1,000 (lower bound 0.79).
+Even at that lower bound, and counting every comparison-corpus imperative as a directive to the reader, Anthropic has 3.7 times the press releases' rate and 1.5 times the student reports'.
+
+Reading: MFTE's imperative count (+0.99 vs SPR, +0.71 vs students) is 62% directives to the reader; the rest
+are quoted prompts and instructions to a model (a model-related use, as with communication verbs) and tagging
+errors (figure captions, labels, code, list items). Textual acts are the most widespread function (cross-references
+to figures, appendices, sections, papers); cognitive acts ("imagine", "consider") are spread almost as widely;
+advice is as frequent but clusters in a few how-to articles.

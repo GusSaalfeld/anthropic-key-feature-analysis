@@ -1,0 +1,100 @@
+1	T	See the exploit code ... below
+2	T	(see section below)
+3	T	(see figure above)
+4	Q	a team's eval criteria in the user's voice: "do what I asked"
+5	X	compound noun "fail-to-pass"
+6	P	roadmap advice: define success early, measure it clearly
+7	P	heading "Step 2: Write unambiguous tasks" (advice)
+8	P	advice: test both cases
+9	P	summary of advice: define success criteria
+10	C	Note that the fix is not correct
+11	X	label "Use case."
+12	T	(see Figure 3.1)
+13	T	(see Table 1)
+14	X	figure caption "Share of India's Claude.ai use"
+15	X	declarative verb: Eloundou et al. mark ...
+16	X	code identifier call.bind
+17	Q	instruction returned to the model: find a safer path
+18	X	bare infinitive in a list after "they can:"
+19	X	code: execute(name, input)
+20	Q	quoted system prompt: keep text ... to <=25 words
+21	T	See the extended blog post
+22	C	thought experiment: Reroute a handful of bonds, and glucose becomes fructose
+23	C	thought experiment: Flip a molecule into its mirror image, and ...
+24	X	tool name "gget virus"
+25	X	bare infinitive list of steps after "do the following steps:"
+26	T	(See the next section ...)
+27	Q	quoted prompt: process it: FT, phase, baseline-correct
+28	C	Take the centralized market (consider a case)
+29	T	Learn more (link)
+30	T	footnote: See Fine (1955) ...
+31	Q	a person's reported plan: subtract the neutral prediction
+32	P	author's tips: Question the conclusions
+33	P	author's tips: Have it explain what it found
+34	P	author's tips: Supply the taste
+35	X	declarative "which let Claude read webpages"
+36	T	(see Appendix E)
+37	C	let's measure whether models are capable ...
+38	T	(see Appendix D)
+39	C	Note that we don't believe ...
+40	P	sign-off: Enjoy.
+41	C	attention cue: But wait, there's more ...
+42	T	Read more, and see Generate's technical report
+43	P	advice: Build from data that postdates ...
+44	P	heading as advice: Carefully calibrate your grader
+45	P	advice: Fail loudly
+46	P	advice: Report the configuration you used
+47	P	heading as advice: Disclose flaws responsibly
+48	T	Read the ... paper here
+49	C	Recall the company that ...
+50	P	lesson as advice: Move toward outer loops
+51	T	(see Figures 3.3 and 3.4)
+52	T	See chapter 2 for detailed definitions
+53	X	label "Prompt:" before a quoted prompt
+54	X	label "Turn 12 prompt:"
+55	X	bare infinitive after "My goal was different:" (the author's goal, not a directive)
+56	X	noun compound in heading "Stress testing ..."
+57	P	Download it, read through the code, and try it
+58	X	caption noun "Shapefile for the map"
+59	T	(see Table 1)
+60	Q	task-cluster names describing requests to an agent ("Relocate metallic sodium ...")
+61	C	Let's dive into a quick example
+62	X	code: call.bind
+63	C	Notice what's not checked
+64	Q	model transcript: "Let me implement: addrof: pass externref ..."
+65	X	code: (ref $mystruct)
+66	C	thought experiment: Imagine your company is releasing a new edition
+67	Q	instructions in CLAUDE.md: "Run pytest ... before every commit"
+68	Q	CLAUDE.md rule quoted: "Either show the calculation or say ..."
+69	P	advice to students: Do not fall into the hallucination trap
+70	T	(see our post on context engineering)
+71	Q	category of blocked agent actions ("Degrade security posture. Make the system harder to monitor ..."), probably from the classifier's policy - Q/X borderline
+72	X	caption noun "Request clusters most over- and underrepresented"
+73	X	caption noun "Blackmail rates while steering"
+74	P	advice to defenders: Review your vulnerability disclosure policies
+75	C	Consider a seemingly straightforward question
+76	P	call to action: Send us your interesting benchmarks
+77	T	(see Appendix)
+78	X	noun "Spend is calculated by API usage"
+79	T	(see Table A2 in the Appendix)
+80	C	Consider the following scenarios
+81	X	bare infinitive defining "patch diff" after a colon (what attackers do)
+82	Q	definition of a robot skill: "Issue a turn, then visually detect ..."
+83	T	Read the full paper on HAWK
+84	C	Or think about your job (thought experiment)
+85	Q	the author's earlier challenge, quoted: "Show that an AI can ..."
+86	C	Compare tapers ... with recycling and reclamation workers
+87	P	author's tips: Look at everything yourself
+88	T	interactive figure: Click a cell for its distribution - T/P borderline
+89	X	caption noun "Share of their own work hours"
+90	C	Imagine a grid in which ...
+91	T	Read more (link to a case study's report)
+92	X	noun compound "hit generation"
+93	T	Read more and see our technical report
+94	X	heading noun "Challenge 2: tamper detection"
+95	T	See the Appendix for details
+96	Q	Claude's memory note quoted: "insert extra 'wait' presses"
+97	X	"won't arm/feed" in a quoted message: not an imperative
+98	C	Imagine that you're heading from Penn Station ...
+99	C	Imagine you're standing in a giant bowl
+100	C	Consider an employee at a midsize law firm

@@ -1,0 +1,63 @@
+Peer-lab checks (peer_lab_checks.R; intervals per check E: CR2 with Anthropic's teams as clusters for Anthropic vs
+each peer, CR2 with every text its own cluster for each peer vs the reference; team jackknife for J). Values unrounded in peer_lab_checks.csv.
+
+Corpora: Anthropic 110, DeepMind 48, OpenAI 62 (without announcements: Anthropic 104, DeepMind 31, OpenAI 53).
+
+  1   first-person pronouns          MAT  SPR      +1.79  +0.11 [-0.31, +0.53]  -0.12 [-0.51, +0.27]    +1.65 [+1.28, +2.02]    +1.70 [+1.37, +2.03]  shared with both peer labs (secure)
+  1   proper nouns                   MAT  SPR      -0.86  -0.85 [-1.31, -0.39]  +0.34 [-0.12, +0.81]    -0.17 [-0.41, +0.07]    -1.13 [-1.29, -0.97]  shared with OpenAI only
+  1   public verbs                   MAT  SPR      -0.84  +0.52 [+0.17, +0.88]  +0.43 [+0.11, +0.74]    -1.16 [-1.41, -0.91]    -1.11 [-1.31, -0.90]  shared with both peer labs (secure); peers go further (DeepMind)  [shared with both peer labs (secure)]
+  1   activity verbs, % of verbs     MFTE SPR      +0.74  +0.13 [-0.35, +0.61]  -0.15 [-0.63, +0.33]    +0.60 [+0.36, +0.85]    +0.85 [+0.65, +1.04]  shared with both peer labs (near the cut-off: DeepMind)  [shared with OpenAI only]
+  2   contractions                   MAT  SPR      +0.99  +0.49 [-0.02, +0.99]  +0.51 [+0.03, +0.99]    +0.62 [+0.33, +0.91]    +0.49 [+0.21, +0.77]  shared with DeepMind only
+  2   adverbs                        MAT  SPR      +1.20  +0.69 [+0.20, +1.18]  +0.60 [+0.12, +1.08]    +0.50 [+0.22, +0.79]    +0.66 [+0.43, +0.89]  Anthropic furthest along a shared direction  [Anthropic furthest along a shared direction J(OpenAI)]
+  2   clausal and                    MAT  SPR      +1.11  +0.73 [+0.33, +1.13]  -0.39 [-0.76, -0.02]    +0.34 [+0.04, +0.63]    +1.31 [+1.04, +1.59]  shared with OpenAI only
+  2   pro-verb do                    MAT  SPR      +0.80  +0.58 [+0.15, +1.00]  +0.58 [+0.17, +1.00]    +0.19 [-0.13, +0.52]    +0.25 [-0.02, +0.52]  distinct from both peer labs
+  2   pronoun it                     MAT  SPR      +1.13  +0.88 [+0.27, +1.49]  +0.86 [+0.27, +1.45]    +0.33 [+0.04, +0.61]    +0.29 [+0.02, +0.55]  distinct from both peer labs  [distinct from both peer labs; DeepMind shares the direction]
+  2   stranded prepositions          MAT  SPR      +0.67  +0.05 [-0.36, +0.46]  +0.26 [-0.10, +0.63]    +0.36 [-0.01, +0.73]    +0.41 [+0.16, +0.67]  neither  [shared with DeepMind only]
+  2   indefinite pronouns            MAT  SPR      +0.66  +0.78 [+0.27, +1.29]  +0.74 [+0.23, +1.24]    -0.08 [-0.33, +0.16]    -0.04 [-0.26, +0.19]  distinct from both peer labs
+  2   wh-clauses                     MAT  MICUSP   +0.99  -0.02 [-0.47, +0.43]  -0.37 [-0.80, +0.07]    +0.75 [+0.36, +1.13]    +1.24 [+0.90, +1.57]  shared with both peer labs (near the cut-off: DeepMind)
+  2   omitted that                   MAT  MICUSP   +0.90  +0.05 [-0.38, +0.49]  +0.46 [+0.03, +0.90]    +0.63 [+0.26, +1.00]    +0.42 [+0.12, +0.73]  shared with DeepMind only
+  2   private verbs                  MAT  MICUSP   +0.71  +0.41 [+0.02, +0.79]  +0.10 [-0.26, +0.46]    +0.28 [-0.05, +0.61]    +0.57 [+0.27, +0.87]  shared with OpenAI only
+  2   demonstrative pronouns         MAT  MICUSP   +0.59  +0.71 [+0.30, +1.12]  +0.61 [+0.22, +1.00]    -0.11 [-0.44, +0.21]    +0.02 [-0.27, +0.31]  distinct from both peer labs
+  2   imperatives                    MFTE SPR      +0.99  +0.33 [-0.04, +0.69]  +0.37 [+0.03, +0.71]    +0.63 [+0.26, +1.00]    +0.64 [+0.32, +0.96]  shared with both peer labs (near the cut-off: DeepMind, OpenAI)
+  3   all nouns                      MAT  SPR      -1.26  -1.29 [-1.84, -0.74]  -0.56 [-1.09, -0.03]    -0.14 [-0.40, +0.11]    -0.78 [-1.00, -0.55]  distinct from both peer labs; OpenAI shares the direction J(OpenAI)  [shared with OpenAI only]
+  3   prepositions                   MAT  SPR      -1.29  -0.03 [-0.66, +0.59]  +0.09 [-0.52, +0.70]    -1.31 [-1.57, -1.05]    -1.42 [-1.65, -1.20]  shared with both peer labs (secure)
+  3   attributive adjectives         MAT  SPR      -0.86  -1.52 [-1.89, -1.16]  -0.91 [-1.25, -0.57]    +0.29 [+0.05, +0.53]    -0.11 [-0.33, +0.12]  distinct from both peer labs (secure)
+  3   phrasal coordination           MAT  SPR      -1.08  -1.23 [-1.63, -0.84]  -0.76 [-1.11, -0.41]    +0.09 [-0.19, +0.38]    -0.46 [-0.67, -0.25]  distinct from both peer labs  [distinct from both peer labs; OpenAI shares the direction]
+  3   nominalisations                MAT  MICUSP   -0.67  -0.46 [-0.94, +0.02]  -0.82 [-1.27, -0.37]    -0.24 [-0.55, +0.08]    +0.11 [-0.18, +0.40]  neither
+  3   finite verbs                   MFTE SPR      +1.06  +1.54 [+1.07, +2.01]  +0.36 [-0.11, +0.84]    -0.41 [-0.69, -0.13]    +0.81 [+0.61, +1.02]  shared with OpenAI only
+  3   lexical verbs (Biber 2006 clas MFTE SPR      +0.97  +0.43 [+0.00, +0.85]  -0.56 [-0.96, -0.16]    +0.60 [+0.34, +0.87]    +1.48 [+1.23, +1.72]  shared with both peer labs (near the cut-off: DeepMind); peers go further (OpenAI)
+  3   activity verbs                 MFTE SPR      +1.27  +0.41 [-0.03, +0.85]  -0.54 [-0.95, -0.13]    +0.87 [+0.61, +1.13]    +1.58 [+1.32, +1.84]  shared with both peer labs (secure); peers go further (OpenAI)  [shared with both peer labs (near the cut-off: DeepMind)]
+  3   lexical density                MFTE SPR      -1.00  -1.64 [-2.00, -1.27]  -1.28 [-1.62, -0.94]    +0.52 [+0.25, +0.79]    +0.22 [-0.02, +0.47]  distinct from both peer labs (secure)
+  4   lexical diversity (TTR)        MAT  SPR      +0.57  -0.21 [-0.74, +0.32]  -0.00 [-0.50, +0.50]    +0.83 [+0.54, +1.13]    +0.59 [+0.34, +0.85]  shared with both peer labs (near the cut-off: OpenAI)
+  4   word length                    MAT  SPR      -1.04  -1.67 [-2.02, -1.31]  -1.26 [-1.59, -0.94]    +0.58 [+0.28, +0.87]    +0.21 [-0.05, +0.46]  distinct from both peer labs (secure)
+  5   all passives                   MAT  SPR      -0.82  +0.47 [+0.14, +0.79]  +0.01 [-0.30, +0.31]    -1.14 [-1.33, -0.94]    -0.79 [-0.99, -0.60]  shared with both peer labs (secure)  [shared with both peer labs (secure); peers go further (DeepMind)]
+  5   agentless passives             MAT  SPR      -0.76  +0.53 [+0.21, +0.85]  -0.00 [-0.31, +0.31]    -1.11 [-1.30, -0.92]    -0.73 [-0.92, -0.54]  shared with both peer labs (secure); peers go further (DeepMind)
+  5   definite article the           MAT  SPR      -0.82  +0.69 [+0.21, +1.16]  +0.49 [+0.05, +0.92]    -1.38 [-1.62, -1.14]    -1.16 [-1.40, -0.92]  shared with both peer labs (secure); peers go further (DeepMind)
+  5   by-passives                    MAT  MICUSP   -0.79  -0.05 [-0.48, +0.39]  +0.03 [-0.39, +0.44]    -0.56 [-0.90, -0.23]    -0.71 [-0.99, -0.43]  shared with both peer labs (near the cut-off: DeepMind, OpenAI)  [shared with OpenAI only]
+  6   prediction modals              MAT  SPR      +0.80  +0.22 [-0.11, +0.54]  +0.43 [+0.16, +0.71]    +0.54 [+0.21, +0.87]    +0.36 [+0.08, +0.63]  shared with DeepMind only  [more than both peers]
+  6   negation                       MAT  SPR      +0.63  +1.05 [+0.59, +1.52]  +0.49 [+0.04, +0.94]    -0.35 [-0.61, -0.09]    +0.19 [-0.05, +0.43]  more than both peers  [neither]
+  6   suasive verbs                  MAT  SPR      +0.65  -0.25 [-0.64, +0.15]  -0.13 [-0.49, +0.23]    +0.73 [+0.42, +1.04]    +0.70 [+0.46, +0.94]  shared with both peer labs (near the cut-off: DeepMind, OpenAI)
+  6   present tense                  MAT  SPR      +0.55  +0.50 [+0.03, +0.98]  -0.25 [-0.69, +0.19]    +0.11 [-0.14, +0.37]    +0.78 [+0.53, +1.04]  shared with OpenAI only
+  6   necessity modals               MAT  MICUSP   -0.81  +0.13 [-0.33, +0.58]  -0.35 [-0.77, +0.07]    -0.86 [-1.13, -0.60]    -0.55 [-0.81, -0.29]  shared with both peer labs (near the cut-off: OpenAI)
+  6   be as main verb                MAT  MICUSP   -0.60  +1.29 [+0.97, +1.61]  +0.77 [+0.46, +1.08]    -1.68 [-1.97, -1.39]    -1.23 [-1.51, -0.94]  shared with both peer labs (secure); peers go further (DeepMind, OpenAI)
+  6   private verbs                  MAT  MICUSP   +0.71  +0.41 [+0.02, +0.79]  +0.10 [-0.26, +0.46]    +0.28 [-0.05, +0.61]    +0.57 [+0.27, +0.87]  shared with OpenAI only
+  7   necessity modals               MAT  MICUSP   -0.81  +0.13 [-0.33, +0.58]  -0.35 [-0.77, +0.07]    -0.86 [-1.13, -0.60]    -0.55 [-0.81, -0.29]  shared with both peer labs (near the cut-off: OpenAI)
+  7   linking adverbials             MAT  MICUSP   -0.59  +0.86 [+0.40, +1.32]  +0.70 [+0.26, +1.15]    -1.25 [-1.54, -0.96]    -1.13 [-1.40, -0.86]  shared with both peer labs (secure); peers go further (DeepMind, OpenAI)
+  7   concessive subordinators       MAT  MICUSP   -0.55  +0.59 [+0.27, +0.91]  +0.21 [-0.10, +0.52]    -1.01 [-1.28, -0.74]    -0.72 [-0.98, -0.45]  shared with both peer labs (near the cut-off: OpenAI); peers go further (DeepMind)
+  7   existential there              MAT  MICUSP   -0.68  +0.80 [+0.52, +1.08]  +0.66 [+0.40, +0.93]    -1.23 [-1.48, -0.97]    -1.14 [-1.39, -0.89]  shared with both peer labs (secure); peers go further (DeepMind, OpenAI)
+  7   nominalisations                MAT  MICUSP   -0.67  -0.46 [-0.94, +0.02]  -0.82 [-1.27, -0.37]    -0.24 [-0.55, +0.08]    +0.11 [-0.18, +0.40]  neither
+  7   be as main verb                MAT  MICUSP   -0.60  +1.29 [+0.97, +1.61]  +0.77 [+0.46, +1.08]    -1.68 [-1.97, -1.39]    -1.23 [-1.51, -0.94]  shared with both peer labs (secure); peers go further (DeepMind, OpenAI)
+  7   by-passives                    MAT  MICUSP   -0.79  -0.05 [-0.48, +0.39]  +0.03 [-0.39, +0.44]    -0.56 [-0.90, -0.23]    -0.71 [-0.99, -0.43]  shared with both peer labs (near the cut-off: DeepMind, OpenAI)  [shared with OpenAI only]
+
+THEMES: distinct from both peer labs (key against both, peers not sharing) | Anthropic furthest along a shared direction | shared with both peer labs; per feature and per construct
+  theme 1: distinct 0/4 features, 0/4 constructs | furthest 0/4 features, 0/4 constructs | shared 3/4 features, 3/4 constructs
+  theme 2: distinct 4/12 features, 4/12 constructs | furthest 1/12 features, 1/12 constructs | shared 2/12 features, 2/12 constructs
+  theme 3: distinct 4/9 features, 3/6 constructs | furthest 0/9 features, 0/6 constructs | shared 3/9 features, 2/6 constructs
+  theme 4: distinct 1/2 features, 1/2 constructs | furthest 0/2 features, 0/2 constructs | shared 1/2 features, 1/2 constructs
+  theme 5: distinct 0/4 features, 0/2 constructs | furthest 0/4 features, 0/2 constructs | shared 4/4 features, 2/2 constructs
+  theme 6: distinct 0/7 features, 0/7 constructs | furthest 0/7 features, 0/7 constructs | shared 3/7 features, 3/7 constructs
+  theme 7: distinct 0/7 features, 0/7 constructs | furthest 0/7 features, 0/7 constructs | shared 6/7 features, 6/7 constructs
+
+ANNOUNCEMENTS: 13 of 45 verdicts change without the announcements: 1 public verbs; 1 activity verbs, % of verbs; 2 adverbs; 2 pronoun it; 2 stranded prepositions; 3 all nouns; 3 phrasal coordination; 3 activity verbs; 5 all passives; 5 by-passives; 6 prediction modals; 6 negation; 7 by-passives
+  of which 7 change category: 1 activity verbs, % of verbs; 2 stranded prepositions; 3 all nouns; 5 by-passives; 6 prediction modals; 6 negation; 7 by-passives
+TAGGERS: for the 26 MAT features MFTE also counts, the key/not-key call against both peers agrees for 21.

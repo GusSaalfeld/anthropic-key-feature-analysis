@@ -1,0 +1,50 @@
+Summary of the will/we coding (codes_claude.txt; a second coder's codes can be compared the same way).
+
+Shares with 95% intervals from a bootstrap that resamples ARTICLES (all of an article's sampled tokens together),
+because the Anthropic tokens are clustered: up to 7 of the 100 come from one article. The press-release tokens
+come from (almost) one release each, so for them this equals resampling tokens. 4,000 resamples.
+For will: the implied corpus-wide rate of each function per 1,000 words (MAT's PRMD rate x the share in the
+sample), and the ratio of stance uses, Anthropic to press releases, with its interval.
+Coded by Claude only: unverified until a human second coder has coded will_we_coding_sheet.csv (in
+coding/second coder/). The planned second coder is the author, who also drafted the themes these codes test.
+
+WILL - Anthropic (n = 100 tokens from 55 texts, at most 7 from one; population 1,553 tokens)
+  D description                                       30   30% [19-42%]   ~ 1.22 per 1,000 words
+  H hypothetical reasoning                            29   29% [21-38%]   ~ 1.18 per 1,000 words
+  P authorial prediction                              18   18% [9-27%]   ~ 0.73 per 1,000 words
+  R reported/quoted                                   11   11% [4-19%]   ~ 0.45 per 1,000 words
+  I intention/commitment                              10   10% [4-17%]   ~ 0.41 per 1,000 words
+  X tagging error                                      2    2% [0-7%]   ~ 0.08 per 1,000 words
+  writer's stance (P+I+H)                             57   57% [46-68%]   ~ 2.31 per 1,000 words (all PRMD 4.06)
+    of the stance uses, hypothetical (H): 29 of 57 (51%); description (D) is 30 of 100
+
+WILL - SPR (n = 50 tokens from 50 texts, at most 1 from one; population 4,047 tokens)
+  R reported/quoted                                   26   52% [38-66%]   ~ 1.13 per 1,000 words
+  D description                                        8   16% [6-26%]   ~ 0.35 per 1,000 words
+  P authorial prediction                               8   16% [6-26%]   ~ 0.35 per 1,000 words
+  H hypothetical reasoning                             6   12% [4-22%]   ~ 0.26 per 1,000 words
+  I intention/commitment                               2    4% [0-10%]   ~ 0.09 per 1,000 words
+  writer's stance (P+I+H)                             16   32% [20-44%]   ~ 0.70 per 1,000 words (all PRMD 2.17)
+    of the stance uses, hypothetical (H): 6 of 16 (38%); description (D) is 8 of 50
+
+WE - Anthropic (n = 100 tokens from 55 texts, at most 7 from one; population 8,200 tokens)
+  A authors/researchers (own voice)                   48   48% [37-60%]
+  O the organisation (Anthropic / issuing institution)  32   32% [19-45%]
+  Q quoted                                             8    8% [1-17%]
+  N inclusive/generic                                  7    7% [3-13%]
+  X tagging error                                      5    5% [0-12%]
+  own voice (A+O)                                     80   80% [69-90%]
+  quoted (Q)                                           8    8% [1-16%]
+
+WE - SPR (n = 50 tokens from 49 texts, at most 2 from one; population 12,381 tokens)
+  Q quoted                                            34   68% [55-80%]
+  N inclusive/generic                                  5   10% [2-19%]
+  A authors/researchers (own voice)                    5   10% [2-18%]
+  X tagging error                                      4    8% [2-16%]
+  O the organisation (Anthropic / issuing institution)   2    4% [0-10%]
+  own voice (A+O)                                      7   14% [4-24%]
+  quoted (Q)                                          34   68% [55-80%]
+
+Stance uses of prediction modals per 1,000 words: Anthropic ~2.31, press releases ~0.70; ratio 3.3x [2.2-5.7x] (interval from the sample shares only; the PRMD rates are treated as fixed).
+First person: own voice (A+O) Anthropic 80% vs press releases 14%; quoted Anthropic 8% vs press releases 68%.
+Coded by Claude only; unverified. Blind sheet: coding/second coder/will_we_coding_sheet.csv.

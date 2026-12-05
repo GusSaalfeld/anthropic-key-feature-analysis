@@ -1,0 +1,29 @@
+How much the key features depend on the cut-off
+The chapter uses |d| > 0.5 and cites Biber & Egbert (2018: 0.3) and Egbert & Biber (2020: 0.8).
+"robust" = the whole 95% bootstrap interval is beyond the cut-off.
+
+comparison              |d|>0.3  (robust)  |d|>0.5  (robust)  |d|>0.8  (robust)
+SPR vs MICUSP                  43 ( 26)            20 ( 15)             7 (  4)   
+Anthropic vs SPR               48 ( 25)            35 ( 15)            16 (  4)   
+Anthropic vs MICUSP            56 ( 28)            40 ( 15)            19 (  9)   
+
+Replication of the chapter's 22 features (SPR vs MICUSP, same direction as the chapter):
+  |d| > 0.3: 19 of 22   not reached: nn_common, tt_ratio, vb_present
+  |d| > 0.5: 14 of 22   not reached: nn_common, tt_ratio, jj_pred, all_def_art, sub_conj_othr, vb_present, nn_place, conj_advl
+  |d| > 0.8: 4 of 22
+
+=== Anthropic vs SPR ===
+Large effects (|d| > 0.8), the findings that hold under every cut-off (16):
+  FPP1 +1.79, RB +1.20, PIT +1.13, ANDC +1.11, [CONT] +0.99, PRMD +0.80, all_def_art -0.82, [PASS]+[BYPA] -0.82, [PUBV] -0.84, nn_proper -0.86, JJ -0.86, AWL -1.04, PHC -1.08, NN -1.20, nn_all_st -1.26, PIN -1.29
+Medium effects (0.5 < |d| <= 0.8), key under the chapter's cut-off only (19):
+  [PROD] +0.80, PLACE +0.79, [STPR] +0.67, INPR +0.66, [SUAV] +0.65, XX0 +0.63, MATTR100 +0.62, POMD+NEMD+PRMD +0.57, MATTR400 +0.57, TTR +0.57, EMPH +0.56, VPRT +0.55, TOBJ +0.54, MTLD +0.54, TO +0.51, THVC -0.57, [WZPAST] -0.59, nn_common -0.62, [PASS] -0.76
+Added if the cut-off were 0.3 (13):
+  COND +0.50, SYNE +0.50, DEMO +0.48, DWNT +0.47, [WHCL] +0.40, [WHQU] +0.37, DEMP +0.37, SPP2 +0.36, [PRIV] +0.33, nn_place -0.35, [BYPA] -0.39, [PEAS] -0.43, jj_time -0.47
+
+=== Anthropic vs MICUSP ===
+Large effects (|d| > 0.8), the findings that hold under every cut-off (19):
+  MATTR100 +1.69, [CONT] +1.66, FPP1 +1.48, MTLD +1.46, RB +1.28, MATTR400 +1.24, [WHCL] +0.99, PIT +0.94, [THATD] +0.90, [PRESP] +0.88, EMPH +0.87, [STPR] +0.84, NEMD -0.81, nn_place -0.87, PIN -1.04, PHC -1.11, all_def_art -1.23, [PASS] -1.44, [PASS]+[BYPA] -1.52
+Medium effects (0.5 < |d| <= 0.8), key under the chapter's cut-off only (21):
+  [PUBV] +0.78, ANDC +0.77, vb_comm +0.74, [PROD] +0.73, TTR +0.71, [PRIV] +0.71, PLACE +0.69, VBD +0.67, TIME +0.65, TSUB +0.63, DEMP +0.59, [WHQU] +0.55, INPR +0.52, nn_all_st -0.53, CONC -0.55, CONJ -0.59, nn_common -0.59, [BEMA] -0.60, NOMZ -0.67, EX -0.68, [BYPA] -0.79
+Added if the cut-off were 0.3 (16):
+  VPRT +0.45, SYNE +0.43, DWNT +0.40, jj_time +0.37, SPP2 +0.35, TO +0.34, [PASTP] +0.31, PRMD -0.31, [WZPAST] -0.31, CAUS -0.34, AMP -0.35, JJ -0.38, THVC -0.39, [WHSUB] -0.42, [SPAU] -0.45, [PEAS] -0.50

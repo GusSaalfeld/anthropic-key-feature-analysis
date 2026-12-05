@@ -1,0 +1,221 @@
+﻿lab,team,text,words current,words trafilatura
+anthropic,alignment,2025-12-19 bloom,1317,1089
+anthropic,alignment,2026-01-09 next-generation-constitutional-classifiers,1383,1376
+anthropic,alignment,2026-01-28 disempowerment-patterns,2376,2336
+anthropic,alignment,2026-02-23 persona-selection-model,1201,1149
+anthropic,alignment,2026-02-25 deprecation-updates-opus-3,1145,1134
+anthropic,alignment,2026-04-14 automated-alignment-researchers,2044,1905
+anthropic,alignment,2026-05-07 donating-open-source-petri,480,478
+anthropic,alignment,2026-05-08 teaching-claude-why,2081,1740
+anthropic,alignment,2026-07-08 off-switch-dual-use,1081,1031
+anthropic,alignment,2026-08-28 automated-researchers-mitigate-alignment-failures,1151,987
+anthropic,alignment,2026-09-09 alignment-assessment-cybersecurity-incidents,16259,14486
+anthropic,alignment,2026-10-09 investigating-unintended-model-actions,3119,3113
+anthropic,alignment,2026-10-23 alignment-assessment-ukaisi,8821,7581
+anthropic,alignment,2026-10-27 agents-judgment-calls,3270,3111
+anthropic,economics,2026-01-15 anthropic-economic-index-january-2026-report,13729,12105
+anthropic,economics,2026-01-15 economic-index-primitives,2811,2183
+anthropic,economics,2026-02-16 india-brief-economic-index,1400,1227
+anthropic,economics,2026-03-05 labor-market-impacts,3671,3320
+anthropic,economics,2026-03-24 economic-index-march-2026-report,4383,3682
+anthropic,economics,2026-03-31 how-australia-uses-claude,2069,1568
+anthropic,economics,2026-04-22 81k-economics,2387,1955
+anthropic,economics,2026-04-22 economic-index-survey-announcement,605,599
+anthropic,economics,2026-05-27 coding-agents-social-sciences,2555,2242
+anthropic,economics,2026-06-16 claude-code-expertise,4543,3524
+anthropic,economics,2026-06-26 economic-index-june-2026-report,7307,5212
+anthropic,economics,2026-07-14 how-canada-uses-claude,1624,2895
+anthropic,economics,2026-08-12 reviewing-the-evidence-on-worker-retraining-programs,337,326
+anthropic,economics,2026-09-24 project-swap,7303,6207
+anthropic,economics,2026-09-30 what-work-can-robots-do,8249,9413
+anthropic,economics,2026-10-16 ai-expectations-gap,4002,3007
+anthropic,economics,2026-10-16 employment-at-anthropic,4988,4802
+anthropic,economics,2026-10-16 expectations-for-the-future,560,551
+anthropic,economics,2026-11-05 how-researchers-use-claude,8331,7535
+anthropic,economics,2026-11-23 working-with-ai,7933,7546
+anthropic,engineering,2026-01-09 demystifying-evals-for-ai-agents,5640,5102
+anthropic,engineering,2026-01-21 AI-resistant-technical-evaluations,2682,2657
+anthropic,engineering,2026-02-05 building-c-compiler,2404,2396
+anthropic,engineering,2026-02-05 infrastructure-noise,1768,1761
+anthropic,engineering,2026-03-06 eval-awareness-browsecomp,2006,1998
+anthropic,engineering,2026-03-24 harness-design-long-running-apps,4747,4551
+anthropic,engineering,2026-03-25 claude-code-auto-mode,3475,3281
+anthropic,engineering,2026-04-08 managed-agents,2040,2031
+anthropic,engineering,2026-04-23 april-23-postmortem,1705,1700
+anthropic,engineering,2026-05-25 how-we-contain-claude,4239,3944
+anthropic,engineering,2026-10-13 redesigning-source-control,3748,3609
+anthropic,engineering,2026-11-06 components-of-agent-memory,4041,3636
+anthropic,engineering,2026-11-13 building-strong-safety-evaluations,4759,4527
+anthropic,engineering,2026-11-25 migrating-api-to-rust,4444,3950
+anthropic,frontier red team,2025-12-01 smart-contracts,4158,3215
+anthropic,frontier red team,2025-12-18 project-vend-2,2838,2636
+anthropic,frontier red team,2026-01-08 critical-infrastructure-defense,738,731
+anthropic,frontier red team,2026-01-14 property-based-testing,2072,2019
+anthropic,frontier red team,2026-01-16 cyber-toolkits-update,575,491
+anthropic,frontier red team,2026-02-05 zero-days,1797,1808
+anthropic,frontier red team,2026-03-06 exploit,3198,3176
+anthropic,frontier red team,2026-04-07 mythos-preview,14158,14012
+anthropic,frontier red team,2026-04-09 trustworthy-agents,1951,1951
+anthropic,frontier red team,2026-05-22 exploit-evals,2297,2127
+anthropic,frontier red team,2026-06-03 attack-navigator,4498,4121
+anthropic,frontier red team,2026-06-08 n-days,2912,2424
+anthropic,frontier red team,2026-06-18 project-fetch-phase-two,1421,1370
+anthropic,frontier red team,2026-07-09 claude-plays-robotics,8138,7583
+anthropic,frontier red team,2026-07-24 project-pilot,2092,1896
+anthropic,frontier red team,2026-07-28 discovering-cryptographic-weaknesses,3850,3669
+anthropic,frontier red team,2026-08-13 multiagent-systems,4189,3818
+anthropic,frontier red team,2026-09-10 intelligence-targeting-conventional-weapons-capabilities,6258,6029
+anthropic,frontier red team,2026-09-29 glm-5-3-and-the-spread-of-advanced-cyber-capabilities,2368,1813
+anthropic,frontier red team,2026-10-08 launching-opt-in-vuln-finding-service-for-open-source,1020,977
+anthropic,frontier red team,2026-10-12 self-replicating-ai,5343,5024
+anthropic,frontier red team,2026-10-16 ecdsa-curve-origins,1801,1759
+anthropic,frontier red team,2026-10-20 attack-surface-reduction,2560,2519
+anthropic,frontier red team,2026-10-22 formal-verification,4049,3460
+anthropic,frontier red team,2026-10-27 discovering-vulnerabilities-with-claude,1838,1842
+anthropic,frontier red team,2026-11-02 provable-inference,4722,4527
+anthropic,frontier red team,2026-11-06 project-eve-claude-plays-mmorpgs,4459,4177
+anthropic,frontier red team,2026-11-16 coordinated-vulnerability-disclosure-timelines,613,606
+anthropic,interpretability,2026-01-19 assistant-axis,3312,2181
+anthropic,interpretability,2026-03-13 diff-tool,2045,1827
+anthropic,interpretability,2026-04-02 emotion-concepts-function,2977,2699
+anthropic,interpretability,2026-05-07 natural-language-autoencoders,1741,1569
+anthropic,interpretability,2026-07-06 global-workspace,5164,4767
+anthropic,science,2026-03-23 introducing-anthropic-science,625,589
+anthropic,science,2026-03-23 long-running-claude,1880,1861
+anthropic,science,2026-03-23 vibe-physics,5320,5239
+anthropic,science,2026-04-29 Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench,2872,2731
+anthropic,science,2026-06-05 making-claude-a-chemist,2324,2086
+anthropic,science,2026-06-08 agents-in-biology,3399,2879
+anthropic,science,2026-08-10 riemann-zeta,1173,1076
+anthropic,science,2026-08-18 Claude-accelerates-protein-design,3721,3173
+anthropic,science,2026-09-04 formalizing-fermats-last-theorem,2009,1770
+anthropic,science,2026-09-17 claude-uplifts-biomolecular-modeling,2121,1600
+anthropic,science,2026-09-25 yes-claude-can-do-nine-loops,3363,3327
+anthropic,science,2026-10-01 claude-shaped-science,4547,4285
+anthropic,science,2026-10-08 the-missing-map-of-the-sky,1680,1466
+anthropic,science,2026-10-16 designing-efficient-quantum-circuits,3820,3365
+anthropic,science,2026-10-20 claude-scorpion-toxin-binder-design,2449,2382
+anthropic,science,2026-10-27 early-progress-drug-development,1881,1873
+anthropic,science,2026-11-04 investigating-vault-particles-with-claude,2552,2431
+anthropic,science,2026-11-06 teaching-ai-to-build-scientific-models,3572,3296
+anthropic,science,2026-11-09 claude-electronics-design,2225,1761
+anthropic,science,2026-11-17 claude-black-hole-physics,4854,4666
+anthropic,societal impacts,2025-12-02 how-ai-is-transforming-work-at-anthropic,7032,6523
+anthropic,societal impacts,2025-12-04 anthropic-interviewer,5892,4928
+anthropic,societal impacts,2026-01-29 AI-assistance-coding-skills,2041,2007
+anthropic,societal impacts,2026-02-18 measuring-agent-autonomy,5765,3921
+anthropic,societal impacts,2026-04-30 claude-personal-guidance,2056,1955
+anthropic,societal impacts,2026-06-12 anthropic-public-record,2337,2335
+anthropic,societal impacts,2026-07-13 claude-values-models-languages,3286,2822
+anthropic,societal impacts,2026-08-26 enabling-independent-research,1995,1912
+anthropic,societal impacts,2026-09-29 your-thoughts-on-ai,1514,1463
+deepmind,,2025-12-04 engineering-more-resilient-crops-for-a-warming-climate,465,447
+deepmind,,2025-12-09 facts-benchmark-suite-systematically-evaluating-the-factuality-of-large-language-models,984,901
+deepmind,,2025-12-10 strengthening-our-partnership-with-the-uk-government-to-support-prosperity-and-security-in-the-ai-era,942,907
+deepmind,,2025-12-11 deepening-our-partnership-with-the-uk-ai-security-institute,762,761
+deepmind,,2025-12-18 google-deepmind-supports-us-department-of-energy-on-genesis,843,841
+deepmind,,2025-12-19 gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior,658,639
+deepmind,,2026-01-22 d4rt-teaching-ai-to-see-the-world-in-four-dimensions,1073,879
+deepmind,,2026-02-11 accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think,1357,1785
+deepmind,,2026-02-18 accelerating-discovery-in-india-through-ai-powered-science-and-education,1236,1242
+deepmind,,2026-03-10 10-years-of-alphago,1333,1265
+deepmind,,2026-03-26 protecting-people-from-harmful-manipulation,892,933
+deepmind,,2026-04-22 partnering-with-industry-leaders-to-accelerate-ai-transformation,417,420
+deepmind,,2026-04-23 decoupled-diloco,783,762
+deepmind,,2026-04-27 announcing-our-partnership-with-the-republic-of-korea,701,684
+deepmind,,2026-04-30 ai-co-clinician,1466,1374
+deepmind,,2026-05-07 alphaevolve-impact,1024,809
+deepmind,,2026-05-12 ai-pointer,714,708
+deepmind,,2026-05-19 accelerating-discovery-of-liver-disease-mechanisms,245,209
+deepmind,,2026-05-19 co-scientist-a-multi-agent-ai-partner-to-accelerate-research,1530,1919
+deepmind,,2026-05-19 fast-tracking-genetic-leads-to-reverse-cellular-aging,310,252
+deepmind,,2026-05-19 finding-the-molecular-switches-behind-new-infectious-diseases,321,279
+deepmind,,2026-05-19 how-weathernext-helped-the-national-hurricane-center-better-predict-hurricane-melissas-historic-landfall-in-j,1001,932
+deepmind,,2026-05-19 opening-new-paths-in-aging-research,284,217
+deepmind,,2026-05-19 uncovering-repurposed-medicines-to-fight-liver-fibrosis,270,246
+deepmind,,2026-05-19 uniting-biological-toolkits-for-a-new-approach-to-als,319,244
+deepmind,,2026-05-20 strengthening-singapores-ai-future-a-new-national-partnership,899,903
+deepmind,,2026-06-09 measuring-the-impact-of-learning-with-ai-in-sierra-leone-and-beyond,910,865
+deepmind,,2026-06-11 investing-in-multi-agent-ai-safety-research,617,621
+deepmind,,2026-06-16 unlocking-uk-house-building-with-ai-accelerated-planning,758,701
+deepmind,,2026-06-18 securing-the-future-of-ai-agents,1014,1039
+deepmind,,2026-07-14 empowering-indias-next-generation-of-innovators-with-atl-saathi,867,723
+deepmind,,2026-07-16 our-approach-to-bioresilience,649,649
+deepmind,,2026-08-06 weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones,1177,1145
+deepmind,,2026-08-21 from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games,1527,1511
+deepmind,,2026-08-27 piloting-the-worlds-first-double-blind-ai-evaluations,525,525
+deepmind,,2026-09-08 alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome,1585,1827
+deepmind,,2026-09-23 advancing-private-ai-compute-with-secure-server-side-memory,647,655
+deepmind,,2026-09-30 introducing-synthid-bio,1104,1280
+deepmind,,2026-10-14 on-device-ai-scam-detection-mddi,728,695
+deepmind,,2026-10-15 accelerating-antimicrobial-discovery,1294,907
+deepmind,,2026-10-22 beyond-tree-cover-mapping-the-worlds-forest-types,1257,1271
+deepmind,,2026-10-31 speeding-up-planning-decisions-with-ai,581,576
+deepmind,,2026-11-03 agentic-cheminformatics-with-google-antigravity,1363,1234
+deepmind,,2026-11-10 introducing-alphaproof-code,757,782
+deepmind,,2026-11-11 alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease,1751,1686
+deepmind,,2026-11-13 opening-the-datasets-behind-our-ai-weather-models,790,739
+deepmind,,2026-11-23 finding-faster-quantum-algorithms-with-agents-and-formal-verification,623,717
+deepmind,,2026-11-25 interpreting-mass-spectra-with-google-antigravity,2475,1611
+openai,,2026-11-04 a-thousand-fewer-paths-to-root,3220,3900
+openai,,2025-12-16 accelerating-biological-research-in-the-wet-lab,2986,2731
+openai,,2026-11-03 accelerating-engineering-for-the-physical-world,963,856
+openai,,2026-11-18 advancing-chip-design-with-our-models,1137,1014
+openai,,2026-10-06 advancing-computer-use-with-ironclad,1026,932
+openai,,2026-02-19 advancing-independent-research-ai-alignment,699,720
+openai,,2026-09-06 an-alien-mind,3089,3009
+openai,,2026-10-26 building-scientific-understanding-with-academic-communities,1847,1837
+openai,,2026-10-26 chatgpt-expanding-world-of-work,608,521
+openai,,2026-07-29 chatgpt-for-academic-researchers,1121,1070
+openai,,2026-06-04 chatgpt-memory-dreaming,1317,1187
+openai,,2026-06-16 deployment-simulation,2893,2684
+openai,,2025-12-18 evaluating-chain-of-thought-monitorability,2670,2239
+openai,,2026-03-04 extending-single-minus-amplitudes-to-gravitons,798,807
+openai,,2026-02-20 first-proof-submissions,590,743
+openai,,2025-12-16 frontierscience,1483,1365
+openai,,2025-12-11 gpt-5-2-for-science-and-math,561,512
+openai,,2026-02-05 gpt-5-lowers-protein-synthesis-cost,1504,1346
+openai,,2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities,4191,3656
+openai,,2025-12-03 how-confessions-can-keep-language-models-honest,1870,1806
+openai,,2026-07-29 how-two-settings-tripled-our-arc-agi-3-scores,1081,977
+openai,,2026-10-29 how-we-detect-frontier-model-misalignment,3238,3177
+openai,,2026-03-19 how-we-monitor-internal-coding-agents-misalignment,1561,1590
+openai,,2026-08-26 hugging-face-incident-and-the-road-ahead,4277,4069
+openai,,2026-03-10 instruction-hierarchy-challenge,1013,987
+openai,,2026-02-18 introducing-evmbench,923,936
+openai,,2026-06-30 introducing-genebench-pro,1466,1405
+openai,,2026-06-17 introducing-life-sci-bench,1604,1573
+openai,,2026-11-20 introducing-medchembench,1055,991
+openai,,2026-09-23 introducing-mentalhealthbench,1509,1331
+openai,,2026-04-22 introducing-openai-privacy-filter,1276,1404
+openai,,2026-10-15 introducing-the-rosalind-academic-plan,876,958
+openai,,2026-11-02 lifeval,358,452
+openai,,2026-10-19 low-resource-programming-languages,1025,998
+openai,,2026-11-06 measuring-how-ai-agents-handle-wet-lab-science,1676,1545
+openai,,2026-05-20 model-disproves-discrete-geometry-conjecture,1568,1532
+openai,,2026-09-16 model-misalignment-reporting-framework,1787,1771
+openai,,2026-09-08 navier-stokes-solution,1563,1502
+openai,,2026-02-13 new-result-theoretical-physics,589,931
+openai,,2026-03-25 our-approach-to-the-model-spec,4062,3948
+openai,,2026-11-15 our-new-blog-for-science,543,545
+openai,,2026-08-18 pacing-model-development-cyber-capabilities,1399,1387
+openai,,2026-11-22 perplexity-and-intelligence,1571,1492
+openai,,2026-03-05 reasoning-models-chain-of-thought-controllability,1137,1075
+openai,,2026-11-18 research-acceleration-jagged-frontier,3361,3585
+openai,,2026-09-06 research-acceleration-view-inside-openai,2260,2153
+openai,,2026-10-21 scaling-ai-research-for-complex-biological-data,1044,1094
+openai,,2026-02-13 scaling-social-science-research,422,436
+openai,,2026-11-16 science-at-the-frontier,371,544
+openai,,2026-07-28 scientific-computing-agentic-ai,934,941
+openai,,2026-11-24 searching-for-distant-planets-with-astra,1358,1314
+openai,,2026-10-23 securing-our-frontier-model-training-environment,3023,2986
+openai,,2026-07-08 separating-signal-from-noise-coding-evaluations,1179,1116
+openai,,2026-10-06 sharing-ai-progress-in-mathematics,458,453
+openai,,2026-11-15 step-toward-defining-the-standard-model,2720,2668
+openai,,2026-05-29 strengthening-societal-resilience-with-rosalind-biodefense,1155,1231
+openai,,2026-08-01 ten-advances-in-mathematics,720,637
+openai,,2025-12-08 the-state-of-enterprise-ai-2025-report,827,817
+openai,,2026-07-15 unlocking-self-improvement-gpt-red,1390,1385
+openai,,2026-05-12 what-parameter-golf-taught-us,964,944
+openai,,2026-04-29 where-the-goblins-came-from,1041,971
+openai,,2026-02-23 why-we-no-longer-evaluate-swe-bench-verified,1822,1834

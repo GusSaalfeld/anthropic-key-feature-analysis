@@ -1,0 +1,16 @@
+20 texts -> 90 files (parts of at most ~2500 words)
+papers (split): MFTE exit 0, 16 min, 90 tagged parts
+90 part files -> 20 texts
+110 texts -> 202 files (parts of at most ~2500 words)
+anthropic (split): MFTE exit 0, 19 min, 202 tagged parts
+202 part files -> 110 texts
+55 texts -> 81 files (parts of at most ~2500 words)
+anthropic_2024_25 (split): MFTE exit 0, 6 min, 81 tagged parts
+81 part files -> 55 texts
+153 texts -> 220 files (parts of at most ~2500 words)
+micusp (split): MFTE exit 0, 20 min, 220 tagged parts
+153 part files -> 153 texts
+2943 texts -> 2943 files (parts of at most ~2500 words)
+/mnt/c/Users/Saalf/Documents/Anthropic corpus/proposals/mfte/run_split.sh: line 7:  4543 Killed                     "$ENV/bin/mfte" --path "$RUN/${name}_parts/" --parallel_md_tagging True > "$RUN/${name}_parts.log" 2>&1
+spr (split): MFTE exit 137, 13 min, 0 tagged parts
+split runs done

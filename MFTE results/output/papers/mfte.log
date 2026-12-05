@@ -1,0 +1,409 @@
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 1 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-04-02 emotion-concepts-function__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-03-13 diff-tool__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part07.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-08-18 Claude-accelerates-protein-design__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-09-17 claude-uplifts-biomolecular-modeling__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part07.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-19 assistant-axis__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-05-22 exploit-evals__part02.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 2 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part08.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-06-08 agents-in-biology__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-03-13 diff-tool__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part06.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-28 disempowerment-patterns__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 agents-judgment-calls__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-05-07 natural-language-autoencoders__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-28 disempowerment-patterns__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-05-22 exploit-evals__part01.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 3 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-19 assistant-axis__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-11-04 investigating-vault-particles-with-claude__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-29 AI-assistance-coding-skills__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-29 AI-assistance-coding-skills__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part05.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-08-18 Claude-accelerates-protein-design__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-04-02 emotion-concepts-function__part06.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-08-18 Claude-accelerates-protein-design__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-08-28 automated-researchers-mitigate-alignment-failures__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-08-18 Claude-accelerates-protein-design__part01.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 4 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-04-02 emotion-concepts-function__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-06-08 agents-in-biology__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-04-02 emotion-concepts-function__part07.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-11-02 provable-inference__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-20 claude-scorpion-toxin-binder-design__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-04-02 emotion-concepts-function__part05.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part10.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part06.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 agents-judgment-calls__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-05-07 natural-language-autoencoders__part05.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 5 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-09 next-generation-constitutional-classifiers__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part09.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-11-02 provable-inference__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-03-13 diff-tool__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part10.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-05-07 natural-language-autoencoders__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part12.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-06-08 agents-in-biology__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part05.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 6 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-05-07 natural-language-autoencoders__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-09 next-generation-constitutional-classifiers__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-05-22 exploit-evals__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-04-02 emotion-concepts-function__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-28 disempowerment-patterns__part05.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part13.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-29 AI-assistance-coding-skills__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-28 disempowerment-patterns__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-04-02 emotion-concepts-function__part08.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-11-04 investigating-vault-particles-with-claude__part01.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 7 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-28 disempowerment-patterns__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-08-18 Claude-accelerates-protein-design__part06.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-29 AI-assistance-coding-skills__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 agents-judgment-calls__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-19 assistant-axis__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-11-04 investigating-vault-particles-with-claude__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-16 designing-efficient-quantum-circuits__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-05-07 natural-language-autoencoders__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-20 claude-scorpion-toxin-binder-design__part01.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 8 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-19 assistant-axis__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-16 designing-efficient-quantum-circuits__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-20 claude-scorpion-toxin-binder-design__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 agents-judgment-calls__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-04-02 emotion-concepts-function__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part08.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-08-28 automated-researchers-mitigate-alignment-failures__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-09-17 claude-uplifts-biomolecular-modeling__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-11-02 provable-inference__part02.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 9 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-14 property-based-testing.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-20 claude-scorpion-toxin-binder-design__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-10-27 early-progress-drug-development__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-08-18 Claude-accelerates-protein-design__part05.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part11.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-08-28 automated-researchers-mitigate-alignment-failures__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-01-09 next-generation-constitutional-classifiers__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-07-06 global-workspace__part09.txt
+Stanza tagger processed: /home/saalf/mfte_run/papers_parts/2026-09-17 claude-uplifts-biomolecular-modeling__part03.txt
+Time spent on tagging process (micro seconds): 906889557.814
+  0%|          | 0/90 [00:00<?, ?it/s]100%|██████████| 90/90 [00:00<00:00, 22821.31it/s]
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part12.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-04 investigating-vault-particles-with-claude__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-04 investigating-vault-particles-with-claude__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-19 assistant-axis__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part06.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-29 AI-assistance-coding-skills__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-19 assistant-axis__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-02 provable-inference__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part08.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-29 AI-assistance-coding-skills__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-03-13 diff-tool__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-28 automated-researchers-mitigate-alignment-failures__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-19 assistant-axis__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-16 designing-efficient-quantum-circuits__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-14 property-based-testing.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part08.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-22 exploit-evals__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part10.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-06-08 agents-in-biology__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-06-08 agents-in-biology__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-09-17 claude-uplifts-biomolecular-modeling__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-22 exploit-evals__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-29 AI-assistance-coding-skills__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-09-17 claude-uplifts-biomolecular-modeling__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-29 AI-assistance-coding-skills__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-28 automated-researchers-mitigate-alignment-failures__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-09-17 claude-uplifts-biomolecular-modeling__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-06-08 agents-in-biology__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-03-13 diff-tool__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-19 assistant-axis__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part13.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-02 provable-inference__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-09 next-generation-constitutional-classifiers__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part07.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part11.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-09 next-generation-constitutional-classifiers__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-16 designing-efficient-quantum-circuits__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-09 next-generation-constitutional-classifiers__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part09.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part06.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part10.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-02 provable-inference__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part06.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part09.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-03-13 diff-tool__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part07.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-28 automated-researchers-mitigate-alignment-failures__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part07.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part08.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part06.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-22 exploit-evals__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-04 investigating-vault-particles-with-claude__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part08.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-29 AI-assistance-coding-skills__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part12.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-09-17 claude-uplifts-biomolecular-modeling__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-22 exploit-evals__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-29 AI-assistance-coding-skills__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-09-17 claude-uplifts-biomolecular-modeling__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-09 next-generation-constitutional-classifiers__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-16 designing-efficient-quantum-circuits__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-09 next-generation-constitutional-classifiers__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part09.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part06.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part10.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-02 provable-inference__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part06.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-03-13 diff-tool__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-28 automated-researchers-mitigate-alignment-failures__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-19 assistant-axis__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-16 designing-efficient-quantum-circuits__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-04 investigating-vault-particles-with-claude__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-04 investigating-vault-particles-with-claude__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-29 AI-assistance-coding-skills__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-28 automated-researchers-mitigate-alignment-failures__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-09-17 claude-uplifts-biomolecular-modeling__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part09.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-03-13 diff-tool__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part07.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-28 automated-researchers-mitigate-alignment-failures__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part07.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-06-08 agents-in-biology__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-03-13 diff-tool__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-19 assistant-axis__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part13.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-02 provable-inference__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-14 property-based-testing.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part08.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-22 exploit-evals__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part10.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-19 assistant-axis__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part06.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-29 AI-assistance-coding-skills__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-19 assistant-axis__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-02 provable-inference__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-07 natural-language-autoencoders__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-06-08 agents-in-biology__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-06-08 agents-in-biology__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-09 next-generation-constitutional-classifiers__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-01-28 disempowerment-patterns__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-04-02 emotion-concepts-function__part07.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-07-06 global-workspace__part11.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part08.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development__part06.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-05-22 exploit-evals__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-11-04 investigating-vault-particles-with-claude__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/papers_parts_MFTE/POS_Tagged/2026-08-18 Claude-accelerates-protein-design__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-04-02 emotion-concepts-function__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-03-13 diff-tool__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part07.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-08-18 Claude-accelerates-protein-design__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-09-17 claude-uplifts-biomolecular-modeling__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part07.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-19 assistant-axis__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-05-22 exploit-evals__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part08.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-06-08 agents-in-biology__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-03-13 diff-tool__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part06.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-28 disempowerment-patterns__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 agents-judgment-calls__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-05-07 natural-language-autoencoders__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-28 disempowerment-patterns__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-05-22 exploit-evals__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-19 assistant-axis__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-11-04 investigating-vault-particles-with-claude__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-29 AI-assistance-coding-skills__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-29 AI-assistance-coding-skills__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part05.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-08-18 Claude-accelerates-protein-design__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-04-02 emotion-concepts-function__part06.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-08-18 Claude-accelerates-protein-design__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-08-28 automated-researchers-mitigate-alignment-failures__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-08-18 Claude-accelerates-protein-design__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-04-02 emotion-concepts-function__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-06-08 agents-in-biology__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-04-02 emotion-concepts-function__part07.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-11-02 provable-inference__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-04-02 emotion-concepts-function__part05.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part10.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part06.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 agents-judgment-calls__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-05-07 natural-language-autoencoders__part05.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-09 next-generation-constitutional-classifiers__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part09.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-11-02 provable-inference__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-03-13 diff-tool__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part10.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-05-07 natural-language-autoencoders__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part12.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-06-08 agents-in-biology__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part05.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-05-07 natural-language-autoencoders__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-09 next-generation-constitutional-classifiers__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-05-22 exploit-evals__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-04-02 emotion-concepts-function__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-28 disempowerment-patterns__part05.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part13.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-29 AI-assistance-coding-skills__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-28 disempowerment-patterns__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-04-02 emotion-concepts-function__part08.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-11-04 investigating-vault-particles-with-claude__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-28 disempowerment-patterns__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-08-18 Claude-accelerates-protein-design__part06.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-29 AI-assistance-coding-skills__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 agents-judgment-calls__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-19 assistant-axis__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-11-04 investigating-vault-particles-with-claude__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-16 designing-efficient-quantum-circuits__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-05-07 natural-language-autoencoders__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-19 assistant-axis__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-16 designing-efficient-quantum-circuits__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 agents-judgment-calls__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-04-02 emotion-concepts-function__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part08.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-08-28 automated-researchers-mitigate-alignment-failures__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-09-17 claude-uplifts-biomolecular-modeling__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-11-02 provable-inference__part02.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-14 property-based-testing.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-20 claude-scorpion-toxin-binder-design__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development__part04.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-08-18 Claude-accelerates-protein-design__part05.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part11.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-08-28 automated-researchers-mitigate-alignment-failures__part03.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-01-09 next-generation-constitutional-classifiers__part01.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-07-06 global-workspace__part09.txt
+Tag counting file: /home/saalf/mfte_run/papers_parts_MFTE/MFTE_Tagged/2026-09-17 claude-uplifts-biomolecular-modeling__part03.txt
+writing statistics...
+finished!

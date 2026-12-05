@@ -1,0 +1,161 @@
+Biber's (1988) dimensions with both taggers (MAT and MFTE). See the script's header for the method.
+
+1. FEATURE PAIRINGS (per-text r between MAT's and MFTE's rates, 3391 texts; used if r >= 0.70)
+  D1    AMP       <-> AMP              r = 0.88  means   0.16 vs   0.22
+  D1    ANDC          (no MFTE equivalent: MAT only)
+  D1    AWL       <-> AWL              r = 0.97  means   5.38 vs   5.29
+  D1    CAUS      <-> CUZ              r = 0.65  means   0.08 vs   0.18   NOT USED
+  D4    COND      <-> COND             r = 0.96  means   0.11 vs   0.11
+  D5    CONJ          (no MFTE equivalent: MAT only)
+  D6    DEMO      <-> DEMO             r = 0.86  means   0.98 vs   1.16
+  D1    DEMP          (no MFTE equivalent: MAT only)
+  D1    DPAR      <-> DMA              r = 0.04  means   0.02 vs   0.02   NOT USED
+  D1    EMPH      <-> EMPH             r = 0.78  means   0.57 vs   0.32
+  D1    FPP1      <-> PP1all           r = 0.99  means   0.78 vs   0.76
+  D1    INPR      <-> QUPR             r = 0.24  means   0.01 vs   0.09   NOT USED
+  D1    JJ        <-> JJAT             r = 0.87  means   9.29 vs   7.33
+  D4    NEMD      <-> MDNE             r = 0.77  means   0.07 vs   0.14
+  D1    NN        <-> NN               r = 0.87  means  29.07 vs  34.77
+  D3    NOMZ      <-> NOMZ_all         r = 0.92  means   3.92 vs   3.30
+  D5    OSUB          (no MFTE equivalent: MAT only)
+  D3    PHC           (no MFTE equivalent: MAT only)
+  D1    PIN       <-> IN               r = 0.84  means  11.72 vs  14.30
+  D1    PIT       <-> PIT              r = 1.00  means   0.61 vs   0.60
+  D3    PLACE     <-> PLACE            r = 0.52  means   0.26 vs   0.16   NOT USED
+  D1    POMD      <-> MDCA+MDCO+MDMM   r = 1.00  means   0.79 vs   0.78
+  D4    PRMD      <-> MDWO+MDWS        r = 0.99  means   0.24 vs   0.24
+  D3    RB        <-> RB               r = 0.73  means   2.75 vs   1.57
+  D1    SPP2      <-> PP2              r = 1.00  means   0.10 vs   0.10
+  D2    SYNE          (no MFTE equivalent: MAT only)
+  D6    THVC          (no MFTE equivalent: MAT only)
+  D3    TIME      <-> TIME             r = 0.73  means   0.31 vs   0.37
+  D4    TO            (no MFTE equivalent: MAT only)
+  D2    TPP3      <-> PP3all           r = 1.00  means   0.99 vs   0.98
+  D1    TTR           (no MFTE equivalent: MAT only)
+  D2    VBD       <-> VBD              r = 0.98  means   2.29 vs   2.24
+  D1    VPRT      <-> VPRT             r = 0.97  means   4.70 vs   4.72
+  D1    XX0       <-> XX0              r = 0.93  means   0.34 vs   0.40
+  D1    [BEMA]    <-> BEMA             r = 0.91  means   1.26 vs   1.54
+  D1    [CONT]    <-> CONT             r = 0.99  means   0.21 vs   0.21
+  D5    [PASS]    <-> PASS             r = 0.95  means   0.99 vs   1.10
+  D2    [PEAS]    <-> PEAS             r = 0.98  means   0.47 vs   0.48
+  D2    [PRESP]       (no MFTE equivalent: MAT only)
+  D1    [PRIV]        (no MFTE equivalent: MAT only)
+  D1    [PROD]        (no MFTE equivalent: MAT only)
+  D2    [PUBV]        (no MFTE equivalent: MAT only)
+  D4    [SPAU]    <-> SPLIT            r = 0.88  means   0.40 vs   0.50
+  D1    [STPR]    <-> STPR             r = 0.55  means   0.04 vs   0.01   NOT USED
+  D4    [SUAV]        (no MFTE equivalent: MAT only)
+  D1    [THATD]   <-> THATD            r = 0.80  means   0.17 vs   0.11
+  D3    [WHOBJ]       (no MFTE equivalent: MAT only)
+  D3    [WHSUB]       (no MFTE equivalent: MAT only)
+  D5    [WZPAST]      (no MFTE equivalent: MAT only)
+
+2.1 DIMENSION 1: Involved vs informational
+   features: +AMP, +ANDC*, -AWL, +CAUS*, +DEMP*, +DPAR*, +EMPH, +FPP1, +INPR*, -JJ, -NN, -PIN, +PIT, +POMD, +SPP2, -TTR*, +VPRT, +XX0, +[BEMA], +[CONT], +[PRIV]*, +[PROD]*, +[STPR]*, +[THATD]   (* = MAT only; MFTE has 15 of 24)
+   means (MAT | combined): Anthropic -9.1 | -10.8, SPR -17.0 | -18.5, MICUSP -14.1 | -15.7, Papers -17.2 | -18.3, DeepMind -16.6 | -18.6, OpenAI -12.9 | -15.3, Anthropic 2024-25 -10.8 | -12.9
+   comparison                          MAT  shared:MAT  shared:MFTE          combined [95% CI]
+   SPR vs MICUSP                    -0.54       -0.57        -0.53        -0.50 [-0.67, -0.34]
+   Anthropic vs SPR                 +1.45       +1.44        +1.39        +1.41 [+1.04, +1.78]
+   Anthropic vs MICUSP              +0.95       +0.95        +0.91        +0.92 [+0.56, +1.28]
+   Anthropic vs DeepMind            +1.49       +1.51        +1.52        +1.48 [+1.06, +1.90]
+   Anthropic vs Papers              +1.73       +1.73        +1.58        +1.62 [+1.10, +2.14]
+   Anthropic vs Anthropic 2024-25   +0.35       +0.30        +0.36        +0.40 [-0.21, +1.01]
+   Anthropic vs OpenAI              +0.78       +0.81        +0.95        +0.90 [+0.49, +1.30]
+   OpenAI vs SPR                    +0.78       +0.75        +0.56        +0.63 [+0.40, +0.86]
+
+2.2 DIMENSION 2: Narrative
+   features: +SYNE*, +TPP3, +VBD, +[PEAS], +[PRESP]*, +[PUBV]*   (* = MAT only; MFTE has 3 of 6)
+   means (MAT | combined): Anthropic -2.0 | -1.9, SPR -1.8 | -1.8, MICUSP -3.3 | -3.4, Papers -2.8 | -2.8, DeepMind -1.3 | -1.3, OpenAI -2.8 | -2.7, Anthropic 2024-25 -3.1 | -3.0
+   comparison                          MAT  shared:MAT  shared:MFTE          combined [95% CI]
+   SPR vs MICUSP                    +0.82       +0.24        +0.26        +0.83 [+0.69, +0.98]
+   Anthropic vs SPR                 -0.14       -0.27        -0.09        -0.06 [-0.46, +0.33]
+   Anthropic vs MICUSP              +0.80       -0.01        +0.17        +0.90 [+0.48, +1.32]
+   Anthropic vs DeepMind            -0.39       +0.62        +0.67        -0.33 [-0.79, +0.12]
+   Anthropic vs Papers              +0.63       +1.15        +1.30        +0.75 [+0.20, +1.31]
+   Anthropic vs Anthropic 2024-25   +0.73       +0.69        +0.65        +0.72 [+0.14, +1.31]
+   Anthropic vs OpenAI              +0.47       +0.44        +0.47        +0.50 [+0.04, +0.96]
+   OpenAI vs SPR                    -0.54       -0.71        -0.58        -0.49 [-0.70, -0.28]
+
+2.3 DIMENSION 3: Explicit reference
+   features: +NOMZ, +PHC*, -PLACE*, -RB, -TIME, +[WHOBJ]*, +[WHSUB]*   (* = MAT only; MFTE has 3 of 7)
+   means (MAT | combined): Anthropic +2.6 | +3.0, SPR +6.3 | +6.3, MICUSP +6.6 | +6.5, Papers +4.3 | +4.3, DeepMind +4.9 | +5.0, OpenAI +4.4 | +4.7, Anthropic 2024-25 +4.0 | +4.4
+   comparison                          MAT  shared:MAT  shared:MFTE          combined [95% CI]
+   SPR vs MICUSP                    -0.09       -0.44        -0.35        -0.04 [-0.18, +0.11]   (MFTE has under half the features)
+   Anthropic vs SPR                 -1.34       -0.60        -0.42        -1.24 [-1.53, -0.96]   (MFTE has under half the features)
+   Anthropic vs MICUSP              -1.73       -1.16        -0.89        -1.57 [-1.92, -1.21]   (MFTE has under half the features)
+   Anthropic vs DeepMind            -0.90       -0.45        -0.24        -0.82 [-1.26, -0.38]   (MFTE has under half the features)
+   Anthropic vs Papers              -1.13       -1.55        -1.44        -0.94 [-1.52, -0.36]   (MFTE has under half the features)
+   Anthropic vs Anthropic 2024-25   -0.69       -0.84        -0.96        -0.73 [-1.46, +0.00]   (MFTE has under half the features)
+   Anthropic vs OpenAI              -0.90       -0.90        -0.92        -0.91 [-1.34, -0.48]   (MFTE has under half the features)
+   OpenAI vs SPR                    -0.63       +0.17        +0.36        -0.55 [-0.75, -0.36]   (MFTE has under half the features)
+
+2.4 DIMENSION 4: Overt persuasion
+   features: +COND, +NEMD, +PRMD, +TO*, +[SPAU], +[SUAV]*   (* = MAT only; MFTE has 4 of 6)
+   means (MAT | combined): Anthropic -0.4 | +0.6, SPR -2.5 | -1.8, MICUSP +0.4 | +1.1, Papers -3.7 | -3.3, DeepMind +0.1 | +1.0, OpenAI -0.7 | +0.3, Anthropic 2024-25 +0.1 | +1.2
+   comparison                          MAT  shared:MAT  shared:MFTE          combined [95% CI]
+   SPR vs MICUSP                    -0.96       -1.11        -1.01        -0.88 [-1.06, -0.71]
+   Anthropic vs SPR                 +0.82       +0.54        +0.66        +0.86 [+0.46, +1.27]
+   Anthropic vs MICUSP              -0.28       -0.69        -0.47        -0.16 [-0.52, +0.21]
+   Anthropic vs DeepMind            -0.20       +0.26        +0.32        -0.12 [-0.57, +0.32]
+   Anthropic vs Papers              +1.51       +1.28        +1.54        +1.65 [+1.08, +2.21]
+   Anthropic vs Anthropic 2024-25   -0.19       +0.19        +0.09        -0.22 [-1.00, +0.55]
+   Anthropic vs OpenAI              +0.11       +0.29        +0.27        +0.12 [-0.31, +0.55]
+   OpenAI vs SPR                    +0.72       +0.28        +0.38        +0.73 [+0.48, +0.98]
+
+2.5 DIMENSION 5: Abstract information
+   features: +CONJ*, +OSUB*, +[PASS], +[WZPAST]*   (* = MAT only; MFTE has 1 of 4)
+   means (MAT | combined): Anthropic +2.0 | +2.1, SPR +2.6 | +2.8, MICUSP +4.7 | +5.0, Papers +3.6 | +3.8, DeepMind +0.2 | +0.3, OpenAI +1.4 | +1.5, Anthropic 2024-25 +2.7 | +2.8
+   comparison                          MAT  shared:MAT  shared:MFTE          combined [95% CI]
+   SPR vs MICUSP                    -0.73       -0.72        -0.75        -0.75 [-0.90, -0.59]   (MFTE has under half the features)
+   Anthropic vs SPR                 -0.24       -0.76        -0.80        -0.26 [-0.58, +0.06]   (MFTE has under half the features)
+   Anthropic vs MICUSP              -1.16       -1.44        -1.51        -1.20 [-1.55, -0.85]   (MFTE has under half the features)
+   Anthropic vs DeepMind            +0.84       +0.53        +0.56        +0.85 [+0.41, +1.29]   (MFTE has under half the features)
+   Anthropic vs Papers              -0.73       -0.67        -0.67        -0.74 [-1.34, -0.14]   (MFTE has under half the features)
+   Anthropic vs Anthropic 2024-25   -0.34       -0.07        -0.01        -0.33 [-0.91, +0.26]   (MFTE has under half the features)
+   Anthropic vs OpenAI              +0.27       -0.00        +0.02        +0.28 [-0.14, +0.69]   (MFTE has under half the features)
+   OpenAI vs SPR                    -0.44       -0.73        -0.78        -0.46 [-0.68, -0.23]   (MFTE has under half the features)
+
+2.6 DIMENSION 6: On-line elaboration
+   features: +DEMO, +THVC*   (* = MAT only; MFTE has 1 of 2)
+   means (MAT | combined): Anthropic +0.2 | +0.9, SPR +0.2 | +0.7, MICUSP +0.2 | +0.6, Papers -0.4 | -0.1, DeepMind -0.7 | -0.2, OpenAI +0.1 | +0.5, Anthropic 2024-25 +0.5 | +1.3
+   comparison                          MAT  shared:MAT  shared:MFTE          combined [95% CI]
+   SPR vs MICUSP                    +0.01       -0.19        -0.12        +0.06 [-0.10, +0.21]
+   Anthropic vs SPR                 -0.01       +0.48        +0.61        +0.12 [-0.23, +0.47]
+   Anthropic vs MICUSP              -0.00       +0.29        +0.51        +0.20 [-0.18, +0.58]
+   Anthropic vs DeepMind            +0.82       +0.45        +0.47        +0.82 [+0.36, +1.27]
+   Anthropic vs Papers              +0.51       +0.85        +1.14        +0.77 [+0.17, +1.36]
+   Anthropic vs Anthropic 2024-25   -0.18       -0.14        -0.28        -0.30 [-0.94, +0.33]
+   Anthropic vs OpenAI              +0.15       +0.06        +0.20        +0.27 [-0.17, +0.71]
+   OpenAI vs SPR                    -0.13       +0.43        +0.43        -0.09 [-0.30, +0.12]
+
+3. WHAT DRIVES EACH DIFFERENCE: contribution of each feature = its sign x (Anthropic mean z - comparison mean z);
+   the contributions add up to the difference in mean dimension score. MAT | MFTE (MFTE only where it has the feature)
+   D1 Anthropic vs SPR (mean difference +8.0): NN +1.2 | +1.3; PIT +0.9 | +0.9; JJ +0.8 | +0.9; ANDC +0.8; PIN +0.8 | +0.5; AWL +0.7 | +0.7; FPP1 +0.6 | +0.6; EMPH +0.5 | +0.3; TTR -0.5; XX0 +0.3 | +0.4
+   D1 Anthropic vs MICUSP (mean difference +5.0): PIT +0.7 | +0.7; EMPH +0.7 | +0.3; FPP1 +0.6 | +0.6; TTR -0.6; ANDC +0.6; PIN +0.6 | +0.4; POMD +0.4 | +0.3; [PRIV] +0.3; [BEMA] -0.3 | -0.3; JJ +0.3 | +0.5; [CONT] +0.3 | +0.3
+   D1 Anthropic vs DeepMind (mean difference +7.5): JJ +1.2 | +1.2; AWL +1.1 | +1.1; NN +0.8 | +1.1; PIT +0.7 | +0.7; ANDC +0.6; [BEMA] +0.6 | +0.7; XX0 +0.5 | +0.5; EMPH +0.4 | +0.2; DEMP +0.3
+   D1 Anthropic vs OpenAI (mean difference +3.9): AWL +0.9 | +0.8; JJ +0.7 | +0.8; PIT +0.7 | +0.7; [BEMA] +0.4 | +0.5; ANDC -0.3
+   D2 Anthropic vs SPR (mean difference -0.3): [PUBV] -0.6; SYNE +0.3
+   D2 Anthropic vs MICUSP (mean difference +1.3): [PRESP] +0.7; [PUBV] +0.4; VBD +0.3 | +0.3
+   D2 Anthropic vs DeepMind (mean difference -0.7): [PRESP] -1.8; VBD +0.4 | +0.4
+   D2 Anthropic vs OpenAI (mean difference +0.7): SYNE +0.4
+   D3 Anthropic vs SPR (mean difference -3.7): PHC -2.0; PLACE -0.6; RB -0.6 | -0.4
+   D3 Anthropic vs MICUSP (mean difference -4.0): PHC -1.7; NOMZ -0.7 | -0.5; RB -0.6 | -0.3; PLACE -0.5; TIME -0.4 | -0.3
+   D3 Anthropic vs DeepMind (mean difference -2.4): PHC -2.2; NOMZ -0.4 | -0.5; RB -0.3 | -0.2
+   D3 Anthropic vs OpenAI (mean difference -1.8): PHC -1.1; NOMZ -0.8 | -0.8
+   D4 Anthropic vs SPR (mean difference +2.0): PRMD +0.6 | +0.5; TO +0.6; [SUAV] +0.5; COND +0.3 | +0.4
+   D4 Anthropic vs MICUSP (mean difference -0.8): NEMD -0.7 | -0.6; TO +0.3; [SPAU] -0.3 | -0.1
+   D4 Anthropic vs DeepMind (mean difference -0.5): TO -0.7; COND +0.5 | +0.5; [SPAU] -0.3 | -0.2
+   D4 Anthropic vs OpenAI (mean difference +0.2): PRMD +0.3 | +0.3
+   D5 Anthropic vs SPR (mean difference -0.6): [PASS] -0.5 | -0.6; [WZPAST] -0.4; OSUB +0.3
+   D5 Anthropic vs MICUSP (mean difference -2.7): [PASS] -1.2 | -1.3; CONJ -1.0; OSUB -0.4
+   D5 Anthropic vs DeepMind (mean difference +1.8): CONJ +1.1; OSUB +0.5
+   D5 Anthropic vs OpenAI (mean difference +0.6): CONJ +0.9
+   D6 Anthropic vs SPR (mean difference -0.0): THVC -0.5; DEMO +0.5 | +0.7
+   D6 Anthropic vs MICUSP (mean difference -0.0):  
+   D6 Anthropic vs DeepMind (mean difference +1.0): THVC +0.5; DEMO +0.5 | +0.6
+   D6 Anthropic vs OpenAI (mean difference +0.2):  
+
+Reading: "shared: MAT" and "shared: MFTE" use the same features, so their difference is the tagger; "combined"
+against "MAT" is the published score with MFTE substituted wherever it can be. Where MFTE has under half a
+dimension's features, the combined score is still mostly MAT's.

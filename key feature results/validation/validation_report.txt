@@ -1,0 +1,114 @@
+VALIDATION OF THE KEY FEATURE ANALYSIS
+======================================================================
+texts loaded: {'Anthropic': 110, 'SPR': 2943, 'MICUSP': 153, 'Papers': 20}
+
+T1  RATE BASIS (MAT normalises per 100 "Tokens"; are those words?)
+  Anthropic MAT Tokens / word tokens = 0.985  (punctuation is not counted, so it cannot bias rates)
+  SPR       MAT Tokens / word tokens = 0.991  (punctuation is not counted, so it cannot bias rates)
+  MICUSP    MAT Tokens / word tokens = 0.979  (punctuation is not counted, so it cannot bias rates)
+  Papers    MAT Tokens / word tokens = 0.960  (punctuation is not counted, so it cannot bias rates)
+
+T2  LEXICAL TAGGING ERRORS IN HEADLINE FEATURES
+  Anthropic NN: "%" 1,336 (1.4% of NN); FPP1: "US" (country) 178 (2.2% of FPP1); POMD: month "May" 18 (0.5% of POMD); PIT: "IT" (information technology) 15 (0.3% of PIT); FPP1: Roman numeral I 3 (0.0% of FPP1)
+  SPR       NN: "%" 2,443 (0.4% of NN); FPP1: "US" (country) 198 (1.6% of FPP1); POMD: month "May" 124 (0.8% of POMD); FPP1: Roman numeral I 27 (0.2% of FPP1); PIT: "IT" (information technology) 24 (0.2% of PIT)
+  MICUSP    NN: "%" 447 (0.4% of NN); FPP1: "US" (country) 126 (4.7% of FPP1); FPP1: Roman numeral I 13 (0.5% of FPP1); POMD: month "May" 12 (0.4% of POMD)
+  Papers    NN: "%" 481 (0.9% of NN); PIT: "IT" (information technology) 2 (0.1% of PIT); POMD: month "May" 1 (0.1% of POMD)
+  d with and without the errors (US, IT, %):
+    FPP1  SPR vs MICUSP: +0.04 -> +0.06 | Anthropic vs SPR: +1.78 -> +1.73 | Anthropic vs MICUSP: +1.48 -> +1.46 | Anthropic vs Papers: +0.86 -> +0.81
+    PIT   SPR vs MICUSP: -0.26 -> -0.26 | Anthropic vs SPR: +1.12 -> +1.11 | Anthropic vs MICUSP: +0.95 -> +0.94 | Anthropic vs Papers: +1.14 -> +1.12
+    NN    SPR vs MICUSP: +1.11 -> +1.11 | Anthropic vs SPR: -1.33 -> -1.33 | Anthropic vs MICUSP: -0.22 -> -0.22 | Anthropic vs Papers: -0.59 -> -0.59
+
+T3  TEXT LENGTH: one random 400-word window per text (equal-length units in every corpus)
+  words per text: Anthropic median 2,678 (min 340), SPR median 599 (min 192), MICUSP median 2,091 (min 324), Papers median 7,681 (min 2,437)
+  texts with >= 400 words (kept): Anthropic 109/110, SPR 2622/2943, MICUSP 152/153, Papers 20/20
+  SPR vs MICUSP: r(full, window) = 0.98; same sign 18/19; same key/not-key call 15/19; mean |change| 0.13
+  Anthropic vs SPR: r(full, window) = 0.99; same sign 19/19; same key/not-key call 16/19; mean |change| 0.23
+  Anthropic vs MICUSP: r(full, window) = 0.99; same sign 19/19; same key/not-key call 17/19; mean |change| 0.19
+  Anthropic vs Papers: r(full, window) = 0.93; same sign 17/19; same key/not-key call 16/19; mean |change| 0.28
+  headline features, full text -> 400-word window:
+    FPP1            SPR vs MICUSP +0.06 -> +0.12 | Anthropic vs SPR +1.73 -> +1.30 | Anthropic vs MICUSP +1.46 -> +1.22 | Anthropic vs Papers +0.81 -> +0.72
+    [CONT]          SPR vs MICUSP +0.65 -> +0.58 | Anthropic vs SPR +0.98 -> +0.64 | Anthropic vs MICUSP +1.65 -> +1.14 | Anthropic vs Papers +1.72 -> +1.28
+    RB              SPR vs MICUSP -0.04 -> +0.11 | Anthropic vs SPR +1.18 -> +0.93 | Anthropic vs MICUSP +1.30 -> +1.05 | Anthropic vs Papers +1.54 -> +0.65
+    PIT             SPR vs MICUSP -0.26 -> -0.18 | Anthropic vs SPR +1.11 -> +0.89 | Anthropic vs MICUSP +0.94 -> +0.69 | Anthropic vs Papers +1.12 -> +1.14
+    NN              SPR vs MICUSP +1.11 -> +0.95 | Anthropic vs SPR -1.33 -> -1.13 | Anthropic vs MICUSP -0.22 -> -0.18 | Anthropic vs Papers -0.59 -> -0.44
+    PIN             SPR vs MICUSP +0.48 -> +0.44 | Anthropic vs SPR -1.33 -> -1.02 | Anthropic vs MICUSP -0.98 -> -0.64 | Anthropic vs Papers +0.05 -> +0.22
+    PHC             SPR vs MICUSP +0.18 -> +0.14 | Anthropic vs SPR -1.09 -> -0.92 | Anthropic vs MICUSP -1.09 -> -0.76 | Anthropic vs Papers +0.12 -> -0.06
+    ANDC            SPR vs MICUSP -0.28 -> -0.30 | Anthropic vs SPR +1.10 -> +0.94 | Anthropic vs MICUSP +0.79 -> +0.58 | Anthropic vs Papers -0.02 -> -0.04
+    AWL             SPR vs MICUSP +0.70 -> +0.64 | Anthropic vs SPR -1.03 -> -0.73 | Anthropic vs MICUSP -0.28 -> -0.05 | Anthropic vs Papers -0.74 -> -0.72
+    [PASS]+[BYPA]   SPR vs MICUSP -0.71 -> -0.58 | Anthropic vs SPR -0.83 -> -0.66 | Anthropic vs MICUSP -1.50 -> -1.08 | Anthropic vs Papers -0.60 -> -0.43
+    POMD+NEMD+PRMD  SPR vs MICUSP -0.71 -> -0.61 | Anthropic vs SPR +0.56 -> +0.39 | Anthropic vs MICUSP -0.20 -> -0.21 | Anthropic vs Papers +1.31 -> +0.63
+    VBD             SPR vs MICUSP +0.55 -> +0.51 | Anthropic vs SPR +0.18 -> +0.01 | Anthropic vs MICUSP +0.67 -> +0.48 | Anthropic vs Papers +0.67 -> +0.42
+    PRMD            SPR vs MICUSP -0.94 -> -0.65 | Anthropic vs SPR +0.79 -> +0.47 | Anthropic vs MICUSP -0.30 -> -0.28 | Anthropic vs Papers +1.41 -> +0.62
+    NEMD            SPR vs MICUSP -0.87 -> -0.65 | Anthropic vs SPR +0.19 -> +0.11 | Anthropic vs MICUSP -0.80 -> -0.57 | Anthropic vs Papers -0.06 -> -0.14
+    COND            SPR vs MICUSP -0.54 -> -0.33 | Anthropic vs SPR +0.50 -> +0.30 | Anthropic vs MICUSP -0.07 -> -0.02 | Anthropic vs Papers +0.84 -> +0.70
+    PRED            SPR vs MICUSP -0.36 -> -0.28 | Anthropic vs SPR +0.18 -> +0.02 | Anthropic vs MICUSP -0.24 -> -0.25 | Anthropic vs Papers +1.02 -> +0.70
+    [BEMA]          SPR vs MICUSP -0.60 -> -0.45 | Anthropic vs SPR +0.10 -> +0.02 | Anthropic vs MICUSP -0.57 -> -0.42 | Anthropic vs Papers +1.10 -> +0.79
+    JJ              SPR vs MICUSP +0.54 -> +0.35 | Anthropic vs SPR -0.89 -> -0.65 | Anthropic vs MICUSP -0.34 -> -0.26 | Anthropic vs Papers -0.81 -> -0.74
+    TTR             SPR vs MICUSP +0.20 -> +0.60 | Anthropic vs SPR +0.67 -> +0.34 | Anthropic vs MICUSP +0.83 -> +0.88 | Anthropic vs Papers -0.11 -> +0.36
+
+T4  TYPE-TOKEN RATIO AND SHORT TEXTS
+  Anthropic texts under 400 words: 1 (1%); their TTR is computed on fewer words
+  SPR       texts under 400 words: 321 (11%); their TTR is computed on fewer words
+  MICUSP    texts under 400 words: 1 (1%); their TTR is computed on fewer words
+  Papers    texts under 400 words: 0 (0%); their TTR is computed on fewer words
+  TTR d on 400-word windows (equal length): SPR vs MICUSP +0.60 | Anthropic vs SPR +0.34 | Anthropic vs MICUSP +0.88 | Anthropic vs Papers +0.36
+
+T5  DISTRIBUTIONS: zero-inflation and robust effect sizes for every key feature (|d| > 0.5)
+  SPR vs MICUSP          13 key features: Cliff's delta >= 0.33 (medium) for 12; d on log rates > 0.5 for 13; >40% zero texts in one corpus: CONC, COND, [CONT], NEMD
+      not robust: [CONT] (d +0.65, delta +0.25)
+  Anthropic vs SPR       24 key features: Cliff's delta >= 0.33 (medium) for 20; d on log rates > 0.5 for 24; >40% zero texts in one corpus: [CONT]
+      not robust: THVC (d -0.58, delta -0.26), TO (d +0.49, delta +0.31), VPRT (d +0.53, delta +0.29), [WZPAST] (d -0.59, delta -0.27)
+  Anthropic vs MICUSP    26 key features: Cliff's delta >= 0.33 (medium) for 23; d on log rates > 0.5 for 26; >40% zero texts in one corpus: [CONT]
+      not robust: [BEMA] (d -0.57, delta -0.30), CONC (d -0.55, delta -0.26), CONJ (d -0.57, delta -0.28)
+  Anthropic vs Papers    29 key features: Cliff's delta >= 0.33 (medium) for 22; d on log rates > 0.5 for 27; >40% zero texts in one corpus: [CONT], SPP2
+      not robust: CONJ (d -0.46, delta -0.27), NN (d -0.59, delta -0.30), NOMZ (d -0.53, delta -0.27), [PASS] (d -0.60, delta -0.32), VBD (d +0.67, delta +0.32), XX0 (d +0.60, delta +0.31), [PASS]+[BYPA] (d -0.60, delta -0.32)
+
+T7  CLUSTERING: Anthropic texts are grouped in 7 teams; cluster bootstrap (teams, then texts)
+  Anthropic vs SPR    FPP1            d +1.73  plain CI [+1.54, +1.97]  team-cluster CI [+1.40, +2.25]
+  Anthropic vs SPR    [CONT]          d +0.98  plain CI [+0.80, +1.17]  team-cluster CI [+0.64, +1.59]
+  Anthropic vs SPR    RB              d +1.18  plain CI [+1.01, +1.35]  team-cluster CI [+0.86, +1.66]
+  Anthropic vs SPR    PIT             d +1.11  plain CI [+0.94, +1.29]  team-cluster CI [+0.64, +1.62]
+  Anthropic vs SPR    NN              d -1.33  plain CI [-1.51, -1.16]  team-cluster CI [-1.88, -0.90]
+  Anthropic vs SPR    PIN             d -1.33  plain CI [-1.55, -1.12]  team-cluster CI [-1.99, -0.87]
+  Anthropic vs SPR    PHC             d -1.09  plain CI [-1.23, -0.93]  team-cluster CI [-1.31, -0.89]
+  Anthropic vs SPR    [PASS]+[BYPA]   d -0.83  plain CI [-0.99, -0.68]  team-cluster CI [-1.01, -0.63]
+  Anthropic vs SPR    AWL             d -1.03  plain CI [-1.23, -0.84]  team-cluster CI [-1.28, -0.75]
+  Anthropic vs MICUSP FPP1            d +1.46  plain CI [+1.09, +1.89]  team-cluster CI [+1.06, +2.05]
+  Anthropic vs MICUSP [CONT]          d +1.65  plain CI [+1.44, +1.91]  team-cluster CI [+1.27, +2.43]
+  Anthropic vs MICUSP RB              d +1.30  plain CI [+1.05, +1.58]  team-cluster CI [+0.92, +1.93]
+  Anthropic vs MICUSP PIT             d +0.94  plain CI [+0.71, +1.18]  team-cluster CI [+0.42, +1.54]
+  Anthropic vs MICUSP NN              d -0.22  plain CI [-0.47, +0.04]  team-cluster CI [-0.80, +0.27]
+  Anthropic vs MICUSP PIN             d -0.98  plain CI [-1.24, -0.71]  team-cluster CI [-1.79, -0.43]
+  Anthropic vs MICUSP PHC             d -1.09  plain CI [-1.36, -0.85]  team-cluster CI [-1.45, -0.81]
+  Anthropic vs MICUSP [PASS]+[BYPA]   d -1.50  plain CI [-1.78, -1.28]  team-cluster CI [-1.77, -1.26]
+  Anthropic vs MICUSP AWL             d -0.28  plain CI [-0.51, -0.05]  team-cluster CI [-0.58, +0.03]
+
+T8  NEAR-DUPLICATES IN THE PRESS-RELEASE SAMPLE (8-word shingles)
+  pairs sharing >= 50% of the shorter text: 0; texts involved: 0 of 2943
+
+T9  CHANCE KEY FEATURES: expected number of |d| > 0.5 if two corpora did not differ at all
+  SPR vs MICUSP: n = 2943 vs 153, SE(d) ~ 0.083; P(|d| > 0.5 by chance) = 0.0000; expected chance key features out of 79: 0.00
+  Anthropic vs SPR: n = 110 vs 2943, SE(d) ~ 0.097; P(|d| > 0.5 by chance) = 0.0000; expected chance key features out of 79: 0.00
+  Anthropic vs MICUSP: n = 110 vs 153, SE(d) ~ 0.125; P(|d| > 0.5 by chance) = 0.0001; expected chance key features out of 79: 0.01
+  Anthropic vs Papers: n = 110 vs 20, SE(d) ~ 0.243; P(|d| > 0.5 by chance) = 0.0397; expected chance key features out of 79: 3.14
+  MICUSP vs Papers: n = 153 vs 20, SE(d) ~ 0.238; P(|d| > 0.5 by chance) = 0.0355; expected chance key features out of 79: 2.80
+  SPR vs Papers: n = 2943 vs 20, SE(d) ~ 0.224; P(|d| > 0.5 by chance) = 0.0258; expected chance key features out of 79: 2.04
+
+T6  INDEPENDENT TAGGER (NLTK averaged perceptron, Penn tags) vs MAT (Stanford tagger)
+  SPR vs MICUSP: r = 0.98; same sign 13/13; same key/not-key call 12/13
+  Anthropic vs SPR: r = 0.99; same sign 13/13; same key/not-key call 13/13
+  Anthropic vs MICUSP: r = 0.97; same sign 13/13; same key/not-key call 12/13
+  Anthropic vs Papers: r = 0.97; same sign 12/13; same key/not-key call 13/13
+    nouns              SPR vs MICUSP MAT +1.11 / NLTK +0.71 | Anthropic vs SPR MAT -1.33 / NLTK -1.20 | Anthropic vs MICUSP MAT -0.22 / NLTK -0.54 | Anthropic vs Papers MAT -0.59 / NLTK -1.46
+    adjectives         SPR vs MICUSP MAT +0.54 / NLTK +0.31 | Anthropic vs SPR MAT -0.89 / NLTK -0.70 | Anthropic vs MICUSP MAT -0.34 / NLTK -0.42 | Anthropic vs Papers MAT -0.81 / NLTK -0.77
+    adverbs            SPR vs MICUSP MAT -0.04 / NLTK -0.33 | Anthropic vs SPR MAT +1.18 / NLTK +0.88 | Anthropic vs MICUSP MAT +1.30 / NLTK +0.52 | Anthropic vs Papers MAT +1.54 / NLTK +1.24
+    past tense         SPR vs MICUSP MAT +0.55 / NLTK +0.54 | Anthropic vs SPR MAT +0.18 / NLTK +0.18 | Anthropic vs MICUSP MAT +0.67 / NLTK +0.66 | Anthropic vs Papers MAT +0.67 / NLTK +0.56
+    modals             SPR vs MICUSP MAT -0.71 / NLTK -0.75 | Anthropic vs SPR MAT +0.56 / NLTK +0.58 | Anthropic vs MICUSP MAT -0.20 / NLTK -0.23 | Anthropic vs Papers MAT +1.31 / NLTK +1.25
+    prediction modals  SPR vs MICUSP MAT -0.94 / NLTK -0.96 | Anthropic vs SPR MAT +0.79 / NLTK +0.81 | Anthropic vs MICUSP MAT -0.30 / NLTK -0.31 | Anthropic vs Papers MAT +1.41 / NLTK +1.41
+    necessity modals   SPR vs MICUSP MAT -0.87 / NLTK -0.88 | Anthropic vs SPR MAT +0.19 / NLTK +0.20 | Anthropic vs MICUSP MAT -0.80 / NLTK -0.81 | Anthropic vs Papers MAT -0.06 / NLTK -0.09
+    first person       SPR vs MICUSP MAT +0.06 / NLTK +0.04 | Anthropic vs SPR MAT +1.73 / NLTK +1.75 | Anthropic vs MICUSP MAT +1.46 / NLTK +1.46 | Anthropic vs Papers MAT +0.81 / NLTK +0.77
+    it                 SPR vs MICUSP MAT -0.26 / NLTK -0.28 | Anthropic vs SPR MAT +1.11 / NLTK +1.12 | Anthropic vs MICUSP MAT +0.94 / NLTK +0.93 | Anthropic vs Papers MAT +1.12 / NLTK +1.08
+    contractions       SPR vs MICUSP MAT +0.65 / NLTK +0.64 | Anthropic vs SPR MAT +0.98 / NLTK +1.00 | Anthropic vs MICUSP MAT +1.65 / NLTK +1.65 | Anthropic vs Papers MAT +1.72 / NLTK +1.73
+    prepositions       SPR vs MICUSP MAT +0.48 / NLTK +0.33 | Anthropic vs SPR MAT -1.33 / NLTK -0.90 | Anthropic vs MICUSP MAT -0.98 / NLTK -0.67 | Anthropic vs Papers MAT +0.05 / NLTK -0.02
+    conditionals       SPR vs MICUSP MAT -0.54 / NLTK -0.56 | Anthropic vs SPR MAT +0.50 / NLTK +0.50 | Anthropic vs MICUSP MAT -0.07 / NLTK -0.08 | Anthropic vs Papers MAT +0.84 / NLTK +0.82
+    passives           SPR vs MICUSP MAT -0.71 / NLTK -0.74 | Anthropic vs SPR MAT -0.83 / NLTK -0.80 | Anthropic vs MICUSP MAT -1.50 / NLTK -1.51 | Anthropic vs Papers MAT -0.60 / NLTK -0.68

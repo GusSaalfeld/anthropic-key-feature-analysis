@@ -1,0 +1,55 @@
+d across comparisons (SPR, students, papers, paired, DeepMind, years):
+  [PRESP]   SPR +0.19 | students +0.88 | papers +0.08 | paired +0.46 (12/20) | DeepMind -1.22 | years +0.19
+  TO        SPR +0.51 | students +0.34 | papers +1.81 | paired +2.28 (20/20) | DeepMind -0.64 | years -0.62
+  THVC      SPR -0.57 | students -0.39 | papers -0.11 | paired -0.16 (7/20) | DeepMind +0.94 | years -0.14
+  [THATD]   SPR +0.25 | students +0.90 | papers +0.72 | paired +0.67 (14/20) | DeepMind +0.05 | years +0.09
+  TOBJ      SPR +0.54 | students +0.19 | papers +0.40 | paired +0.47 (14/20) | DeepMind +0.81 | years +0.00
+  TSUB      SPR -0.00 | students +0.63 | papers +0.58 | paired +1.29 (16/20) | DeepMind -0.26 | years -0.03
+  [WHQU]    SPR +0.37 | students +0.55 | papers +0.52 | paired +0.48 (7/20) | DeepMind +0.19 | years -0.20
+
+Present-participle clauses: all -> without "according (to)" -> also without sentence-initial -ing (often gerund subjects)
+  Anthropic vs SPR     d +0.18 -> +0.42 -> +0.26
+  Anthropic vs MICUSP  d +0.89 -> +1.11 -> +0.87
+  Anthropic vs Papers  d +0.14 -> +0.15 -> -0.30
+
+That-complements: that-clause after verb | omitted that | both together
+  Anthropic vs SPR     -0.58 | +0.25 | -0.34
+  Anthropic vs MICUSP  -0.38 | +0.91 | +0.11
+  Anthropic vs Papers  -0.08 | +0.74 | +0.28
+
+Most common verbs before "that"-clauses (per 1,000 words):
+  Anthropic found 0.27, find 0.16, suggests 0.14, suggest 0.12, and 0.08, shows 0.08, suggesting 0.07, show 0.07, means 0.06, note 0.06
+  SPR       found 0.71, showed 0.22, show 0.21, suggest 0.18, suggests 0.16, shows 0.16, shown 0.13, discovered 0.10, and 0.08, demonstrated 0.07
+  MICUSP    found 0.22, and 0.11, shown 0.10, stated 0.09, suggest 0.08, noted 0.08, shows 0.07, suggests 0.07, ensure 0.07, showed 0.07
+  Papers    find 0.39, suggest 0.20, found 0.19, suggests 0.16, note 0.16, , 0.11, show 0.11, suggesting 0.11, indicate 0.07, demonstrate 0.06
+
+Most common words before infinitive "to" (per 1,000 words):
+  Anthropic . 0.59, able 0.53, claude 0.42, likely 0.40, how 0.31, need 0.30, ability 0.27, it 0.25, us 0.22, way 0.22
+  SPR       able 0.66, . 0.38, likely 0.38, need 0.38, used 0.37, ability 0.25, , 0.23, is 0.19, way 0.18, order 0.17
+  MICUSP    able 0.56, order 0.52, used 0.41, is 0.40, need 0.32, . 0.29, ability 0.22, likely 0.21, have 0.17, important 0.16
+  Papers    . 0.61, model 0.23, appear 0.19, used 0.18, ability 0.14, designed 0.14, asked 0.14, , 0.13, appears 0.12, is 0.12
+
+Wh-questions: position
+  Anthropic inside sentence 10%, line-initial 90%  (n = 145)
+  SPR       inside sentence 33%, line-initial 67%  (n = 302)
+  MICUSP    line-initial 82%, inside sentence 18%  (n = 40)
+  Papers    line-initial 56%, inside sentence 44%  (n = 25)
+Context features (d vs SPR | vs MICUSP | SPR vs MICUSP):
+  [WZPRES]  -0.15 | -0.06 | +0.11
+  [WZPAST]  -0.59 | -0.31 | +0.34
+  [PUBV]    -0.84 | +0.78 | +1.37
+  [SUAV]    +0.65 | +0.30 | -0.35
+  [PRIV]    +0.33 | +0.71 | +0.28
+  FPP1      +1.79 | +1.48 | +0.03
+  NOMZ      -0.18 | -0.67 | -0.45
+  ANDC      +1.11 | +0.77 | -0.30
+
+Anthropic: object that-relatives followed by a pronoun 30% (n = 629); MAT wh-questions that end in "?" 85% (n = 145); question marks per 1,000 words 1.17, of which standalone short lines (likely headings) 23%
+
+SPR: object that-relatives followed by a pronoun 28% (n = 1672); MAT wh-questions that end in "?" 56% (n = 302); question marks per 1,000 words 0.45, of which standalone short lines (likely headings) 22%
+
+MICUSP: object that-relatives followed by a pronoun 25% (n = 508); MAT wh-questions that end in "?" 62% (n = 40); question marks per 1,000 words 0.25, of which standalone short lines (likely headings) 0%
+
+Papers: object that-relatives followed by a pronoun 21% (n = 249); MAT wh-questions that end in "?" 80% (n = 25); question marks per 1,000 words 2.39, of which standalone short lines (likely headings) 2%
+
+DeepMind: object that-relatives followed by a pronoun 31% (n = 26); MAT wh-questions that end in "?" 70% (n = 10); question marks per 1,000 words 0.31, of which standalone short lines (likely headings) 7%

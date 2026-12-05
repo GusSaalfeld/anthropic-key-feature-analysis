@@ -1,0 +1,20 @@
+Sensitivity of five key features to word senses found in the qualitative review (feature_examples.txt).
+Each feature is recomputed without the forms that, in the Anthropic texts, mostly carry a different sense:
+  [PUBV], vb_comm  "write, writes, writing, wrote, written" (mostly writing code, firmware or memory) and,
+                   for vb_comm, "ask" forms too (mostly prompting a model, or survey questions)
+  PLACE            "across" (mostly non-spatial: "across runs", "across tasks")
+  nn_proper        "AI" (the tagger tags it NNP, as it does other acronyms such as HIV)
+  nn_place         "environment(s), state(s), field(s)" (software environments, model states, fields of study)
+
+Cohen's d (chapter's formula), with and without those forms:
+feature                                     SPR vs MICUSP  Anthropic vs SPR  Anthropic vs MICUSP
+[PUBV]                                              +1.38             -0.85                +0.80
+[PUBV] without write                                +1.39             -1.20                +0.34
+vb_comm                                             +0.80             -0.09                +0.74
+vb_comm without write/ask                           +0.83             -0.52                +0.33
+PLACE                                               -0.15             +0.78                +0.69
+PLACE without across                                -0.28             +0.47                +0.15
+nn_proper                                           +0.76             -0.86                -0.03
+nn_proper without AI                                +0.76             -1.06                -0.27
+nn_place                                            -0.45             -0.35                -0.87
+nn_place without environment/state/field            -0.43             -0.36                -0.85

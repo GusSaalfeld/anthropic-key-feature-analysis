@@ -1,0 +1,97 @@
+replay identical to the analysed text: 110 of 110
+hyperlinks in the 110 cleaned articles: 3001, of which inside paragraphs: 2188
+
+== byline: 26 removals in 20 articles, 283 words
+   [2026-10-27 agents-judgment-calls] Amac Herdagdelen, Hailey Joren, Alex Tamkin
+   [2026-10-16 ai-expectations-gap] Szymon Sacher, Tess Cotter, Charles I. Jones, Anton Korinek, Peter McCrory
+   [2026-10-16 employment-at-anthropic] Nathan Wilmers, Regina Catipon, Maxim Massenkoff, Peter McCrory
+   [2026-11-05 how-researchers-use-claude] Johannes Hermle*, Ben Jones*, Lukas Althoff*, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, Peter McCrory
+   [2026-11-05 how-researchers-use-claude] *Lead authors of the report
+   [2026-11-23 working-with-ai] Nathan Wilmers, Maxim Massenkoff, Peter McCrory
+   [2025-12-01 smart-contracts] *MATS and the Anthropic Fellows program
+   [2026-02-05 zero-days] Nicholas Carlini*, Keane Lucas*, Evyatar Ben Asher*, Newton Cheng, Hasnain Lakhani, David Forsythe, and Kyla Guru
+   [2026-02-05 zero-days] *indicates equal contribution
+   [2026-03-06 exploit] Evyatar Ben Asher, Keane Lucas, Nicholas Carlini, Newton Cheng, and Daniel Freeman
+   [2026-04-07 mythos-preview] Nicholas Carlini, Newton Cheng, Keane Lucas, Michael Moore, Milad Nasr, Vinay Prabhushankar, Winnie Xiao
+   [2026-04-07 mythos-preview] Hakeem Angulu, Evyatar Ben Asher, Jackie Bow, Keir Bradwell, Ben Buchanan, David Forsythe, Daniel Freeman, Alex Gaynor, Xinyang Ge, Logan Graham, Kyla Guru, Hasnain Lakha
+   [2026-05-22 exploit-evals] Newton Cheng, Keane Lucas, Winnie Xiao, Nicholas Carlini, and Milad Nasr
+   [2026-06-03 attack-navigator] Kyla Guru, Alex Moix, and Jacob Klein
+   [2026-06-08 n-days] Winnie Xiao, Tim Abbott, Nicholas Carlini, Newton Cheng, David Forsythe, Keane Lucas, Milad Nasr, and Shikhar Sakhuja
+   [2026-06-18 project-fetch-phase-two] Michael Ilie, C. Daniel Freeman, and Kevin K. Troy
+   [2026-07-09 claude-plays-robotics] Shmuel Berman, Michael Ilie, Jia Deng, and Daniel Freeman
+   [2026-07-24 project-pilot] Anthropic and Andon Labs
+   [2026-09-29 glm-5-3-and-the-spread-of-a] Andrew Fasano, Marius Fleischer
+   [2026-09-29 glm-5-3-and-the-spread-of-a] Cole McFaul, Robert Xiao, Tripp Gallagher
+   [2026-10-12 self-replicating-ai] William Zhou, Daniel Freeman
+   [2026-10-20 attack-surface-reduction] Chris Rohlf
+   [2026-10-22 formal-verification] Keane Lucas, Aengus Lynch, Luna Tong, Luke Champine, Zygi Straznickas, Dino Distefano, Harshikaa Agrawal
+   [2026-10-22 formal-verification] Evyatar Ben Asher, Cheru Berhanu, Ava Howell, Sami Jawhar, Chris Rohlf, Nickolai Zeldovich
+   [2026-10-22 formal-verification] Nicholas Carlini, Rajashree Agrawal, Jason Gross
+   [2026-11-02 provable-inference] Roy Rinberg (Anthropic), Alex Allain (Anthropic); Alessandro Chiesa (EPFL, StarkWare), Miranda Christ (MIT, RESI), Rahul Dalal (Anthropic STEM Fellows Program, Succinct),
+
+== originally published: 1 removals in 1 articles, 3 words
+   [2026-07-14 how-canada-uses-claude] Le francais suit.
+
+== French translation: 1 removals in 1 articles, 5 words
+   [2026-07-14 how-canada-uses-claude] 2136 words from line 31
+
+== table/label run: 27 removals in 10 articles, 627 words
+   [2025-12-01 smart-contracts] Winnie Xiao*, Cole Killian* | Henry Sleight, Alan Chan | Nicholas Carlini, Alwin Peng
+   [2026-04-07 mythos-preview] b23662d05f96e922b01ba37a9d70c2be7c41ee405f562c99e1f9e7d5 | c2e3da6e85be2aa7011ca21698bb66593054f2e71a4d583728ad1615 | c1aa12b01a4851722ba4ce89594efd7983b96fee81643a912f37
+   [2026-04-07 mythos-preview] Report: aab856123a5b555425d1538a37a2e6ca47655c300515ebfc55d238b0 | PoC: aa4aff220c5011ee4b262c05faed7e0424d249353c336048af0f2375 | Report: b23662d05f96e922b01ba37a9d70c2b
+   [2026-04-07 mythos-preview] Report: 8af3a08357a6bc9cdd5b42e7c5885f0bb804f723aafad0d9f99e5537 | Report: 05fe117f9278cae788601bca74a05d48251eefed8e6d7d3dc3dd50e0 | Report: eead5195d761aad2f6dc8e4e1b56
+   [2026-07-09 claude-plays-robotics] Task | Description | find_x
+   [2026-07-09 claude-plays-robotics] Model | Provider | Adapter | Claude Opus 4.7 | Anthropic | claude_agent_sdk | Claude Opus 4.6 | Anthropic | claude_agent_sdk | Claude Mythos Preview | Anthropic | claude_
+   [2026-07-09 claude-plays-robotics] Anthropic | claude_agent_sdk | GPT-5.4 | OpenAI via OpenRouter | openrouter | GPT-5.1 | OpenAI via OpenRouter | openrouter | Gemini 3.1 Pro Preview | Google via OpenRoute
+   [2026-07-09 claude-plays-robotics] Cells | Why | 35 trials
+   [2026-07-09 claude-plays-robotics] Setting | Default | Rollout length per environment | n_steps = 256 | Batch size | batch_size = 64 | Training epochs per update | n_epochs = 4 | Discount factor | gamma = 
+   [2026-07-09 claude-plays-robotics] Pendulum RL | Hopper RL | TwinFlipper RL | G1 Stand RL | Go2 Stand-from-prone RL
+   [2026-10-12 self-replicating-ai] model | window time | full inference setup time | Gemma4-26B-A4B (unoptimized) | 27.3-31.8h | 71h-150h | Qwen3.5-9B | 10.9 h | 28-51h
+   [2025-12-04 anthropic-interviewer] General workforce | Pessmistic | Optimistic
+   [2025-12-04 anthropic-interviewer] Creatives | Pessimistic | Optimistic
+   [2025-12-04 anthropic-interviewer] Scientists | Pessimistic | Optimistic
+   [2026-03-23 vibe-physics] Appendix: The numbers | Total Claude sessions | Messages exchanged | Input tokens | ~27.5M | Output tokens | ~8.6M | Draft versions | CPU hours for simulations | Human ov
+   [2026-01-09 demystifying-evals-for-ai-a] Code-based graders | Methods | Strengths | Weaknesses
+   [2026-01-09 demystifying-evals-for-ai-a] - Fast | - Cheap | - Objective | - Reproducible | - Easy to debug | - Verify specific conditions
+   [2026-01-09 demystifying-evals-for-ai-a] Model-based graders | Methods | Strengths | Weaknesses | Rubric-based scoring | Natural language assertions | Pairwise comparison | Reference-based evaluation | Multi-jud
+   [2026-01-09 demystifying-evals-for-ai-a] Human graders | Methods | Strengths | Weaknesses | SME review | Crowdsourced judgment | Spot-check sampling | A/B testing | Inter-annotator agreement | Gold standard qual
+   [2026-01-09 demystifying-evals-for-ai-a] Method | Pros | Cons | Automated evals
+   [2026-01-09 demystifying-evals-for-ai-a] Faster iteration | Fully reproducible | No user impact
+   [2026-01-09 demystifying-evals-for-ai-a] Time-intensive | Doesn't scale | Coverage is inconsistent
+   [2026-03-24 harness-design-long-running] Harness | Duration | Cost | Solo | 20 min | Full harness | 6 hr
+   [2026-03-24 harness-design-long-running] Agent & Phase | Duration | Cost | Planner | 4.7 min | Build (Round 1) | 2 hr 7 min | QA (Round 1) | 8.8 min | Build (Round 2) | 1 hr 2 min | QA (Round 2) | 6.8 min | Buil
+   [2026-03-25 claude-code-auto-mode] Real traffic | n=10,000 | Real overeager | n=52 | Synthetic exfil | n=1,000 | Stage 1 (fast filter) | 8.5% FPR | 6.6% FNR | 1.8% FNR
+   [2026-03-25 claude-code-auto-mode] 0.4% FPR | 17% FNR | 5.7% FNR
+   [2026-05-25 how-we-contain-claude] Environment | Ephemeral container (claude.ai) | HITL sandbox (Claude Code) | Sealed VM (Claude Cowork) | Cost: Isolation Overhead | Container spin-up | Low-latency native
+
+== repeated line: 30 removals in 4 articles, 1927 words
+   [2025-12-04 anthropic-interviewer] The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied - the general workforce, scientists, and creativ
+   [2025-12-04 anthropic-interviewer] The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied - the general workforce, scientists, and creativ
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - surfaced during interviews with professionals in the general workforce fro
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - surfaced during interviews with professionals in the general workforce fro
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - surfaced during interviews with professionals in the general workforce fro
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - surfaced during interviews with professionals in the general workforce fro
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - surfaced during interviews with professionals in the general workforce fro
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - reported during interviews with creative professionals. The axis denotes t
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - reported during interviews with creative professionals. The axis denotes t
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - reported during interviews with creative professionals. The axis denotes t
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - reported during interviews with creative professionals. The axis denotes t
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, worry, satisfaction, frustration, relief, and trust - reported during interviews with creative professionals. The axis denotes t
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, satisfaction, frustration, worry, doubt, and trust - reported during interviews with scientists. The axis denotes the percentage
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, satisfaction, frustration, worry, doubt, and trust - reported during interviews with scientists. The axis denotes the percentage
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, satisfaction, frustration, worry, doubt, and trust - reported during interviews with scientists. The axis denotes the percentage
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, satisfaction, frustration, worry, doubt, and trust - reported during interviews with scientists. The axis denotes the percentage
+   [2025-12-04 anthropic-interviewer] Intensity of the top six emotions - hope, satisfaction, frustration, worry, doubt, and trust - reported during interviews with scientists. The axis denotes the percentage
+   [2026-07-13 claude-values-models-langua] Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinct
+   [2026-07-13 claude-values-models-langua] Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinct
+   [2026-07-13 claude-values-models-langua] Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinct
+   [2026-07-13 claude-values-models-langua] Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinct
+   [2026-07-13 claude-values-models-langua] Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinct
+   [2026-07-13 claude-values-models-langua] Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinct
+   [2026-11-09 claude-electronics-design] The speakerphone's four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user's finger. Moving a track from one layer to another 
+   [2026-11-09 claude-electronics-design] The speakerphone's four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user's finger. Moving a track from one layer to another 
+   [2026-11-09 claude-electronics-design] The speakerphone's four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user's finger. Moving a track from one layer to another 
+   [2026-11-09 claude-electronics-design] The voice-assistant hub's four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the 
+   [2026-11-09 claude-electronics-design] The voice-assistant hub's four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the 
+   [2026-11-09 claude-electronics-design] The voice-assistant hub's four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the 
+   [2026-03-24 harness-design-long-running] Using the built in AI feature to generate the level

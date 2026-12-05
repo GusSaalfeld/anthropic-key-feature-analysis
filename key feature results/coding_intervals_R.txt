@@ -1,0 +1,55 @@
+Coded shares with 95% intervals (survey 4.5, svyciprop method "beta"; R 4.6.2). Codes: Claude only, unverified.
+
+1. WILL / WE (clustered by article)
+WILL - Anthropic: 100 tokens from 55 texts (at most 7 from one)
+  D description                                   30/100  30% [19-44%]
+  H hypothetical reasoning                        29/100  29% [21-39%]
+  P authorial prediction                          18/100  18% [10-30%]
+  R reported/quoted                               11/100  11% [ 4-22%]
+  I intention/commitment                          10/100  10% [ 5-19%]
+  X tagging error                                  2/100   2% [ 0-11%]
+  writer's stance (P+I+H)                         57/100  57% [45-68%]
+    ~ 2.30 stance uses per 1,000 words (prediction modals 4.04 per 1,000)
+WILL - SPR: 50 tokens from 50 texts (at most 1 from one)
+  R reported/quoted                               26/50   52% [37-66%]
+  D description                                    8/50   16% [ 7-29%]
+  P authorial prediction                           8/50   16% [ 7-29%]
+  H hypothetical reasoning                         6/50   12% [ 4-24%]
+  I intention/commitment                           2/50    4% [ 0-14%]
+  writer's stance (P+I+H)                         16/50   32% [19-47%]
+    ~ 0.70 stance uses per 1,000 words (prediction modals 2.17 per 1,000)
+WE - Anthropic: 100 tokens from 55 texts (at most 7 from one)
+  A authors/researchers (own voice)               48/100  48% [35-61%]
+  O the organisation                              32/100  32% [19-47%]
+  Q quoted                                         8/100   8% [ 2-20%]
+  N inclusive/generic                              7/100   7% [ 3-14%]
+  X tagging error                                  5/100   5% [ 1-16%]
+  own voice (A+O)                                 80/100  80% [67-90%]
+  quoted (Q)                                       8/100   8% [ 2-20%]
+WE - SPR: 50 tokens from 49 texts (at most 2 from one)
+  Q quoted                                        34/50   68% [53-81%]
+  A authors/researchers (own voice)                5/50   10% [ 3-22%]
+  N inclusive/generic                              5/50   10% [ 3-22%]
+  X tagging error                                  4/50    8% [ 2-19%]
+  O the organisation                               2/50    4% [ 0-14%]
+  own voice (A+O)                                  7/50   14% [ 6-27%]
+  quoted (Q)                                      34/50   68% [53-81%]
+Stance uses per 1,000 words, Anthropic / press releases: 3.3x [2.1-5.2x] (delta method; rates fixed)
+
+2. IMPERATIVES, Anthropic (clustered by article; 100 tokens from 55 articles)
+  T textual act                                   24/100  24% [14-37%]
+  P physical act (advice)                         19/100  19% [ 8-36%]
+  C cognitive act                                 19/100  19% [10-30%]
+  Q quoted                                        13/100  13% [ 7-22%]
+  X not an imperative                             25/100  25% [16-36%]
+  addressed to the reader (T+P+C)                 62/100  62% [50-73%]
+
+3. COMMUNICATION VERBS (no article recorded: tokens treated as independent)
+  Anthropic: A reporting others' words or research   2/50    4% [ 0-14%]
+  Anthropic: B authors' own voice                 12/50   24% [13-38%]
+  Anthropic: C+D talking with or about a model    19/50   38% [25-53%]
+  SPR: A reporting others' words or research      39/50   78% [64-89%]
+  SPR: B authors' own voice                        1/50    2% [ 0-11%]
+  SPR: C+D talking with or about a model           0/50    0% [ 0- 7%]
+
+4. LINKS: all 1,805 were coded (a census): shares in coding/links/links_summary.txt need no interval.

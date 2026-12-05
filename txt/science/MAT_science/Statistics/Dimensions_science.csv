@@ -1,0 +1,22 @@
+Filename,Dimension1,Dimension2,Dimension3,Dimension4,Dimension5,Dimension6,Closest Text Type
+2026-03-23 introducing-anthropic-science,-15.27,-2.85,1.83,3.37,-1.23,-0.12,General narrative exposition
+2026-03-23 long-running-claude,-10.03,-2.47,-0.43,0.68,5.61,-0.97,General narrative exposition
+2026-03-23 vibe-physics,0.46,0.05,1.83,0.12,0.36,-0.36,Involved persuasion
+2026-04-29 Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench,-9.94,-1.27,2.64,-0.51,4.07,-0.19,General narrative exposition
+2026-06-05 making-claude-a-chemist,-14.05,-0.73,1.97,-2.16,0.65,-1,General narrative exposition
+2026-06-08 agents-in-biology,-14.86,-2.84,1,-0.1,4.45,-0.64,Scientific exposition
+2026-08-10 riemann-zeta,-11.83,0.58,1.99,-3.22,-1.07,1.29,General narrative exposition
+2026-08-18 Claude-accelerates-protein-design,-15.6,-1.59,2.66,-1.85,0.0400000000000001,-0.34,Learned exposition
+2026-09-04 formalizing-fermats-last-theorem,-15.4,0.56,1.99,-0.82,1.36,-1.26,General narrative exposition
+2026-09-17 claude-uplifts-biomolecular-modeling,-17.83,0.58,3.41,-1.4,0.87,0.16,Learned exposition
+2026-09-25 yes-claude-can-do-nine-loops,4.67,-2.19,1.35,2.43,-1.19,0.83,Involved persuasion
+2026-10-01 claude-shaped-science,-3.75,-1.9,0.73,0.65,1.6,0.12,General narrative exposition
+2026-10-08 the-missing-map-of-the-sky,-15.05,0.39,0.39,-2.21,1.13,-0.35,General narrative exposition
+2026-10-16 designing-efficient-quantum-circuits,-11.51,-2.1,1.54,0.23,1.51,0.23,General narrative exposition
+2026-10-20 claude-scorpion-toxin-binder-design,-15.31,-1.55,1.54,-0.31,-0.77,-1.34,General narrative exposition
+2026-10-27 early-progress-drug-development,-8.19,-3.58,2.48,2.01,0.4,0.05,General narrative exposition
+2026-11-04 investigating-vault-particles-with-claude,-8.3,0.65,-0.53,-1.25,0.79,1.24,General narrative exposition
+2026-11-06 teaching-ai-to-build-scientific-models,-0.16,0.7,1.44,2.73,1.88,-0.33,Involved persuasion
+2026-11-09 claude-electronics-design,-11.03,-2.27,0.32,-0.3,2.08,-0.19,General narrative exposition
+2026-11-17 claude-black-hole-physics,-3.97,-1.58,1.58,-2.11,-0.0200000000000001,0.67,General narrative exposition
+science,-9.85,-1.17,1.49,-0.20,1.13,-0.12,General narrative exposition

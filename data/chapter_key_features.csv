@@ -1,0 +1,23 @@
+their feature,their d (SPR vs MICUSP),MAT feature,match,note
+vb_public,1.2,[PUBV],same,
+nn_all,1.04,nn_all_st,same,"all Penn noun tags (NN, NNS, NNP, NNPS) from ST_ files"
+nn_proper,0.8,nn_proper,same,Penn NNP + NNPS from ST_ files
+word_length,0.79,AWL,same,
+vb_comm,0.76,vb_comm,close,MFTE COMM: Biber's (2006) communication verbs (published list); the Biber Tagger's current list is unpublished
+nn_common,0.62,nn_common,same,Penn NN + NNS from ST_ files
+vb_past,0.54,VBD,same,
+tt_ratio,0.53,TTR,close,"MAT's TTR (Biber 1988: different words in the first 400; texts of 400+ words only). The chapter reports SPR 32.2 vs MICUSP 31, a measure that could not be identified. Length-independent checks (not tagger output) in all_features.csv: MATTR400, MATTR100, MTLD"
+jj_time,0.52,jj_time,close,"MFTE JJTIME: Biber's (2006) time adjectives (published list; 10 words, mostly 'new')"
+sub_conj_cond,-0.53,COND,same,
+jj_pred,-0.58,PRED,same,
+vb_be,-0.59,[BEMA],close,MAT counts be as main verb only
+all_def_art,-0.61,all_def_art,same,"the, from ST_ files"
+sub_conj_othr,-0.65,OSUB,same,
+vb_present,-0.72,VPRT,same,
+passive_all,-0.75,[PASS]+[BYPA],close,"finite passives (Biber 1988 features 17 + 18). Table 8.6's ""Total"" also adds postnominal passives ([WZPAST]); with them the replication d is -0.52 instead of -0.74"
+nn_place,-0.76,nn_place,close,"MFTE NNPLACE: Biber's (2006) place nouns (published list); not MAT's PLACE, which is place adverbs"
+mod_all,-0.9,POMD+NEMD+PRMD,same,
+conj_advl,-0.93,CONJ,same,
+passive_short,-1.04,[PASS],same,
+mod_necess,-1.09,NEMD,same,
+mod_pred,-1.28,PRMD,same,

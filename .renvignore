@@ -1,0 +1,23 @@
+# renv looks for package use in the code only: skip data, texts, outputs and archives
+/txt/
+/comparison/
+/reference html/
+/corpus 2024-25/
+/alignment/
+/economics/
+/engineering/
+/frontier red team/
+/interpretability/
+/science/
+/societal impacts/
+/misc/
+/anthropic institute/
+/constitution/
+/key feature results/
+/MFTE results/output/
+/frozen/
+/_targets/
+/MAT results/
+/engagement/
+/reports/
+/research_notes/

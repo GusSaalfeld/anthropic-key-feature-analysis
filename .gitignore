@@ -1,0 +1,43 @@
+# Local repository (started 2026-12-02; no remote). Code, documents and derived results (feature rates, statistics,
+# tables) are tracked. The texts themselves are not: they are large, and the press releases (EurekAlert, from an
+# unlicensed dataset), the student reports and other sites' pages must never be redistributed if this repository
+# is ever shared. Every excluded file is rebuilt or re-collected by the scripts listed in REPRODUCING.md.
+
+__pycache__/
+*.pyc
+.Rhistory
+# office lock files (they record the user's name and computer name)
+.~lock.*#
+~$*
+# targets' store: keep only its record of what ran (meta), not the rebuildable rest
+/_targets/*
+!/_targets/meta/
+
+# archived web pages and PDFs
+/reference html/*
+# the pages are not shared, but their manifest (URL, retrieval time, SHA-256) and README are, as for the peer corpora
+!/reference html/manifest.csv
+!/reference html/REPRODUCING.md
+/*/*.html
+/comparison/*/raw/*
+!/comparison/*/raw/manifest.csv
+*.pdf
+
+# texts and tagged texts (MAT's *_MAT.txt, MAT's Stanford output ST_*, MFTE's tagged files)
+/txt/**/*.txt
+/comparison/**/*.txt
+!/comparison/REPRODUCING.md
+**/ST_*/
+/MFTE results/output/**/MFTE_Tagged/
+/MFTE results/output/**/POS_Tagged/
+
+# the earlier year (corpus 2024-25/): shared like the main corpus - its scripts, README, MAT tables and the pages'
+# manifest are tracked; the pages, cleaned HTML and texts are not
+/corpus 2024-25/reference html/*
+!/corpus 2024-25/reference html/manifest.csv
+!/corpus 2024-25/reference html/REPRODUCING.md
+/corpus 2024-25/*/*.html
+/corpus 2024-25/txt/**/*.txt
+
+# downloads for get_corpora.py (the press-release dataset and DocuScope's MICUSP file; not redistributed)
+/downloads/

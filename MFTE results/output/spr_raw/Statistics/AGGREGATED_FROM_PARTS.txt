@@ -1,0 +1,1 @@
+Rows summed from parts of at most ~2500 words (split_and_aggregate.py). Per-word rates are exact; TTR and LDE are word-weighted averages of the parts and are not used.

@@ -1,0 +1,373 @@
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 1 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-08-15 end-subset-conversations.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-10-20 claude-code-sandboxing.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-04-08 anthropic-education-report-how-university-students-use-claude__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-27 how-people-use-claude-for-support-advice-and-companionship__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-08-21 nuclear-safeguards-for-ai.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-10-09 small-samples-poison.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-10-16 equipping-agents-for-the-real-world-with-agent-skills.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-27 project-vend-1__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-11 writing-tools-for-agents__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-16 shade-arena-sabotage-monitoring.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 2 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-24 advanced-tool-use__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-26 effective-harnesses-for-long-running-agents.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-03-13 auditing-hidden-objectives__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-13 multi-agent-research-system__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-04-08 anthropic-education-report-how-university-students-use-claude__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-12 project-fetch-robot-dog__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-25 estimating-productivity-gains__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-25 estimating-productivity-gains__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-08-09 cyber-competitions.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-27 how-people-use-claude-for-support-advice-and-companionship__part01.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 3 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-04-18 claude-code-best-practices__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-02-10 the-anthropic-economic-index.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-08-27 anthropic-education-report-how-educators-use-claude__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-02-20 crosscoder-model-diffing.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-21 emergent-misalignment-reward-hacking.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-07-15 claude-4-cyber.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-05 biorisk.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-12 project-fetch-robot-dog__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-15 anthropic-economic-index-september-2025-report__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-10-29 introspection__part02.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 4 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-15 anthropic-economic-index-september-2025-report__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-08-01 persona-vectors.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-10-06 petri-open-source-auditing.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-13 cyber-toolkits.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-15 anthropic-economic-index-september-2025-report__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-04-18 claude-code-best-practices__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-02-25 forecasting-rare-behaviors.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-03-27 tracing-thoughts-language-model__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-20 agentic-misalignment__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-04-21 values-wild.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 5 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2024-12-19 building-effective-agents__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-29 building-ai-cyber-defenders.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2024-12-19 building-effective-agents__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-03-13 auditing-hidden-objectives__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-20 agentic-misalignment__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-25 estimating-productivity-gains__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-10-14 economic-policy-responses.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-04-24 exploring-model-welfare.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-17 a-postmortem-of-three-recent-issues.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-20 agentic-misalignment__part04.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 6 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-13 political-even-handedness__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-04-03 reasoning-models-dont-say-think.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-13 multi-agent-research-system__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-02-03 constitutional-classifiers__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-03-20 claude-think-tool.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-20 agentic-misalignment__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-27 project-vend-1__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-03-19 strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-26 desktop-extensions.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-02-03 constitutional-classifiers__part01.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 7 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2024-12-18 alignment-faking.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-29 effective-context-engineering-for-ai-agents__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-15 anthropic-economic-index-september-2025-report__part05.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-29 effective-context-engineering-for-ai-agents__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-03-27 tracing-thoughts-language-model__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-03-27 anthropic-economic-index-insights-from-claude-sonnet-3-7.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-04-28 impact-software-development.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-15 economic-index-geography__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-11 writing-tools-for-agents__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-13 political-even-handedness__part01.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 8 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2024-12-12 clio.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-06-18 confidential-inference-trusted-vms.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-10-29 introspection__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-05-29 open-source-circuit-tracing.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-15 anthropic-economic-index-september-2025-report__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-24 prompt-injection-defenses.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-01-06 swe-bench-sonnet.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-24 advanced-tool-use__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-08-27 anthropic-education-report-how-educators-use-claude__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-11-04 code-execution-with-mcp.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 9 of 9
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/anthropic_2024_25_parts/2025-09-15 economic-index-geography__part02.txt
+Time spent on tagging process (micro seconds): 352908305.963
+  0%|          | 0/81 [00:00<?, ?it/s]100%|██████████| 81/81 [00:00<00:00, 1159517.49it/s]
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-13 multi-agent-research-system__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-03 reasoning-models-dont-say-think.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-29 introspection__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-29 introspection__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2024-12-12 clio.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-25 forecasting-rare-behaviors.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-13 cyber-toolkits.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-01 persona-vectors.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-21 emergent-misalignment-reward-hacking.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-29 building-ai-cyber-defenders.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-07-15 claude-4-cyber.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-27 anthropic-education-report-how-educators-use-claude__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-13 multi-agent-research-system__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-12 project-fetch-robot-dog__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-27 how-people-use-claude-for-support-advice-and-companionship__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-13 auditing-hidden-objectives__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-26 effective-harnesses-for-long-running-agents.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-24 advanced-tool-use__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-28 impact-software-development.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-06 petri-open-source-auditing.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-25 estimating-productivity-gains__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-20 claude-code-sandboxing.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-17 a-postmortem-of-three-recent-issues.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-20 agentic-misalignment__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-27 anthropic-education-report-how-educators-use-claude__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2024-12-18 alignment-faking.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 economic-index-geography__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-20 agentic-misalignment__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-03 constitutional-classifiers__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-13 auditing-hidden-objectives__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-26 desktop-extensions.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-20 claude-think-tool.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-27 project-vend-1__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-21 nuclear-safeguards-for-ai.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-24 exploring-model-welfare.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2024-12-19 building-effective-agents__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-27 anthropic-economic-index-insights-from-claude-sonnet-3-7.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-09 small-samples-poison.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-18 claude-code-best-practices__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-10 the-anthropic-economic-index.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-19 strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-18 confidential-inference-trusted-vms.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-08 anthropic-education-report-how-university-students-use-claude__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-01-06 swe-bench-sonnet.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-27 tracing-thoughts-language-model__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-13 political-even-handedness__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-29 effective-context-engineering-for-ai-agents__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 economic-index-geography__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2024-12-19 building-effective-agents__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-05 biorisk.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-21 values-wild.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-11 writing-tools-for-agents__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-09 cyber-competitions.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-27 how-people-use-claude-for-support-advice-and-companionship__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-25 estimating-productivity-gains__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-25 estimating-productivity-gains__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-05-29 open-source-circuit-tracing.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-20 crosscoder-model-diffing.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-15 end-subset-conversations.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-12 project-fetch-robot-dog__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-08 anthropic-education-report-how-university-students-use-claude__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-27 tracing-thoughts-language-model__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-16 equipping-agents-for-the-real-world-with-agent-skills.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-04 code-execution-with-mcp.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-20 agentic-misalignment__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-24 advanced-tool-use__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-27 project-vend-1__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-24 prompt-injection-defenses.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-18 claude-code-best-practices__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-29 effective-context-engineering-for-ai-agents__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-14 economic-policy-responses.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-11 writing-tools-for-agents__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-16 shade-arena-sabotage-monitoring.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-20 agentic-misalignment__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-13 political-even-handedness__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-03 constitutional-classifiers__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-27 how-people-use-claude-for-support-advice-and-companionship__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-25 estimating-productivity-gains__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-25 estimating-productivity-gains__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-05-29 open-source-circuit-tracing.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-20 crosscoder-model-diffing.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-15 end-subset-conversations.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-13 multi-agent-research-system__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-03 reasoning-models-dont-say-think.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-29 introspection__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-29 introspection__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2024-12-12 clio.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-24 advanced-tool-use__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-28 impact-software-development.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-06 petri-open-source-auditing.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-25 estimating-productivity-gains__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-20 claude-code-sandboxing.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-24 exploring-model-welfare.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2024-12-19 building-effective-agents__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-27 anthropic-economic-index-insights-from-claude-sonnet-3-7.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-09 small-samples-poison.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-18 claude-code-best-practices__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-10 the-anthropic-economic-index.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-12 project-fetch-robot-dog__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-08 anthropic-education-report-how-university-students-use-claude__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-27 tracing-thoughts-language-model__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-16 equipping-agents-for-the-real-world-with-agent-skills.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-04 code-execution-with-mcp.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-19 strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-18 confidential-inference-trusted-vms.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part05.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-08 anthropic-education-report-how-university-students-use-claude__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-01-06 swe-bench-sonnet.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-27 tracing-thoughts-language-model__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-17 a-postmortem-of-three-recent-issues.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-20 agentic-misalignment__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-27 anthropic-education-report-how-educators-use-claude__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2024-12-18 alignment-faking.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 economic-index-geography__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-20 agentic-misalignment__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-25 forecasting-rare-behaviors.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-13 cyber-toolkits.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-01 persona-vectors.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-21 emergent-misalignment-reward-hacking.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-29 building-ai-cyber-defenders.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-07-15 claude-4-cyber.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-20 agentic-misalignment__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-24 advanced-tool-use__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-27 project-vend-1__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-24 prompt-injection-defenses.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-18 claude-code-best-practices__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-29 effective-context-engineering-for-ai-agents__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-13 political-even-handedness__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-29 effective-context-engineering-for-ai-agents__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 economic-index-geography__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2024-12-19 building-effective-agents__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-05 biorisk.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-27 anthropic-education-report-how-educators-use-claude__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-13 multi-agent-research-system__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-12 project-fetch-robot-dog__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-27 how-people-use-claude-for-support-advice-and-companionship__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-13 auditing-hidden-objectives__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-26 effective-harnesses-for-long-running-agents.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-03 constitutional-classifiers__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-13 auditing-hidden-objectives__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-26 desktop-extensions.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-03-20 claude-think-tool.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-27 project-vend-1__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-21 nuclear-safeguards-for-ai.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-10-14 economic-policy-responses.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-11 writing-tools-for-agents__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-16 shade-arena-sabotage-monitoring.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-06-20 agentic-misalignment__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-11-13 political-even-handedness__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-02-03 constitutional-classifiers__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-04-21 values-wild.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-09-11 writing-tools-for-agents__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/POS_Tagged/2025-08-09 cyber-competitions.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-08-15 end-subset-conversations.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-10-20 claude-code-sandboxing.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-04-08 anthropic-education-report-how-university-students-use-claude__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-27 how-people-use-claude-for-support-advice-and-companionship__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-08-21 nuclear-safeguards-for-ai.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-10-09 small-samples-poison.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-10-16 equipping-agents-for-the-real-world-with-agent-skills.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-27 project-vend-1__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-11 writing-tools-for-agents__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-16 shade-arena-sabotage-monitoring.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-24 advanced-tool-use__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-26 effective-harnesses-for-long-running-agents.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-03-13 auditing-hidden-objectives__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-13 multi-agent-research-system__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-04-08 anthropic-education-report-how-university-students-use-claude__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-12 project-fetch-robot-dog__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-25 estimating-productivity-gains__part03.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-25 estimating-productivity-gains__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-08-09 cyber-competitions.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-27 how-people-use-claude-for-support-advice-and-companionship__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-04-18 claude-code-best-practices__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-02-10 the-anthropic-economic-index.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-08-27 anthropic-education-report-how-educators-use-claude__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-02-20 crosscoder-model-diffing.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-21 emergent-misalignment-reward-hacking.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-07-15 claude-4-cyber.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-05 biorisk.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-12 project-fetch-robot-dog__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part03.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-10-29 introspection__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-08-01 persona-vectors.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-10-06 petri-open-source-auditing.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-13 cyber-toolkits.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part04.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-04-18 claude-code-best-practices__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-02-25 forecasting-rare-behaviors.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-03-27 tracing-thoughts-language-model__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-20 agentic-misalignment__part03.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-04-21 values-wild.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2024-12-19 building-effective-agents__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-29 building-ai-cyber-defenders.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2024-12-19 building-effective-agents__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-03-13 auditing-hidden-objectives__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-20 agentic-misalignment__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-25 estimating-productivity-gains__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-10-14 economic-policy-responses.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-04-24 exploring-model-welfare.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-17 a-postmortem-of-three-recent-issues.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-20 agentic-misalignment__part04.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-13 political-even-handedness__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-04-03 reasoning-models-dont-say-think.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-13 multi-agent-research-system__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-02-03 constitutional-classifiers__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-03-20 claude-think-tool.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-20 agentic-misalignment__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-27 project-vend-1__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-03-19 strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-26 desktop-extensions.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-02-03 constitutional-classifiers__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2024-12-18 alignment-faking.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-29 effective-context-engineering-for-ai-agents__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part05.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-29 effective-context-engineering-for-ai-agents__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-03-27 tracing-thoughts-language-model__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-03-27 anthropic-economic-index-insights-from-claude-sonnet-3-7.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-04-28 impact-software-development.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-15 economic-index-geography__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-11 writing-tools-for-agents__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-13 political-even-handedness__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2024-12-12 clio.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-06-18 confidential-inference-trusted-vms.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-10-29 introspection__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-05-29 open-source-circuit-tracing.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-15 anthropic-economic-index-september-2025-report__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-24 prompt-injection-defenses.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-01-06 swe-bench-sonnet.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-24 advanced-tool-use__part01.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-08-27 anthropic-education-report-how-educators-use-claude__part02.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-11-04 code-execution-with-mcp.txt
+Tag counting file: /home/saalf/mfte_run/anthropic_2024_25_parts_MFTE/MFTE_Tagged/2025-09-15 economic-index-geography__part02.txt
+writing statistics...
+finished!

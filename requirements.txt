@@ -1,0 +1,16 @@
+# Python environment for collecting and extracting the texts (Windows), recorded 2026-12-02. Python 3.15.0.
+# Since 2026-12-02 the analysis is R only (renv.lock); the frozen Python analysis scripts (frozen/) also used this.
+# Install: python -m pip install -r requirements.txt
+# MAT 1.3.3 (Nini) is a separate Windows program, run by hand (REPRODUCING.md, step 2).
+# MFTE runs in its own environment in WSL: MFTE results/requirements_mfte.txt.
+# R packages: renv.lock (R 4.6.2).
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+matplotlib==3.11.2
+beautifulsoup4==4.15.0
+lxml==6.2.0
+trafilatura==2.4.0
+nltk==3.10.4
+pymupdf==1.28.2
+pyarrow==26.0.1

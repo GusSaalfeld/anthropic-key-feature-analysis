@@ -1,0 +1,119 @@
+MFTE 1.6.0.2 (extended tagset; Stanza POS tagging): the second tagger.
+Corpora: Anthropic 110, Anthropic 2024-25 55, DeepMind 48, MICUSP 153, OpenAI 62, Papers 20, SPR 2943
+d = the chapter's Cohen's d, positive = more in the first-named corpus; * robust (95% interval beyond 0.5 and |Cliff's delta| >= 0.33), ~ key but not robust.
+
+A. TAGGER CROSS-CHECK: MFTE and the main analysis (MAT + MFTE's three word classes) on the same features
+  SPR vs MICUSP        r = 0.97 over 42 features; same key/not-key verdict in 39 of 42
+    different verdict: concessive subordinators MFTE -0.44 vs main -0.50; causal subordinators (because) MFTE -0.58 vs main -0.37; wh-clauses MFTE +0.51 vs main +0.37
+  Anthropic vs SPR     r = 0.97 over 42 features; same key/not-key verdict in 35 of 42
+    different verdict: conditional subordinators MFTE +0.52 vs main +0.50; demonstratives MFTE +0.61 vs main +0.48; emphatics MFTE +0.48 vs main +0.56; predicative adjectives MFTE +0.51 vs main +0.19; common nouns (all nouns minus proper) MFTE -0.31 vs main -0.62; present tense MFTE +0.50 vs main +0.55; wh-clauses MFTE +0.69 vs main +0.40
+    same verdict, d differs by 0.4 or more: prepositions MFTE -0.88 vs main -1.29
+  Anthropic vs MICUSP  r = 0.95 over 42 features; same key/not-key verdict in 33 of 42
+    different verdict: concessive subordinators MFTE -0.46 vs main -0.55; causal subordinators (because) MFTE -0.95 vs main -0.34; demonstratives MFTE +0.51 vs main +0.28; emphatics MFTE +0.46 vs main +0.87; hedges MFTE +0.51 vs main +0.08; attributive adjectives MFTE -0.68 vs main -0.38; common nouns (all nouns minus proper) MFTE -0.25 vs main -0.59; place adverbials MFTE +0.40 vs main +0.69; time adverbials MFTE +0.46 vs main +0.65
+    same verdict, d differs by 0.4 or more: predicative adjectives MFTE +0.40 vs main -0.26
+
+B. THE CHAPTER'S KEY FEATURES MEASURED WITH MFTE (SPR vs MICUSP)
+  feature           chapter    MFTE   (main analysis)
+  nn_proper           +0.80   +0.74   (+0.76)
+  word_length         +0.79   +0.58   (+0.69)
+  vb_comm             +0.76   +0.80   (+0.80)
+  nn_common           +0.62   +0.06   (+0.03)
+  vb_past             +0.54   +0.56   (+0.53)
+  jj_time             +0.52   +0.72   (+0.72)
+  sub_conj_cond       -0.53   -0.55   (-0.56)
+  jj_pred             -0.58   -0.14   (-0.38)
+  vb_be               -0.59   -0.69   (-0.63)
+  vb_present          -0.72   -0.13   (-0.14)
+  passive_all         -0.75   -0.75   (-0.74)
+  nn_place            -0.76   -0.45   (-0.45)
+  mod_all             -0.90   -0.73   (-0.73)
+  passive_short       -1.04   -0.75   (-0.72)
+  mod_necess          -1.09   -0.75   (-0.88)
+  mod_pred            -1.28   -0.94   (-0.95)
+  correlation with the chapter: r = 0.94; key in MFTE (|d| > 0.5, same sign): 12 of 16
+
+C. CONSISTENCY WITH THE CHAPTER: MFTE features key for press releases vs students that are not among the
+   chapter's 22 key features (if the Biber Tagger counts the same feature, the chapter should have reported it)
+  9 of 162 features: will/shall -0.74* (inside the chapter's mod_pred); would -0.70* (inside the chapter's mod_pred); numbers -0.69*; causal subordinators (because) -0.58~; wh-clauses +0.51~; contractions +0.64~; that-clause after factive verb +0.64~; all nouns (common + proper) +0.74*; lexical density +0.88*
+
+D. FEATURES NOT IN THE MAIN ANALYSIS, KEY FOR ANTHROPIC AGAINST PRESS RELEASES AND/OR STUDENT REPORTS
+   columns: vs SPR | vs students | SPR vs students | vs DeepMind | vs OpenAI | vs 2024-25 | paired vs papers (pairs article higher)
+  we/us/our                                   +1.56* |  +1.72* |   +0.37 |   -0.03 |   -0.30 |  -0.52~ | +1.09 (16/20)   [overlap: part of FPP1]
+  lexical verbs in Biber's 2006 classes       +0.97* |  +1.48* |   +0.32 |   +0.43 |  -0.56~ |   -0.09 | +1.52 (19/20)
+  quantifiers each/every                      +1.38* |  +0.97* |   -0.38 |  +0.77~ |   +0.35 |  +0.87~ | -0.64 (5/20)
+  activity verbs                              +1.27* |  +1.33* |   -0.10 |   +0.41 |  -0.54~ |   +0.07 | +1.01 (16/20)
+  finite verbs (tenses, imperatives, modals)  +1.06* |  +1.29* |   +0.02 |  +1.54* |   +0.36 |  +0.66~ | +1.47 (17/20)   [overlap: sum of VPRT, VBD and modals (+ imperatives)]
+  other wh-clauses                            +0.66~ |  +1.26* |   +0.47 |  +0.79~ |   +0.28 |   +0.15 | +1.01 (18/20)   [overlap: residual part of [WHCL]]
+  quantifiers                                 +1.20* |  +0.84* |   -0.50 |  +1.37* |  +0.55~ |   +0.43 | +0.32 (12/20)
+  other attributive adjectives                -1.14* |  -0.94* |   +0.32 |  -2.10* |  -0.66~ |  -0.67~ | -0.44 (5/20)   [overlap: residual part of JJ]
+  other adverbs                               +1.13* |  +0.95* |   -0.27 |   +0.45 |  +0.61~ |   +0.18 | +1.42 (18/20)   [overlap: residual part of RB]
+  lexical density                             -1.00* |   -0.04 |  +0.88* |  -1.64* |  -1.28* |  -0.51~ | -1.31 (2/20)
+  imperatives                                 +0.99* |  +0.71~ |   -0.34 |   +0.33 |   +0.37 |   -0.50 | +0.28 (8/20)
+  wh-clause after stance verb (all)            +0.41 |  +0.94~ |   +0.34 |   -0.04 |   -0.23 |   +0.22 | +0.89 (16/20)   [overlap: part of [WHCL]]
+  coordinating conjunctions                   -0.52~ |  -0.94* |   -0.33 |   -0.29 |  -0.64~ |   +0.00 | -0.70 (5/20)   [overlap: PHC + ANDC]
+  other prepositions                          -0.92~ |  -0.78~ |   +0.20 |   -0.22 |   +0.13 |   -0.41 | +0.29 (14/20)   [overlap: residual part of PIN]
+  determiners                                  -0.46 |  -0.89~ |   -0.43 |  +0.54~ |   +0.36 |  +0.56~ | -0.28 (7/20)   [overlap: includes all_def_art]
+  aspectual verbs                             +0.86* |  +0.68~ |   -0.18 |   +0.42 |   -0.09 |   -0.09 | +0.42 (14/20)
+  particles                                   +0.54~ |  +0.86~ |   +0.17 |  +0.66~ |  +0.54~ |  +0.51~ | +1.19 (18/20)
+  would                                       +0.86* |   +0.05 |  -0.70* |  +1.05* |  +0.80* |   +0.13 | +0.96 (14/20)   [overlap: part of PRMD]
+  relational adjectives                       +0.85* |  +0.68~ |   -0.27 |  +0.53~ |   -0.11 |   +0.26 | -0.33 (6/20)
+  progressive aspect                          +0.56~ |  +0.79* |   +0.14 |  -0.73~ |   -0.31 |   -0.02 | +1.43 (19/20)
+  quantifiers other than each/every           +0.78* |   +0.46 |   -0.40 |  +1.21* |   +0.46 |   +0.13 | +0.86 (15/20)
+  -ing forms                                   +0.40 |  +0.76~ |   +0.23 |  -1.65* |  -0.78~ |  -0.93* | +0.46 (12/20)   [overlap: includes GER, [PRESP], [WZPRES]]
+  abstract/process nouns                      +0.75~ |  +0.72~ |   -0.05 |   +0.40 |   -0.41 |  -0.72~ | +0.11 (11/20)
+  wh-clause after factive verb                 +0.23 |  +0.75~ |   +0.32 |   -0.27 |   -0.29 |   +0.03 | +0.90 (15/20)   [overlap: part of [WHCL]]
+  activity verbs as % of classified verbs     +0.74~ |   +0.42 |   -0.33 |   +0.13 |   -0.15 |   +0.23 | -0.24 (7/20)
+  do as auxiliary                             +0.74~ |  +0.51~ |   -0.28 |  +1.18* |  +0.62~ |   +0.14 | +0.61 (14/20)
+  comparatives                                 +0.28 |  +0.73~ |   +0.29 |   +0.29 |   -0.40 |   -0.01 | +0.60 (14/20)
+  mental verbs                                +0.55~ |  +0.72~ |   +0.11 |   +0.17 |   -0.12 |   +0.06 | +1.23 (17/20)   [overlap: overlaps [PRIV]]
+  other that-relatives                         +0.20 |  +0.71~ |   +0.36 |   +0.01 |   +0.02 |   -0.01 | +1.49 (17/20)   [overlap: TSUB + TOBJ]
+  that-relatives                               +0.22 |  +0.71~ |   +0.34 |   -0.02 |   -0.03 |   +0.02 | +1.52 (17/20)   [overlap: TSUB + TOBJ]
+  wh-clause after communication verb          +0.52~ |  +0.71~ |   +0.07 |  +0.94~ |   +0.04 |   +0.49 | +0.23 (8/20)   [overlap: part of [WHCL]]
+  technical nouns                             -0.64~ |   -0.21 |   +0.45 |   -0.33 |   -0.40 |   +0.09 | +0.26 (11/20)
+  possessive s                                +0.50~ |  +0.63~ |   +0.07 |   -0.20 |  +0.75~ |   +0.48 | +0.47 (13/20)
+  yes/no questions                             +0.47 |  +0.63~ |   +0.10 |  +0.51~ |  +0.56~ |   -0.01 | +0.20 (12/20)
+  that-clause after factive verb              -0.61~ |   +0.11 |  +0.64~ |  +0.76~ |   +0.07 |   -0.04 | -0.27 (8/20)   [overlap: part of THVC]
+  numbers                                     +0.60~ |   -0.13 |  -0.69* |  +0.70~ |   +0.36 |  +0.77~ | -1.04 (1/20)
+  frequency adverbs                           +0.58~ |   +0.23 |   -0.30 |  +0.85~ |  +0.76~ |   +0.09 | +0.56 (15/20)
+  other that-clauses                           -0.18 |  -0.55~ |   -0.25 |  +1.06* |  +0.55~ |   +0.08 | +0.39 (16/20)   [overlap: part of THVC + THAC]
+  to-clause after stance verb (all)           +0.54~ |   +0.47 |   -0.13 |  +0.84~ |   +0.29 |   -0.21 | +1.09 (19/20)
+  to-clause after desire verb                  +0.36 |  +0.51~ |   +0.07 |  +0.55~ |   -0.04 |   -0.15 | +1.21 (18/20)
+  that-clause after stance verb (all)         -0.51~ |   -0.16 |   +0.36 |  +0.97* |   +0.14 |   -0.05 | -0.23 (6/20)   [overlap: part of THVC]
+  wh-clause after likelihood verb              +0.04 |  +0.50~ |   +0.20 |   -0.10 |   -0.06 |   +0.04 | +0.20 (3/20)   [overlap: part of [WHCL]]
+
+  42 features (22 new, 20 overlapping a main-analysis feature). With 162 features, a few key results are expected from noise alone; the * ones are the robust ones.
+
+E. THE THEME FEATURES MEASURED BY BOTH TAGGERS (Anthropic vs SPR | Anthropic vs students; MAT -> MFTE)
+   ! = the two taggers give a different key/not-key verdict (|d| > 0.5, same sign)
+  1  first-person pronouns              +1.79 -> +1.76*        | +1.48 -> +1.47*
+  1  proper nouns                       -0.86 -> -1.13*        | -0.03 -> -0.36 
+  2  contractions                       +0.99 -> +1.00~        | +1.66 -> +1.65*
+  2  adverbs                            +1.20 -> +1.13*        | +1.28 -> +0.98*
+  2  pronoun it                         +1.13 -> +1.11~        | +0.94 -> +0.92~
+  2  stranded prepositions              +0.67 -> +0.78~        | +0.84 -> +0.82*
+  2  indefinite pronouns                +0.66 -> +0.65~        | +0.52 -> +0.71~
+  2  wh-clauses                         +0.40 -> +0.69~ !      | +0.99 -> +1.34*
+  2  omitted that                       +0.25 -> +0.35         | +0.90 -> +0.87~
+  3  all nouns                          -1.26 -> -1.20*        | -0.53 -> -0.51~
+  3  prepositions                       -1.29 -> -0.88~        | -1.04 -> -0.81~
+  3  attributive adjectives             -0.86 -> -1.07*        | -0.38 -> -0.68~ !
+  3  nominalisations                    -0.18 -> -0.28         | -0.67 -> -0.59~
+  4  word length                        -1.04 -> -1.10*        | -0.28 -> -0.44 
+  5  all passives                       -0.82 -> -0.79*        | -1.52 -> -1.50*
+  5  agentless passives                 -0.76 -> -0.80*        | -1.44 -> -1.51*
+  6  prediction modals                  +0.80 -> +0.77*        | -0.31 -> -0.32 
+  6  negation                           +0.63 -> +0.76~        | +0.20 -> +0.30 
+  6  present tense                      +0.55 -> +0.50  !      | +0.45 -> +0.40 
+  6  necessity modals                   +0.20 -> +0.32         | -0.81 -> -0.56~
+  6  be as main verb                    +0.11 -> +0.26         | -0.60 -> -0.51~
+  7  concessive subordinators           +0.05 -> +0.07         | -0.55 -> -0.46  !
+  7  existential there                  -0.16 -> -0.16         | -0.68 -> -0.68~
+  Ungrouped emphatics                          +0.56 -> +0.48  !      | +0.87 -> +0.46  !
+  Ungrouped common nouns                       -0.62 -> -0.31  !      | -0.59 -> -0.25  !
+  Ungrouped place adverbials                   +0.79 -> +0.67~        | +0.69 -> +0.40  !
+  Ungrouped time adverbials                    +0.15 -> -0.06         | +0.65 -> +0.46  !
+  Ungrouped hedges                             +0.03 -> +0.43         | +0.08 -> +0.51~ !
+  Ungrouped because                            +0.10 -> -0.21         | -0.34 -> -0.95* !
+  Ungrouped wh-questions                       +0.37 -> +0.49         | +0.55 -> +0.70~
+  Ungrouped that-relatives                     +0.54 -> +0.22  !      | +0.19 -> +0.71~ !
+  same verdict in 48 of 62 comparisons

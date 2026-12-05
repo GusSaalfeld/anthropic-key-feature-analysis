@@ -1,0 +1,7 @@
+Agreement with Claude's codes (irr 0.85; R 4.6.2)
+
+will: not coded yet (150 rows)
+we: not coded yet (150 rows)
+imperatives: not coded yet (100 rows)
+links: not coded yet (100 rows)
+communication verbs: not coded yet (100 rows)

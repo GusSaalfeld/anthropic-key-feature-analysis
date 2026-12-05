@@ -1,0 +1,1229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Accelerating open-source biomolecular models with Claude</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2026-09-21">September 21, 2026</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author>
+							<persName><forename type="first">Claude</forename><surname>Science</surname></persName>
+							<affiliation key="aff0">
+								<address>
+									<settlement>Anthropic San Francisco</settlement>
+									<region>CA</region>
+									<country key="US">USA</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Richard</forename><surname>Shuai</surname></persName>
+							<affiliation key="aff0">
+								<address>
+									<settlement>Anthropic San Francisco</settlement>
+									<region>CA</region>
+									<country key="US">USA</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Rohil</forename><surname>Badkundri</surname></persName>
+							<affiliation key="aff0">
+								<address>
+									<settlement>Anthropic San Francisco</settlement>
+									<region>CA</region>
+									<country key="US">USA</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Vincent</forename><surname>Fan</surname></persName>
+							<affiliation key="aff0">
+								<address>
+									<settlement>Anthropic San Francisco</settlement>
+									<region>CA</region>
+									<country key="US">USA</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Kilian</forename><surname>Fatras</surname></persName>
+							<affiliation key="aff1">
+								<address>
+									<country>Biohub</country>
+								</address>
+							</affiliation>
+						</author>
+						<author>
+							<persName><forename type="first">Lukas</forename><surname>Jarosch</surname></persName>
+							<affiliation key="aff2">
+								<orgName type="institution">Columbia University</orgName>
+								<address>
+									<settlement>New York</settlement>
+									<region>NY</region>
+									<country key="US">USA</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">Accelerating open-source biomolecular models with Claude</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2026-09-21">September 21, 2026</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">8473184B3AAA506915E2ED3A25A1B268</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-11-28T21:37+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision"></label>
+					<label type="parameters">startPage=-1, endPage=14, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=false, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>Open-source deep-learning models for biomolecular structure prediction, protein design, genomics, and protein language modeling are widely used. Running them at scale is expensive, and modeling the largest molecular machines requires more GPU memory than a single node provides. We asked Claude to optimize inference for these models. Supervised by two scientists experienced in biomolecular modeling but not in inference optimization or kernel engineering, Claude produced optimized packages for 36 model implementations, covering more than 30 open-source models, in just under four weeks. Each package offers up to three modes: Exact, which is designed to reproduce the unmodified model's outputs bit for bit; Fast, which trades a small amount of numerical precision for speed; and Big, which reduces memory use so that larger inputs fit in GPU memory. Exact mode ran the forward pass of 14 structure prediction models on average 1.6× faster than the unmodified models on NVIDIA H100 GPUs, and Fast mode ran the forward pass of the 13 models that have one on average 4.1× faster. The share of acceptably predicted interfaces, pooled over 13 model configurations (1,925 model-target pairs), changed by less than one percentage point in every mode, and no pooled change was distinguishable from zero. Claude also developed FlashPairformer v1, a set of GPU kernels whose triangle attention is on average 2.7× faster than the field-standard kernels at the pair width used by most of these models. Big mode enabled accurate predictions of complexes larger than 10,000 tokens (amino acids, nucleotides, and atoms from small molecules and ions) on a single 8-GPU node, and it ran inference on protein assemblies of up to 70,320 residues on a node of eight B300 GPUs, although these predictions were not accurate. Finally, Claude designed protein binders with in silico scores comparable to those of earlier campaigns that could use about 100 times as many GPU hours. It worked from a simplified prompt, with the optimized models on a single H200 GPU for 24 hours. We release the optimized code for all models. Figure 1. Structures of large molecular machines predicted on a single GPU node with the memory-efficient Big mode. Left to right: human mitochondrial complex I (PDB 9I4I), the Escherichia coli 70S ribosome (PDB 4YBB), and phosphoketolase (PDB 8IO9). Predictions, colored by subunit, are superposed on the experimental structures (gray). Labels give the number of tokens, the model and GPUs (one node of eight), the TM-score, and the number of acceptably predicted interfaces (DockQ ≥ 0.23). These are three of the predictions in Figure 7.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Introduction</head><p>Deep-learning models now predict the three-dimensional structures of proteins and their complexes with other biomolecules <ref type="bibr" target="#b0">[1,</ref><ref type="bibr" target="#b1">2]</ref>, generate new protein backbones and sequences <ref type="bibr" target="#b2">[3,</ref><ref type="bibr" target="#b3">4]</ref>, and read regulatory information from DNA sequences <ref type="bibr" target="#b4">[5,</ref><ref type="bibr" target="#b5">6]</ref>. Many of these models are open source, and together they have become everyday tools for molecular biologists, including in drug discovery and development. However, running these models at campaign scale demands more compute than most researchers can access. For example, Claude recently orchestrated open-source design and structure prediction models to design protein binders autonomously <ref type="bibr" target="#b6">[7]</ref>, in single-target campaigns that could spend up to $10,000 of cloud GPU time per target over 24 hours. That budget corresponds to roughly 2,500 NVIDIA H100 GPU hours at list prices.</p><p>We began to explore inference optimizations that let these models run more efficiently, to make this kind of research more accessible. In an early result, Claude Mythos 5.1 accelerated seven open-source deep-learning models for biology by up to 2.5 times, with identical outputs, using custom GPU kernels and cached intermediate results <ref type="bibr" target="#b7">[8]</ref>. Here we report a much broader effort, in which an internal general-purpose research model optimized more than 30 open-source models (36 implementations) spanning structure prediction, protein design, genomics, and protein language modeling (Supplementary Information, SI). For each model, Claude produced an optimized package that runs with the original weights and has up to three modes, called Exact, Fast, and Big (described below).</p><p>Fast mode ran the forward pass of the structure prediction models on average 4.1× faster than the fastest correct configuration we found for each unmodified model (13 models), and Exact mode 1.6× faster (14 models; Figure <ref type="figure">3</ref>). Neither mode measurably changed accuracy on a pooled benchmark of biomolecular interfaces (Figure <ref type="figure" target="#fig_2">6</ref>). Claude also developed FlashPairformer v1, GPU kernels for the triangle operations that account for much of the cost of these models (Figure <ref type="figure" target="#fig_0">2</ref>). Big mode enabled accurate prediction of molecular machines larger than 10,000 tokens on a single 8-GPU node (Figures <ref type="figure">1</ref> and <ref type="figure" target="#fig_3">7</ref>). It also ran inference on entire viral capsids and protein compartments of up to 70,320 residues on eight B300 GPUs, although these predictions were not accurate (Figure <ref type="figure" target="#fig_4">8</ref>). A single Claude model with one H200 GPU for 24 hours designed binders whose in silico scores were comparable to those of single-target campaigns that Claude Mythos 5.1 ran with a GPU budget about two orders of magnitude larger (Figure <ref type="figure" target="#fig_5">9</ref>). It used the optimized models and a simplified version of our earlier agentic design protocol. We are releasing all of the optimized code.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Results</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>FlashPairformer: faster kernels for triangle operations</head><p>Modern structure prediction models such as AlphaFold3 <ref type="bibr" target="#b1">[2]</ref>, OpenFold3 <ref type="bibr" target="#b8">[9]</ref>, and Boltz-2 <ref type="bibr" target="#b9">[10]</ref> spend much of their runtime and memory on triangle attention and triangle multiplication, two operations inherited from AlphaFold2 <ref type="bibr" target="#b0">[1]</ref>. Both update the representation of each token pair (𝑖, 𝑗) with the representations of the pairs that tokens 𝑖 and 𝑗 each form with every token 𝑘. These operations let the models reason about the geometry of a biomolecular system, but their cost is cubic in the number of tokens. Doubling the size of a system increases their compute roughly eightfold. The standard way to reduce this cost is to write GPU kernels, low-level programs that fuse and schedule many small operations into a few efficient ones <ref type="bibr" target="#b10">[11,</ref><ref type="bibr" target="#b11">12]</ref>. NVIDIA has developed dedicated kernels for triangle attention and multiplication, first in cuEquivariance <ref type="bibr" target="#b12">[13]</ref> and more recently in the BioNeMo Inference Runtime (BioNeMo-IR) <ref type="bibr" target="#b13">[14]</ref>.</p><p>We worked with Claude to develop FlashPairformer, our own kernels for both operations, and benchmarked its current version (v1) against the field-standard kernels <ref type="bibr" target="#b12">[13]</ref> (Figure <ref type="figure" target="#fig_0">2</ref>). At pair width 128, used by AlphaFold3 and Boltz-2, FlashPairformer v1 ran triangle attention 2.7× faster and triangle multiplication 1.7× faster than the field standard <ref type="bibr" target="#b12">[13]</ref>. At pair width 256, used by Protenix v2, it ran them 2.9× and 3.2× faster. These speed-ups are geometric means over seven input sizes from 256 to 2,048 tokens on one NVIDIA H100 GPU, and FlashPairformer v1 was faster at every size (Section S9).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude accelerated more than 30 biomolecular models</head><p>Kernels that transfer across models account for only part of the gains. We also asked Claude to find optimizations specific to each individual model. Typical changes included memoizing intermediate results that the original code recomputed, constant-folding branches that always produce the same result, capturing GPU operations once and replaying them as CUDA graphs without Python overhead, fusing chains of small operations into single kernels, avoiding host-</p><p>256 512 1,024 2,048 Sequence length (tokens) 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 Speed-up relative to field standard (×) A Triangle Attention (pair width 128) 256 512 1,024 2,048 Sequence length (tokens) 1.0 1.2 1.4 1.6 1.8 2.0 Speed-up relative to field standard (×) B Triangle Multiplication (pair width 128) 256 512 1,024 2,048 Sequence length (tokens) 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 Speed-up relative to field standard (×) C Triangle Attention (pair width 256) 256 512 1,024 2,048 Sequence length (tokens) 1.0 1.5 2.0 2.5 3.0 3.5 4.0 Speed-up relative to field standard (×) D Triangle Multiplication (pair width 256) FlashPairformer v1 device transfers by keeping tensors on the GPU, and running data loading and output writing asynchronously so that the GPU is not stalled on the CPU. Sections S1-S6 give each model's benchmark setup and changes.</p><p>Every optimized package runs with the original weights and has up to three modes. Exact changes only how the computation is executed. Its outputs were compared bit for bit with the unmodified model's outputs, for several models with deterministic settings enabled in both. Fast also allows changes that can alter results slightly, such as lower-precision arithmetic or fused kernels that round differently. Model-specific tests compared Fast's outputs with default's; for most models, the tests checked that Fast's outputs stay within the seed-to-seed spread of default's outputs. Big reduces peak memory so that larger inputs fit in GPU memory. For example, it processes the largest intermediate tensors in chunks or, on several GPUs, splits the pair representation across the GPUs of one machine. Big was checked like Fast. The SI reports each model's check outcomes.</p><p>We benchmarked each package against a strong baseline, which we call default. Default is the unmodified model, run in the fastest correct way available to a knowledgeable user on the same GPU. For example, we enabled the model's optional fused kernels, used a batch size that saturates the GPU, or let several processes share one GPU. We call the unmodified model run exactly as its authors ship it base; wherever default differs from base, the SI states the difference. All speed and memory measurements in this report were made on NVIDIA H100 80 GB GPUs. The timed quantity differs by model family, because users care about different quantities. We timed the forward (prediction) call per complex for structure prediction, each design step for hallucination, designs per GPU-second for structure generation, the end-to-end wall time of a design pass (including start-up) for inverse folding, both the forward pass and the whole task for genomics models, and the time per sequence for protein language models (SI, p. 16).</p><p>Figure <ref type="figure">3</ref> shows the forward-pass speed-ups for 14 structure prediction models (15 configurations, counting ESMFold2's two checkpoints separately), each averaged (geometric mean) over the input sizes benchmarked, typically seven sizes from 200 to 1,400 tokens. Fast mode was 2.3× (OpenDDE) to 6.4× (Chai-1) faster than default, and 4.1× faster on average. Exact mode, with bit-identical outputs, was 1.6× faster on average, and Big mode 3.4× faster. AlphaFold3 (PyTorch) is measured against AlphaFold3 (JAX) at default, which is why its Exact bar is below 1×. Measured against its own default configuration, its Exact mode is 2.9× faster (SI). The optimizations also accelerated protein design models of several architectures, including structure-prediction networks used for hallucination <ref type="bibr" target="#b14">[15]</ref>, diffusion and flow-matching models for structure generation <ref type="bibr" target="#b2">[3,</ref><ref type="bibr" target="#b15">[16]</ref><ref type="bibr" target="#b16">[17]</ref><ref type="bibr" target="#b17">[18]</ref><ref type="bibr" target="#b18">[19]</ref><ref type="bibr" target="#b19">[20]</ref>, and graph neural networks and transformers for inverse folding <ref type="bibr" target="#b3">[4,</ref><ref type="bibr" target="#b20">21]</ref> (Figure <ref type="figure">4</ref>). No optimized mode measurably changed average design quality in four design-quality benchmarks (SI). For genomics models <ref type="bibr" target="#b4">[5,</ref><ref type="bibr" target="#b5">6,</ref><ref type="bibr" target="#b21">22]</ref> and protein language models <ref type="bibr" target="#b22">[23,</ref><ref type="bibr" target="#b23">24]</ref>, Exact mode made the forward pass 1.2-5.0× faster than default (Figure <ref type="figure">5</ref>); the SI also covers whole genomics tasks, in which input preparation and output writing can take longer than inference.</p><p>Such optimizations can take an experienced engineering team weeks per model, and the work often does not transfer between models. Claude optimized all of these models in just under four weeks, supervised primarily by two members of Anthropic's technical staff with experience in biomolecular modeling but none in inference optimization or kernel engineering.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Faster modes preserve structure prediction accuracy</head><p>We tested whether the optimized modes change accuracy for every structure prediction model except AF2 initial guess. We ran every mode on FoldBench-Lite, which combines part of the FoldBench benchmark <ref type="bibr" target="#b24">[25]</ref> with complexes from more recent PDB entries (Methods). For each model, we took the top-ranked prediction by the model's own confidence score and scored it in two ways. Interfaces (protein-protein, antibody-antigen, protein-peptide, protein-DNA, and protein-RNA) were scored by DockQ <ref type="bibr" target="#b25">[26,</ref><ref type="bibr" target="#b26">27]</ref> and called acceptable at a DockQ score of at least 0.23, the threshold of the CAPRI acceptable-quality class. Single chains were scored by lDDT <ref type="bibr" target="#b27">[28]</ref>. The SI also compares ligand poses (ligand RMSD) and the models' own confidence scores.</p><p>Interface accuracy did not change measurably. Pooled over 13 model configurations (1,925 model-target pairs, with 124 to 153 targets per configuration), the share of acceptable interfaces was 54.8% at default, 55.0% for Exact, 54.5% for Fast, and 54.2% for Big (Figure <ref type="figure" target="#fig_2">6B</ref>). None of the three pooled changes (+0.2, -0.4, and -0.6 percentage points, computed before rounding) had a 95% confidence interval (CI) that excluded zero. Of 41 per-model comparisons with default, only the Exact mode of ESMFold2 had a 95% CI that excluded zero (+4.6 percentage points). No per-model decrease in interface success was distinguishable from zero. However, six intervals end exactly at zero, including those of three of the four largest decreases, which ranged from 2.2 to 3.5 percentage points (OpenFold3-p2 Fast and Big, RoseTTAFold3 Exact and Big). For example, RoseTTAFold3 Big changed by -3.5 points, 95% CI -7.7 to 0.0, so</p><p>ESMFold2 ESMFold2-Fast OpenFold3-p2 OpenBind-0 AlphaFold3 (JAX)* AlphaFold3 (PyTorch)* § Protenix v2 Protenix v1 0 1 2 3 4 5 6 7 Forward-pass speed-up (×) 1.7 4.4 3.9 1.6 5.2 4.3 1.7 5.1 5.1 1.4 4.9 4.9 1.0 2.5 2.5 0.7 3.0 2.2 2.5 4.1 2.9 1.7 3.2 1.8 OpenDDE Boltz-2 Chai-1 RoseTTAFold3 AtlasFold ColabFold 1.6.1 AF2 initial guess 0 1 2 3 4 5 6 7 Forward-pass speed-up (×) 1.7 2.3 1.6 1.8 5.6 4.1 2.5 6.4 6.3 1.9 3.4 1.5 1.3 2.8 2.4 1.1 4.2 1.0 5.0 4.4 Exact n = 14 models Fast n = 13 models Big n = 14 models 0 1 2 3 4 5 6 7 Mean speed-up (×) 1.6× 4.1× 3.4× A B * using OpenFold3-p2 weights § vs. AlphaFold3 (JAX) default Default Exact Fast Big Figure 3. Claude's optimizations accelerate biomolecular structure prediction models. A, Forward-pass speed-up over default (dashed line, 1×) for each mode on NVIDIA H100 GPUs. Each bar is the geometric mean over the benchmarked input sizes (five for ESMFold2, seven for all other models) of the per-size ratio of default's forward-call time to the mode's (for Chai-1, the time of the network itself, without featurization and output). * AlphaFold3 (JAX and PyTorch) was run with OpenFold3-p2 weights. § AlphaFold3 (PyTorch) is compared with the forward call of AlphaFold3 (JAX) at default. ColabFold has no separate Fast mode; its Fast configuration is identical to Big. B, Arithmetic mean over models of the per-model bars in A (ESMFold2 counted once, without ESMFold2-Fast); error bars show 95% percentile bootstrap confidence intervals over models (20,000 resamples).</p><p>small losses in these modes cannot be ruled out. When each target, rather than each interface, is weighted equally, the interval for OpenFold3-p2 Fast (-3.4 points) ends just below zero.</p><p>Single-chain accuracy also changed little. These per-model comparisons are smaller (9-13 chains each). Their 95% CIs excluded zero only for six small decreases in mean lDDT (0.003-0.040) and six small increases (SI).</p><p>Exact can differ slightly from default on FoldBench-Lite for a reason unrelated to the optimizations. The benchmark ran each model at its standard inference settings, as users would run it, and several of the models are not deterministic at these settings, so default itself gives slightly different predictions from run to run. This is known for OpenFold3-p2, OpenBind-0, and AlphaFold3 (JAX), and a repeat of default also changed some predictions of Protenix v1, Protenix v2, and ColabFold. We therefore checked the bit-identity of Exact and default separately, with deterministic settings enabled in both, and it held on the FoldBench-Lite inputs for 10 of the 11 configurations checked (SI). Small differences between Exact and default on the benchmark therefore most likely reflect run-to-run variation rather than the optimizations.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Big mode enables modeling of massive biomolecular systems</head><p>Large molecular machines, such as the ribosome, respiratory complexes, and molecular chaperones, do much of the work in a cell. Many consist of dozens of subunits and function only when the subunits assemble correctly. Predicting the structures of such large systems has typically required inference across several GPU nodes <ref type="bibr" target="#b28">[29]</ref>, a computing resource that most molecular biologists lack.</p><p>We asked Claude to reduce the memory needed to model such systems. The resulting Big mode enabled accurate predictions of systems larger than 10,000 tokens (amino acids, nucleotides, and atoms from small molecules and ions) on a single 8-GPU node (Figure <ref type="figure" target="#fig_3">7</ref>). Molecular machines predicted accurately in Big mode include human mitochondrial complex I, the chaperonin TRiC, a proteasome, and a bacterial ribosome, each closely matching its experimental Borzoi Flashzoi Enformer (PyTorch) Enformer (TensorFlow) ChromBPNet Evo 2 7B Evo 2 40B † GPN-Star ESM C 6B Profluent-E1 600M ProGen2xlarge 0 1 2 3 4 5 6 Speed-up (×) Genomics Protein language models 1.8 1.8 1.4 5.0 1.6 2.1 1.6 1.5 3.5 1.2 1.6 2.0 † run on two GPUs Default Exact Fast Figure 5. Claude's optimizations accelerate genomics models and protein language models. Speed-up of each model's forward pass over default (dashed line, 1×) on one NVIDIA H100 80 GB GPU, computed as the default time divided by the mode's time for the same input and batch. Each model is timed at its saturating batch size or at a stated batch size; per-model inputs, batches, and timing details are given in the SI. Enformer is shown for both the PyTorch and the original TensorFlow implementation, each against its own default. †, the Evo 2 40B model runs on two GPUs. ESM C and Profluent-E1 are shown at their largest sizes. Exact is bit-identical to default; ChromBPNet's Fast mode, which runs convolutions in TF32 as the unmodified model does, is not, but stays within default's own pass-to-pass variation (SI).</p><p>structure (TM-scores from 0.92 to 0.997; top three rows of Figure <ref type="figure" target="#fig_3">7</ref>). Six of the accurately predicted systems, including three complex I structures and the 70S ribosome, contain more than 10,000 tokens. For comparison, the AlphaFold3 paper highlighted an accurate prediction of the human 40S ribosomal subunit, of 7,663 residues <ref type="bibr" target="#b1">[2]</ref>. Flagship Labs recently reported predicting the same Escherichia coli 70S ribosome (PDB 4YBB) on a single NVIDIA RTX PRO 6000 GPU with LightFold, its proprietary co-folding model <ref type="bibr" target="#b29">[30]</ref>. The yeast TRiC-tubulin complex predicted here (PDB 7YLW) contains 9,611 residues (10,147 tokens, because each non-hydrogen atom of its 47 bound ligands and ions is one token). AlphaFold3, whose architecture most of these models follow, was trained on crops of at most 768 tokens <ref type="bibr" target="#b1">[2]</ref>. The six largest accurately predicted systems (all using structural templates) are more than 13 times that size. Not every system was predicted accurately. The bottom row of Figure <ref type="figure" target="#fig_3">7</ref> shows five predictions that deviate substantially from the experimental structures. Two of these five systems, Huc hydrogenase and the SIR2 dodecamer, were predicted accurately by another model.</p><p>We then tested the limits of Big mode by asking Claude to predict structures of a size comparable to, and larger than, the largest assemblies previously reported for models of this class <ref type="bibr" target="#b28">[29]</ref>. Claude ran structure prediction on entire viral capsids and protein compartments of roughly 31,000 to 70,000 residues (Figure <ref type="figure" target="#fig_4">8</ref>), using a single node of eight B300 GPUs and, for four of the seven runs, a shortened protocol (a single trunk pass without recycling). While all seven predictions were produced, none was accurate. Instead, each prediction collapsed into a compact, interpenetrating ball roughly a quarter of the diameter of the real assembly, with TM-scores of 0.08-0.14 where scored. We hypothesize that this collapse reflects a failure to generalize, because these assemblies are 40 to 90 times larger than AlphaFold3's largest training crop. The shortened protocol may contribute, but the AAV2 run collapsed despite recycling and templates. The runs nevertheless show that inference at this scale now requires only one GPU node, which lowers the barrier to modeling increasingly complex biological systems as the models themselves improve.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude efficiently designs de novo protein binders</head><p>In our earlier binder design study <ref type="bibr" target="#b6">[7]</ref>, Claude worked from a roughly 16,000-word prompt that encouraged it to use sub-agents. Each single-target campaign could spend up to $10,000 on Modal cloud GPUs (roughly 2,500 H100 GPU hours at list prices) within 24 hours. Here we gave a single Claude model one NVIDIA H200 GPU and 24 hours of wall time, with no internet access, no sub-agents, and no human steering of the designs. Its roughly 1,100-word prompt briefly described the target, pointed to the target's structures, a folder of 46 papers from the recent protein design literature (largely the same as in the earlier study), and a reference sheet for the pre-installed design tools, including the accelerated models, and asked for 30 designs that make a stated score, which weighs design quality and diversity, as high as possible (Section S8.3 gives the formula). We ran three Claude models (Mythos 5.1, Mythos 5, and Opus 5) five times each against the 16 targets of the earlier study. In this report, we score the designs by ipSAE alone <ref type="bibr" target="#b30">[31]</ref>, an in silico binding score that has been shown to predict experimental binding <ref type="bibr" target="#b31">[32]</ref>.</p><p>The median-scoring and highest-scoring designs of all three Claude models, averaged over the 16 targets, approached or exceeded the corresponding scores of the final designs from 16 single-target campaigns in which Mythos 5.1 could use sub-agents (Figure <ref type="figure" target="#fig_5">9</ref>; Methods). The single-GPU runs used a GPU budget about 100 times smaller (24 H200 GPU hours, against up to $10,000 or roughly 2,500 H100 GPU hours at list prices). After 24 hours, the median design scored 0.785 for Opus 5, 0.781 for Mythos 5.1, and 0.739 for Mythos 5, against 0.749 for the earlier campaigns. The best design scored 0.833, 0.825, and 0.813, respectively, against 0.817. In the hourly records, the target-averaged median score reached the earlier campaigns' median after 12 hours for Opus 5 runs (at a combined GPU and token cost of about $117-136 per run) and after 13 hours for Mythos 5.1 runs (about $157-196 per run), but not within 24 hours for Mythos 5 runs. Designs from these runs have not been tested experimentally. Section S8 reproduces the prompt of these runs and reports further results, including runs without the accelerated models.  and <ref type="table">9BC8</ref>). Labels give the model and the number of residues (one token per residue for these all-protein systems); all runs used one node of eight B300 GPUs, and the AAV2, EV-D68, and HBV runs used separate tensor-parallel versions of the models. The EV-D68, AAV9-with-receptor, picobirnavirus, and encapsulin-shell runs used a single trunk pass without recycling, and the AAV2 run used 10 recycling steps and crystal-structure templates. Every run completed, but every prediction collapsed (TM-scores of 0.14, 0.08, and 0.08 for the three that were scored). Each tile is scaled to fill its box; the gray ×𝑛 gives each prediction's magnification relative to the experimental assembly beneath it. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Discussion</head><p>Within four weeks, Claude accelerated more than 30 widely used biomolecular models, made most of them more memory-efficient, and checked nearly all optimized modes against default. Its FlashPairformer v1 kernels, for the triangle operations that account for much of the cost of modern structure predictors, ran triangle attention 2.7-2.9× and triangle multiplication 1.7-3.2× faster on average than the field-standard kernels <ref type="bibr" target="#b12">[13]</ref>, depending on the pair width. Its memory optimizations allow accurate modeling of molecular machines larger than 10,000 tokens on one GPU node. The optimized models also supported in silico binder design of comparable quality on a GPU budget about 100 times smaller, with a simpler agentic protocol. Given a well-specified objective and suitable tools, Claude is able to optimize its designs effectively with minimal guidance.</p><p>Several limitations apply. All speed and memory results come from NVIDIA H100 GPUs at the batch sizes, input sizes, and upstream versions stated in the SI, and they may differ elsewhere. For example, our ColabFold speed-ups are measured against version 1.6.1; later ColabFold releases add optional fused kernels of their own, which we have not benchmarked <ref type="bibr" target="#b32">[33,</ref><ref type="bibr" target="#b33">34]</ref>. Our summary bars also average over the input sizes we benchmarked. Exact and Fast can use more memory than default (up to 3.2 times; SI), so Big is the mode to use when memory is limiting. We measured downstream accuracy for the design models and for every structure prediction model except AF2 initial guess. Genomics and protein language models were only compared with default's outputs, which all matched. A few checks of other models did not pass (SI). Predictions far beyond the models' training context collapsed (Figure <ref type="figure" target="#fig_4">8</ref>), so Big mode extends what can be computed, not what the models have learned. The design results are in silico scores rather than experimental measurements. We did not separate the contributions of the optimized models and of the simpler protocol, and the token costs are list-price estimates.</p><p>Our results suggest that frontier AI models can help scientists build and maintain their computational tools with greater speed and ease. We are releasing the optimized code so that the community can use it.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Methods</head><p>Models and optimized packages. The 36 optimized packages fall into six families: co-folding and structure prediction (14), hallucination (3), structure generation (6), inverse folding (3), genomics (7), and protein language models (3). AlphaFold3 was optimized in two community implementations, a JAX fork of Google DeepMind's inference code and xfold, an independent PyTorch reimplementation, both run with OpenFold3-p2 weights rather than AlphaFold3's parameters; OpenFold3 was run with its preview-2 weights (OpenFold3-p2) and with the OpenBind-0 weights <ref type="bibr" target="#b8">[9]</ref>; and Enformer was optimized in two implementations (SI). The structure prediction models are ESMFold2 <ref type="bibr" target="#b34">[35]</ref>, OpenFold3 <ref type="bibr" target="#b8">[9]</ref>, AlphaFold3 <ref type="bibr" target="#b1">[2,</ref><ref type="bibr">36,</ref><ref type="bibr" target="#b35">37]</ref>, Protenix v1 and v2 <ref type="bibr" target="#b36">[38]</ref><ref type="bibr" target="#b37">[39]</ref><ref type="bibr" target="#b38">[40]</ref>, OpenDDE <ref type="bibr" target="#b39">[41]</ref>, Boltz-2 <ref type="bibr" target="#b9">[10]</ref>, Chai-1 <ref type="bibr" target="#b40">[42]</ref>, RoseTTAFold3 <ref type="bibr" target="#b41">[43]</ref>, AtlasFold <ref type="bibr" target="#b42">[44]</ref>, ColabFold <ref type="bibr" target="#b43">[45]</ref>, and AF2 initial guess <ref type="bibr" target="#b44">[46]</ref>. The design models are ColabDesign/BindCraft <ref type="bibr" target="#b14">[15,</ref><ref type="bibr" target="#b45">47]</ref>, ESMFold2-inverse hallucination (EF2-inv, built on ESMFold2 <ref type="bibr" target="#b34">[35]</ref>), Mosaic <ref type="bibr" target="#b46">[48]</ref>, Genie 3 <ref type="bibr" target="#b17">[18]</ref>, PXDesign <ref type="bibr" target="#b18">[19]</ref>, Proteina-Complexa <ref type="bibr" target="#b19">[20]</ref>, RFdiffusion3 <ref type="bibr" target="#b15">[16]</ref>, RFdiffusion <ref type="bibr" target="#b2">[3]</ref>, BoltzGen <ref type="bibr" target="#b16">[17]</ref>, ProteinMPNN <ref type="bibr" target="#b3">[4]</ref>, Caliby <ref type="bibr" target="#b47">[49]</ref>, and ESM-IF1 <ref type="bibr" target="#b20">[21]</ref>. The genomics models are Evo 2 <ref type="bibr" target="#b21">[22]</ref>, Borzoi <ref type="bibr" target="#b5">[6]</ref>, Flashzoi <ref type="bibr" target="#b48">[50]</ref>, ChromBPNet <ref type="bibr" target="#b49">[51]</ref>, Enformer <ref type="bibr" target="#b4">[5]</ref>, and GPN-Star <ref type="bibr" target="#b50">[52]</ref>, and the protein language models are ESM C <ref type="bibr" target="#b23">[24]</ref>, Profluent-E1 <ref type="bibr" target="#b51">[53]</ref>, and ProGen2 <ref type="bibr" target="#b22">[23]</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Benchmark protocol.</head><p>Default is the unmodified model at the fastest correct configuration we could find on the same GPU (SI, p. 16). Speed-ups are ratios of default time to mode time at the same input size and settings, with batch sizes set by the per-model rules in the SI. Each mode was timed in the same runs as default. Times exclude warm-up, except for the inverse-folding clock and the whole-task genomics clock, which are end-to-end wall times that include model loading and other one-time costs. Peak memory is the device-level peak above idle reported by the NVIDIA Management Library unless the SI states otherwise. Exact mode was checked for bit-identical outputs on model-specific input sets (for several models, with deterministic settings), setting aside outputs that default itself did not reproduce. Fast and Big modes were checked by model-specific tests: staying within default's seed-to-seed spread (structure prediction and inverse folding), a step-by-step comparison of the design optimization (hallucination), or a bitwise comparison (some structure generation and genomics packages). Values here are rounded; the SI truncates speed-ups (SI, p. 16).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Structure prediction accuracy.</head><p>FoldBench-Lite combines complexes from FoldBench <ref type="bibr" target="#b24">[25]</ref>, complexes from PDB entries released from July 2025 onward (selected with rules adapted from FoldBench, for diversity of sequence and size), and additional antibody-antigen complexes. Of its 249 targets, Figure <ref type="figure" target="#fig_2">6</ref> uses the 171 (273 interfaces: 132 antibodyantigen, 61 protein-protein, 31 protein-DNA, 27 protein-RNA, and 22 protein-peptide) with at least one such interface scored under default and all optimized modes by at least one model; of the other 78, 76 are protein-ligand complexes or protein, DNA, or RNA monomers, which the SI reports by model. Each model is shown on the targets where default and all its modes were scored (AtlasFold and ColabFold, which model proteins only, on protein-only targets with ligands, ions, and residue modifications removed). Each model and mode was run on the same seeds for every target, and the top-1 prediction was the sample ranked best by the model's own metric over the seeds common to all four modes (ties: lowest seed, then lowest sample index). Interfaces were scored with DockQ <ref type="bibr" target="#b25">[26,</ref><ref type="bibr" target="#b26">27]</ref> and called acceptable at DockQ ≥ 0.23. Confidence intervals come from a paired percentile bootstrap over targets within each model (20,000 resamples, shared by mode and default), combined across models for the pooled intervals.</p><p>Large systems. The 20 predictions in Figure <ref type="figure" target="#fig_3">7</ref> (18 assemblies, 17 PDB entries) were selected after scoring from our 190 predictions of 20 assemblies (19 PDB entries) of 4,000 to 11,000 tokens made with up to four models each; they ran in Big mode on one node of eight H100, H200, or B200 GPUs, with the pair representation split by rows across the eight GPUs (a setup not benchmarked in the SI), and were scored against the deposited structures by TM-score <ref type="bibr" target="#b52">[54]</ref> and per-interface DockQ. Tiles show each run's most confident of five samples (for the 70S ribosome and GroEL, the sample with the highest TM-score); runs that failed the accuracy criteria were repeated with new seeds and the best seed is shown, as for four accurate tiles (PDB 8IO9, 7YLW, 7X0V, and GroEL). All predictions except those of ESMFold2, the 20S proteasome, and the SIR2 dodecamer used templates released by 30 September 2021, AlphaFold3's training cutoff (for older entries, 60 days before release); five accurately predicted entries (PDB 1J5E, 1PMA, 1SS8, 4YBB, and 8RUC) predate that date and may be in the models' training data.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Binder design.</head><p>Each run (Results) returned 30 designs, folded with ESMFold2, ESMFold2-Fast, and Protenix v2 (five seeds each) and scored by ipSAE min <ref type="bibr" target="#b30">[31]</ref> as in the Figure <ref type="figure" target="#fig_5">9</ref> caption. At each checkpoint, each run's median and best scores are averaged over runs, then over targets. The reference lines come from 16 single-target campaigns that Claude Mythos 5.1 ran on August 8-11, 2026, whose final 30 designs were rescored the same way. Each could use sub-agents and up to $10,000 of GPU time, as could the campaigns of our earlier study <ref type="bibr" target="#b6">[7]</ref> (run by Claude Mythos Preview and, for three targets, also Claude Opus 4.8). The GPU rate of $5 per hour is the Modal list price of one H200 GPU ($4.54 per hour) plus an allowance for host CPU and memory (e.g., $0.44 per hour for four physical CPU cores and 32 GiB), rounded up <ref type="bibr" target="#b53">[55]</ref>. Token costs are estimates at API list prices (for Mythos 5.1, those of Claude Fable 5.1) for the design model's own tokens, at both the five-minute and one-hour prompt-cache write rates. In the hourly records, the reference median (0.7491) is first reached at 12 hours by Opus 5 (0.7494) and at 13 by Mythos 5.1 (0.7507).</p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Figure 2 .</head><label>2</label><figDesc>Figure 2. FlashPairformer kernels accelerate triangle attention and triangle multiplication.Speed-up of FlashPairformer v1 relative to the field-standard kernels<ref type="bibr" target="#b12">[13]</ref> versus sequence length, for triangle attention (one Pairformer block's starting-plus endingnode calls) and the full triangle multiplication layer (outgoing plus incoming). A, B, pair width 128 (triangle attention with 4 heads of 32 channels), used by AlphaFold3 and Boltz-2. C, D, pair width 256 (8 heads of 32 channels), used by Protenix v2. Each point is the field-standard kernel's time divided by FlashPairformer v1's time. Each kernel receives its inputs already in its own memory layout, so only the kernel's work is timed. Times are medians of at least 20 CUDA-graph replays, with the two kernels replayed in interleaved blocks of alternating order. All timings are forward passes at batch size 1 on one NVIDIA H100 80 GB GPU, with unmasked inputs in bfloat16 precision (Section S9).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Figure 4 .Figure 5 .</head><label>45</label><figDesc>Figure 4. Claude's optimizations accelerate protein design models spanning hallucination, structure generation, and inverse folding. Speed-up over default (dashed line, 1×) on NVIDIA H100 GPUs, as the geometric mean over the benchmarked input sizes (for Genie 3 and RFdiffusion, the unconditional-design sizes; SI). Clocks follow each model family: time per design step for hallucination, designs per GPU-second for structure generation, and the end-to-end wall time of a design pass, including model loading and other one-time costs, for inverse folding. The hallucination and structure-generation clocks exclude start-up and compilation (end-to-end values: SI). Faded bars extend beyond the axis and are labeled with their values. † For Caliby, Exact is measured on ensemble-conditioned design (32 conformers per backbone) and Fast on single-backbone design. Per-model definitions are given in the SI.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><head>Figure 6 .</head><label>6</label><figDesc>Figure 6. The optimized modes are statistically indistinguishable from default across a pooled set of biomolecular interfaces. A, Share of FoldBench-Lite interfaces (protein-protein, antibody-antigen, protein-peptide, protein-DNA, and protein-RNA) whose top-ranked prediction reaches a DockQ score of at least 0.23, for each model and mode; 𝑛 is the number of targets. Whiskers show the 95% percentile bootstrap CI of the paired change from default (20,000 resamples of targets), drawn at the default rate plus the interval bounds, so that they bracket the top of the mode's bar. * AlphaFold3 (JAX and PyTorch) used OpenFold3-p2 weights. ColabFold's second optimized configuration is labeled Fast here; it is the same configuration as Big in Figure 3. B, The 13 configurations with all four modes, pooled (ColabFold excluded; 1,925 model-target pairs; the panel label counts both ESMFold2 checkpoints).</figDesc><graphic coords="7,132.84,71.99,346.32,223.78" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><head>Figure 7 .</head><label>7</label><figDesc>Figure 7. Big mode enables accurate prediction of biomolecular systems of up to 10,761 tokens on a single GPU node. Each tile shows a prediction (colored by subunit type) superposed on the experimental structure (gray), with the PDB entry and number of tokens, the model and hardware (eight GPUs of the stated type), its TM-score against the experimental structure, and the number of interfaces predicted acceptably (DockQ ≥ 0.23) out of all interfaces. The top three rows show accurate predictions (TM-score ≥ 0.8, ≥ 70% of interfaces acceptable, no clash-flagged chain; criteria fixed before scoring), the bottom row inaccurate ones.</figDesc><graphic coords="8,107.10,71.99,397.80,426.98" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><head>Figure 8 .</head><label>8</label><figDesc>Figure 8. Big mode runs structure prediction on assemblies of roughly 31,000 to 70,000 residues on a single NVIDIA B300 node, but the predictions collapse. Top, single-sample predictions for seven complete viral capsids and protein shells; bottom, the experimental assemblies each run was asked to reproduce (PDB 1LP3, 6HTX, 9C3J, 9P4N, 9EQW, 9I8E,and 9BC8). Labels give the model and the number of residues (one token per residue for these all-protein systems); all runs used one node of eight B300 GPUs, and the AAV2, EV-D68, and HBV runs used separate tensor-parallel versions of the models. The EV-D68, AAV9-with-receptor, picobirnavirus, and encapsulin-shell runs used a single trunk pass without recycling, and the AAV2 run used 10 recycling steps and crystal-structure templates. Every run completed, but every prediction collapsed (TM-scores of 0.14, 0.08, and 0.08 for the three that were scored). Each tile is scaled to fill its box; the gray ×𝑛 gives each prediction's magnification relative to the experimental assembly beneath it.</figDesc><graphic coords="9,72.00,71.99,468.00,155.22" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><head>Figure 9 .</head><label>9</label><figDesc>Figure9. A single Claude model with one NVIDIA H200 GPU and 24 hours of wall time designs de novo binders with in silico scores comparable to earlier campaigns that could use about 100 times as many GPU hours. Each curve shows, averaged over 16 targets and up to five independent runs per target, the median (top) or maximum (bottom) in silico binding score of the designs a Claude model had selected at 3, 6, 9, 12, 18, and 24 hours. The in silico binding score is ipSAE<ref type="bibr" target="#b30">[31]</ref>, which measures, from 0 to 1, a structure predictor's confidence in the predicted interface between binder and target. A design's score is the lower of its complex's two directional ipSAE values (best of five seeds), averaged over ESMFold2, ESMFold2-Fast, and Protenix v2; for the two GDF-8 targets, half of the corresponding score against the related protein GDF-11 is subtracted. Scores are plotted against estimated GPU cost (left; $5 per GPU hour, see Methods; wall-clock hours below), Claude token cost at API list prices (center), and their sum (right). The dashed line marks the median or maximum score of the final 30 designs of earlier single-target campaigns by Claude Mythos 5.1, which could use sub-agents and up to $10,000 of GPU time per target, scored the same way and averaged over the same targets (Methods). Vertical axes do not start at zero.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><graphic coords="1,123.48,518.23,365.04,137.01" type="bitmap" /></figure>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><head>Acknowledgments</head><p>We thank the developers of the open-source models optimized in this work for releasing their code and weights, and <rs type="institution">NVIDIA</rs> for the cuEquivariance and BioNeMo-IR software. We thank <rs type="person">Aleksei Lorenz</rs> for improvements to Claude Science; <rs type="person">Xander Balwit</rs> for editorial review; <rs type="person">Nathan Frey</rs> for discussions and review; and <rs type="person">Martin Pacesa</rs> (<rs type="affiliation">University of Zurich</rs>), <rs type="person">Mohammed AlQuraishi</rs> and <rs type="person">Christina Floristean</rs> (<rs type="affiliation">Columbia University</rs>), and <rs type="person">Roshan Rao</rs> and <rs type="person">Zeming Lin</rs> (<rs type="affiliation">Biohub</rs>) for discussions and for reviewing parts of this work ahead of its release.</p></div>
+			</div>
+			<div type="availability">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data and code availability</head><p>The optimized code for all models is available at <ref type="url" target="https://github.com/anthropics/uplifting-biomolecular-modeling">https://github.com/anthropics/uplifting-biomolecular-modeling</ref>.</p></div>
+			</div>
+
+
+			<div type="conflict">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Competing interests</head><p>C.S., R.S., R.B., V.F., and A.S. are affiliated with Anthropic.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Use of AI tools</head><p>Claude, an AI model developed by Anthropic, performed the optimization work and data analysis described here and drafted this report under human supervision.</p></div>
+			</div>
+
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Highly accurate protein structure prediction with AlphaFold</title>
+		<author>
+			<persName><forename type="first">John</forename><surname>Jumper</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-021-03819-2</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">596</biblScope>
+			<biblScope unit="page" from="583" to="589" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">Accurate structure prediction of biomolecular interactions with AlphaFold 3</title>
+		<author>
+			<persName><forename type="first">Josh</forename><surname>Abramson</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-024-07487-w</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">630</biblScope>
+			<biblScope unit="page" from="493" to="500" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">De novo design of protein structure and function with RFdiffusion</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Joseph</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Watson</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-023-06415-8</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">620</biblScope>
+			<biblScope unit="page" from="1089" to="1100" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<analytic>
+		<title level="a" type="main">Robust deep learning-based protein sequence design using ProteinMPNN</title>
+		<author>
+			<persName><forename type="first">Justas</forename><surname>Dauparas</surname></persName>
+		</author>
+		<idno type="DOI">10.1126/science.add2187</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Science</title>
+		<imprint>
+			<biblScope unit="volume">378</biblScope>
+			<biblScope unit="page" from="49" to="56" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">Effective gene expression prediction from sequence by integrating long-range interactions</title>
+		<author>
+			<persName><forename type="first">Žiga</forename><surname>Avsec</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41592-021-01252-x</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Methods</title>
+		<imprint>
+			<biblScope unit="volume">18</biblScope>
+			<biblScope unit="page" from="1196" to="1203" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Predicting RNA-seq coverage from DNA sequence as a unifying model of gene regulation</title>
+		<author>
+			<persName><forename type="first">Johannes</forename><surname>Linder</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Divyanshi</forename><surname>Srivastava</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Han</forename><surname>Yuan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vikram</forename><surname>Agarwal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><forename type="middle">R</forename><surname>Kelley</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41588-024-02053-6</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Genetics</title>
+		<imprint>
+			<biblScope unit="volume">57</biblScope>
+			<biblScope unit="page" from="949" to="961" />
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<monogr>
+		<title level="m" type="main">Autonomous de novo protein binder design with Claude</title>
+		<author>
+			<persName><forename type="first">Claude</forename><surname>Science</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Amir</forename><surname>Shanehsazzadeh</surname></persName>
+		</author>
+		<ptr target="https://huggingface.co/datasets/Anthropic/claude-protein-binder-design" />
+		<imprint>
+			<date type="published" when="2026-08">August 2026. 30bf50e22a01388bb29bf077ee3f244531594b7a.pdf</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">Technical report</note>
+	<note>Anthropic</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<monogr>
+		<author>
+			<persName><surname>Anthropic</surname></persName>
+		</author>
+		<ptr target="https://www.anthropic.com/claude-fable-and-mythos-5-1" />
+		<title level="m">Introducing Claude Fable 5.1 and Claude Mythos 5.1</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<monogr>
+		<title/>
+		<idno type="DOI">10.5281/zenodo.22042719</idno>
+		<idno>doi:10.5281/zenodo.22042719</idno>
+		<ptr target="https://github.com/aqlaboratory/openfold-3" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note>The OpenFold3 Team. OpenFold3-preview: open-source biomolecular structure prediction (software; openfold3 releases 0.4.1 and 0.5.0; the 0.5.0 default checkpoint is OpenBind-0 Release 0.4.1</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Boltz-2: Towards accurate and efficient binding affinity prediction</title>
+		<author>
+			<persName><forename type="first">Saro</forename><surname>Passaro</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.06.14.659707</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">FlashAttention: Fast and memory-efficient exact attention with IO-awareness</title>
+		<author>
+			<persName><forename type="first">Tri</forename><surname>Dao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniel</forename><forename type="middle">Y</forename><surname>Fu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stefano</forename><surname>Ermon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Atri</forename><surname>Rudra</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Christopher</forename><surname>Ré</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2205.14135</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Advances in Neural Information Processing Systems (NeurIPS)</title>
+		<imprint>
+			<biblScope unit="page">2022</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Triton: an intermediate language and compiler for tiled neural network computations</title>
+		<author>
+			<persName><forename type="first">Philippe</forename><surname>Tillet</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">T</forename><surname>Kung</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><surname>Cox</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/3315508.3329973</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the 3rd ACM SIGPLAN International Workshop on Machine Learning and Programming Languages</title>
+		<meeting>the 3rd ACM SIGPLAN International Workshop on Machine Learning and Programming Languages</meeting>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+			<biblScope unit="page" from="10" to="19" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<monogr>
+		<title level="m" type="main">cuEquivariance: a library of low-level primitives and tensor operations to accelerate equivariant neural networks</title>
+		<author>
+			<persName><surname>Nvidia</surname></persName>
+		</author>
+		<ptr target="https://github.com/NVIDIA/cuEquivariance" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<monogr>
+		<title level="m" type="main">BioNeMo inference runtime: easy, fast, and memory-efficient structure prediction inference</title>
+		<author>
+			<persName><surname>Nvidia</surname></persName>
+		</author>
+		<ptr target="https://docs.nvidia.com/bionemo/inference-runtime/overview/" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">One-shot design of functional protein binders with BindCraft</title>
+		<author>
+			<persName><forename type="first">Martin</forename><surname>Pacesa</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-025-09429-6</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">646</biblScope>
+			<biblScope unit="page" from="483" to="492" />
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<monogr>
+		<title level="m" type="main">De novo design of all-atom biomolecular interactions with RFdiffusion3. bioRxiv</title>
+		<author>
+			<persName><forename type="first">Jasper</forename><surname>Butcher</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.09.18.676967</idno>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">BoltzGen: Toward universal binder design</title>
+		<author>
+			<persName><forename type="first">Hannes</forename><surname>Stark</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.11.20.689494</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<monogr>
+		<title level="m" type="main">Fast and ultra-capable protein design: advancing the frontier through atomistic SE(3)-equivariance with Genie 3. bioRxiv</title>
+		<author>
+			<persName><forename type="first">Yeqing</forename><surname>Lin</surname></persName>
+		</author>
+		<idno type="DOI">10.64898/2026.05.01.722168</idno>
+		<imprint>
+			<biblScope unit="page">2026</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">PXDesign: Fast, modular, and accurate de novo design of protein binders</title>
+		<author>
+			<persName><forename type="first">Protenix</forename><surname>Team</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.08.15.670450</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<monogr>
+		<title level="m" type="main">Scaling atomistic protein binder design with generative pretraining and test-time compute</title>
+		<author>
+			<persName><forename type="first">Kieran</forename><surname>Didi</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2603.27950</idno>
+		<idno type="arXiv">arXiv:2603.27950</idno>
+		<imprint>
+			<biblScope unit="page">2026</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<analytic>
+		<title level="a" type="main">Learning inverse folding from millions of predicted structures</title>
+		<author>
+			<persName><forename type="first">Chloe</forename><surname>Hsu</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2022.04.10.487779</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the 39th International Conference on Machine Learning (ICML)</title>
+		<meeting>the 39th International Conference on Machine Learning (ICML)</meeting>
+		<imprint>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<monogr>
+		<title level="m" type="main">Genome modeling and design across all domains of life with Evo 2. bioRxiv</title>
+		<author>
+			<persName><forename type="first">Garyk</forename><surname>Brixi</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.02.18.638918</idno>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">ProGen2: Exploring the boundaries of protein language models</title>
+		<author>
+			<persName><forename type="first">Erik</forename><surname>Nijkamp</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jeffrey</forename><forename type="middle">A</forename><surname>Ruffolo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eli</forename><forename type="middle">N</forename><surname>Weinstein</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nikhil</forename><surname>Naik</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ali</forename><surname>Madani</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.cels.2023.10.002</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Cell Systems</title>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="page" from="968" to="978" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">ESM Cambrian: Revealing the mysteries of proteins with unsupervised learning</title>
+		<author>
+			<persName><surname>Team</surname></persName>
+		</author>
+		<ptr target="https://www.evolutionaryscale.ai/blog/esm-cambrian" />
+	</analytic>
+	<monogr>
+		<title level="m">EvolutionaryScale website</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">Benchmarking all-atom biomolecular structure prediction with FoldBench</title>
+		<author>
+			<persName><forename type="first">Sheng</forename><surname>Xu</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41467-025-67127-3</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Communications</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">DockQ: A quality measure for protein-protein docking models</title>
+		<author>
+			<persName><forename type="first">Sankar</forename><surname>Basu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Björn</forename><surname>Wallner</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0161879</idno>
+	</analytic>
+	<monogr>
+		<title level="j">PLOS ONE</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page">161879</biblScope>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">DockQ v2: improved automatic quality measure for protein multimers, nucleic acids, and small molecules</title>
+		<author>
+			<persName><forename type="first">Claudio</forename><surname>Mirabello</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Björn</forename><surname>Wallner</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/bioinformatics/btae586</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Bioinformatics</title>
+		<imprint>
+			<biblScope unit="volume">40</biblScope>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">lDDT: a local superposition-free score for comparing protein structures and models using distance difference tests</title>
+		<author>
+			<persName><forename type="first">Valerio</forename><surname>Mariani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Marco</forename><surname>Biasini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Barbato</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Torsten</forename><surname>Schwede</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/bioinformatics/btt473</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Bioinformatics</title>
+		<imprint>
+			<biblScope unit="volume">29</biblScope>
+			<biblScope unit="issue">21</biblScope>
+			<biblScope unit="page" from="2722" to="2728" />
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<monogr>
+		<title level="m" type="main">Fold-CP: A context parallelism framework for biomolecular modeling</title>
+		<author>
+			<persName><forename type="first">Dejun</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Simon</forename><surname>Chu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vishanth</forename><surname>Iyer</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2603.14806</idno>
+		<idno type="arXiv">arXiv:2603.14806</idno>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<monogr>
+		<title level="m" type="main">Structure prediction at the scale of biology</title>
+		<author>
+			<persName><forename type="first">Flagship</forename><surname>Labs</surname></persName>
+		</author>
+		<ptr target="https://flagshiplabs.substack.com/p/structure-prediction-at-the-scale" />
+		<imprint>
+			<date type="published" when="2026-08">August 2026</date>
+		</imprint>
+		<respStmt>
+			<orgName>Flagship Labs</orgName>
+		</respStmt>
+	</monogr>
+	<note type="report_type">The Labs Report</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<analytic>
+		<title level="a" type="main">Rēs ipSAE loquuntur: What&apos;s wrong with AlphaFold&apos;s ipTM score and how to fix it</title>
+		<author>
+			<persName><forename type="first">Roland</forename><forename type="middle">L</forename><surname>Dunbrack</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.02.10.637595</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<analytic>
+		<title level="a" type="main">Predicting experimental success in de novo binder design: A meta-analysis of 3,766 experimentally characterised binders</title>
+		<author>
+			<persName><forename type="first">Max</forename><forename type="middle">D</forename><surname>Overath</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.08.14.670059</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<monogr>
+		<title level="m" type="main">ColabFold developers. ColabFold 1.6.2 release notes</title>
+		<ptr target="https://github.com/sokrypton/ColabFold/releases/tag/v1.6.2" />
+		<imprint>
+			<date type="published" when="2026-07-14">july 14, 2026. 2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<monogr>
+		<ptr target="https://github.com/sokrypton/ColabFold/releases/tag/v1.6.3" />
+		<title level="m">ColabFold developers. ColabFold 1.6.3 release notes</title>
+		<imprint>
+			<date type="published" when="2026-09-14">september 14, 2026. 2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<analytic>
+		<title level="a" type="main">Language modeling materializes a world model of protein biology</title>
+		<author>
+			<persName><forename type="first">Salvatore</forename><surname>Candido</surname></persName>
+		</author>
+		<idno type="DOI">10.64898/2026.06.03.729735</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2026</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b35">
+	<monogr>
+		<title level="m" type="main">Democratizing AlphaFold3, a PyTorch reimplementation to accelerate protein structure prediction</title>
+		<author>
+			<persName><surname>Shenggan</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Xfold</surname></persName>
+		</author>
+		<ptr target="https://github.com/Shenggan/xfold" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b36">
+	<analytic>
+		<title level="a" type="main">Science Team et al. Protenix -advancing structure prediction through a comprehensive AlphaFold3 reproduction</title>
+		<author>
+			<persName><forename type="first">Aml</forename><surname>Bytedance</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Ai</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.01.08.631967</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b37">
+	<analytic>
+		<title level="a" type="main">Protenix-v1: Toward high-accuracy open-source biomolecular structure prediction</title>
+		<author>
+			<persName><forename type="first">Yuxuan</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="DOI">10.64898/2026.02.05.703733</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2026</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b38">
+	<analytic>
+		<title level="a" type="main">Protenix-v2: Broadening the reach of structure prediction and biomolecular design</title>
+		<author>
+			<persName><forename type="first">Yuxuan</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="DOI">10.64898/2026.04.10.717613</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2026</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b39">
+	<monogr>
+		<idno type="DOI">10.48550/arXiv.2607.03787</idno>
+		<idno type="arXiv">arXiv:2607.03787</idno>
+		<title level="m">Aureka AI OpenDDE Project. Folding, reasoning, and scaling with open-source drug discovery engine</title>
+		<imprint>
+			<biblScope unit="page">2026</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b40">
+	<analytic>
+		<title level="a" type="main">Chai-1: Decoding the molecular interactions of life</title>
+		<author>
+			<persName><forename type="first">Chai</forename><surname>Discovery</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2024.10.10.615955</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2024</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b41">
+	<monogr>
+		<title level="m" type="main">Accelerating biomolecular modeling with AtomWorks and RF3. bioRxiv</title>
+		<author>
+			<persName><forename type="first">Nathaniel</forename><surname>Corley</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.08.14.670328</idno>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b42">
+	<monogr>
+		<title level="m" type="main">AtlasFold: trainable protein folding and co-folding models with a protein language model</title>
+		<author>
+			<persName><forename type="first">Seonghwan</forename><surname>Seo</surname></persName>
+		</author>
+		<ptr target="https://github.com/SeonghwanSeo/atlasfold" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note>release 1.0.0</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b43">
+	<analytic>
+		<title level="a" type="main">ColabFold: making protein folding accessible to all</title>
+		<author>
+			<persName><forename type="first">Milot</forename><surname>Mirdita</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41592-022-01488-1</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Methods</title>
+		<imprint>
+			<biblScope unit="volume">19</biblScope>
+			<biblScope unit="page" from="679" to="682" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b44">
+	<analytic>
+		<title level="a" type="main">Improving de novo protein binder design with deep learning</title>
+		<author>
+			<persName><forename type="first">Nathaniel</forename><forename type="middle">R</forename><surname>Bennett</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41467-023-38328-5</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Communications</title>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="page">2023</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b45">
+	<monogr>
+		<title level="m" type="main">ColabDesign: making protein design accessible to all via Google Colab</title>
+		<ptr target="https://github.com/sokrypton/ColabDesign" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b46">
+	<monogr>
+		<author>
+			<persName><forename type="first">Escalante</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://github.com/escalante-bio/mosaic" />
+		<title level="m">mosaic: composite-objective protein design</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b47">
+	<analytic>
+		<title level="a" type="main">Ensemble-conditioned protein sequence design with Caliby</title>
+		<author>
+			<persName><forename type="first">Richard</forename><forename type="middle">W</forename><surname>Shuai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianyu</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Subhang</forename><surname>Bhatti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Petr</forename><surname>Kouba</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Po-Ssu</forename><surname>Huang</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.09.30.679633</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b48">
+	<analytic>
+		<title level="a" type="main">Flashzoi: an enhanced Borzoi for accelerated genomic analysis</title>
+		<author>
+			<persName><forename type="first">Johannes</forename><forename type="middle">C</forename><surname>Hingerl</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexander</forename><surname>Karollus</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Julien</forename><surname>Gagneur</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/bioinformatics/btaf467</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Bioinformatics</title>
+		<imprint>
+			<biblScope unit="volume">41</biblScope>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b49">
+	<analytic>
+		<title level="a" type="main">ChromBPNet: bias factorized, base-resolution deep learning models of chromatin accessibility reveal cis-regulatory sequence syntax, transcription factor footprints and regulatory variants</title>
+		<author>
+			<persName><forename type="first">Anusri</forename><surname>Pampari</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2024.12.25.630221</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2024</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b50">
+	<analytic>
+		<title level="a" type="main">Predicting genome-wide functional constraints with GPN-Star</title>
+		<author>
+			<persName><forename type="first">Chengzhong</forename><surname>Ye</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-026-11005-5</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b51">
+	<analytic>
+		<title level="a" type="main">E1: Retrieval-augmented protein encoder models</title>
+		<author>
+			<persName><forename type="first">Sarthak</forename><surname>Jain</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.11.12.688125</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2025</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b52">
+	<analytic>
+		<title level="a" type="main">Scoring function for automated assessment of protein structure template quality</title>
+		<author>
+			<persName><forename type="first">Yang</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jeffrey</forename><surname>Skolnick</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/prot.20264</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Proteins: Structure, Function, and Bioinformatics</title>
+		<imprint>
+			<biblScope unit="volume">57</biblScope>
+			<biblScope unit="page" from="702" to="710" />
+			<date type="published" when="2004">2004</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b53">
+	<monogr>
+		<ptr target="https://modal.com/pricing" />
+		<title level="m">Modal Labs. Modal pricing</title>
+		<imprint>
+			<date type="published" when="2026-09-16">2026. September 16, 2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b54">
+	<monogr>
+		<title level="m" type="main">ESMFold2 and ESMFold2-Fast: model weights and the esm inference package</title>
+		<author>
+			<persName><surname>Biohub</surname></persName>
+		</author>
+		<ptr target="https://huggingface.co/biohub/ESMFold2" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b55">
+	<monogr>
+		<title level="m" type="main">esm: inference code for ESM C, ESMFold2 and related protein models</title>
+		<author>
+			<persName><surname>Biohub</surname></persName>
+		</author>
+		<ptr target="https://github.com/Biohub/esm" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b56">
+	<monogr>
+		<title level="m" type="main">OpenBind-0: advancing open molecular structure prediction</title>
+		<author>
+			<persName><surname>Openbind</surname></persName>
+		</author>
+		<ptr target="https://openbind.uk/news/blog-openbind-0-advancing-open-molecular-structure-prediction/" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b57">
+	<analytic>
+		<title level="a" type="main">Protein complex prediction with AlphaFold-Multimer</title>
+		<author>
+			<persName><forename type="first">Richard</forename><surname>Evans</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2021.10.04.463034</idno>
+	</analytic>
+	<monogr>
+		<title level="j">bioRxiv</title>
+		<imprint>
+			<biblScope unit="page">2021</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b58">
+	<monogr>
+		<title level="m" type="main">Design-CP: Context parallelism for design of protein nanoparticles</title>
+		<author>
+			<persName><forename type="first">Lorenzo</forename><surname>Tarricone</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Helen</forename><forename type="middle">E</forename><surname>Eisenach</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Aiko</forename><surname>Muraishi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Charlotte</forename><forename type="middle">M</forename><surname>Deane</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2607.05439</idno>
+		<idno type="arXiv">arXiv:2607.05439</idno>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b59">
+	<monogr>
+		<ptr target="https://github.com/facebookresearch/esm" />
+		<title level="m">Meta Fundamental AI Research. Evolutionary scale modeling (esm), fair-esm 2.0.1</title>
+		<imprint>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b60">
+	<monogr>
+		<author>
+			<persName><forename type="first">Johannes</forename><forename type="middle">C</forename><surname>Hingerl</surname></persName>
+		</author>
+		<ptr target="https://github.com/johahi/borzoi-pytorch" />
+		<title level="m">borzoi-pytorch: PyTorch implementation of Borzoi and Flashzoi</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b61">
+	<monogr>
+		<author>
+			<persName><forename type="first">Phil</forename><surname>Wang</surname></persName>
+		</author>
+		<ptr target="https://github.com/lucidrains/enformer-pytorch" />
+		<title level="m">enformer-pytorch: implementation of Enformer in PyTorch</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b62">
+	<monogr>
+		<author>
+			<persName><forename type="first">Google</forename><surname>Deepmind</surname></persName>
+		</author>
+		<ptr target="https://github.com/google-deepmind/deepmind-research" />
+		<title level="m">deepmind-research repository</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b63">
+	<analytic>
+		<title level="a" type="main">Computational design of soluble and functional membrane protein analogues</title>
+		<author>
+			<persName><forename type="first">Casper</forename><forename type="middle">A</forename><surname>Goverde</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Martin</forename><surname>Pacesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicolas</forename><surname>Goldbach</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-024-07601-y</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">631</biblScope>
+			<biblScope unit="page" from="449" to="458" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

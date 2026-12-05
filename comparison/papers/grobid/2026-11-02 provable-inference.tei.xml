@@ -1,0 +1,1867 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">FlashProve: an open-source library for provable inference</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability status="unknown"><licence/></availability>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<title level="a" type="main">FlashProve: an open-source library for provable inference</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date/>
+						</imprint>
+					</monogr>
+					<idno type="MD5">B7441038B3651F6FE2884F1F5CD11975</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-11-28T21:38+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision"></label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=false, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract/>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>This report provides a technical description of <ref type="url" target="https://github.com/anthropics/FlashProve">FlashProve,</ref> a system for provable inference of large Mixture-of-Experts (MoE) language models. For discussion of the context and motivations for the development of the system, please see our <ref type="url" target="https://www.anthropic.com/research/provable-inference">companion blog post</ref>.</p><p>When a client sends a prompt to a model provider, the client sees only the generated tokens and has no guarantee that the provider uses the claimed model. The provider could instead use a smaller/ weaker model, or even switch models between requests. Publishing the model architecture and weights would, in principle, enable verification. However, most providers keep this information secret, and even with access to it, most clients would lack the resources to run the model themselves and verify its output.</p><p>FlashProve addresses this problem by enabling provable inference for a <ref type="url" target="https://en.wikipedia.org/wiki/Mixture_of_experts">Mixture-of-Experts model</ref> (specifically, <ref type="url" target="https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct">Llama 4 Maverick</ref>). In an offline phase, the provider commits to the model's weights using a short hiding commitment that even "weak" clients can store. For each client request, the provider proves that it correctly evaluated the committed model on the client's input. The core of FlashProve is a cryptographic proof that is zero-knowledge (revealing no information about the model's weights) and succinct (allowing clients to verify the result much faster than running inference themselves).</p><p>In a <ref type="url" target="https://www.anthropic.com/research/provable-inference">companion blog post,</ref> we discuss the broader motivation for this system. Here, we focus on the technical foundations of FlashProve. The system realizes a cryptographic protocol known as a zero-knowledge succinct argument, which builds on two active research areas lying at the intersection of coding theory, computational complexity, and cryptography: "zkSNARKs" and "zkML". Our protocol employs battle-tested cryptography that is widely deployed in peer-to-peer systems (e.g., <ref type="url" target="https://l2beat.com/layer2s/summary?filters=%7B%22ProofSystem%22%3A%7B%22values%22%3A%5B%22Validity%22%5D%7D%7D">L2 networks</ref> such as <ref type="url" target="https://www.starknet.io/">Starknet</ref> or <ref type="url" target="https://www.mantle.xyz/">Mantle</ref> for blockchains like Ethereum) and authentication systems (e.g., anonymous credentials in <ref type="url" target="https://github.com/longfellow-zk/longfellow-zk">Google Wallet</ref>). In particular, the protocol relies on the security of hash functions and offers post-quantum security (plausible security even <ref type="url" target="https://en.wikipedia.org/wiki/Post-quantum_cryptography">against future  quantum attackers</ref>). Our protocol, its security properties, and corresponding security analyses are specified in <ref type="url" target="https://en.wikipedia.org/wiki/Lean_(proof_assistant)">Lean,</ref> a proof assistant that enables formal mathematical verification.</p><p>FlashProve is intended as a demonstration of what can be achieved today in provable inference; we chose not to incorporate in this demonstration all optimizations that are possible with current techniques, prioritizing an early release. We believe that there is compelling work to be done in this direction, and we encourage the community to pay (even more!) attention to this exciting crossover between cryptographic proofs and AI safety.</p><p>We describe FlashProve and its security guarantees by answering the following questions.</p><p>1. Which security properties does the protocol provide? 2. Which cryptographic assumptions underlie these properties? 3. What does the protocol look like? 4. What formal coverage do we provide in Lean?</p><p>After that we give: 5. a technical overview of the main ideas underlying the protocol, 6. a taste of the engineering work that enables the reported efficiency, and 7. the main limitations of our system.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="1.">Zero knowledge and succinctness</head><p>A cryptographic proof system consists of two algorithms: a prover and a verifier. The prover seeks to convince the verifier that a statement is true. In our setting, the statement takes the form: "The (committed) model, given the user's input token(s), produces the claimed output tokens. "</p><p>The proof system must satisfy two fundamental properties:</p><p>• Completeness. If the prover follows the protocol and the statement is true, the verifier accepts.</p><p>In our setting, the verifier accepts a proof of correct inference using the prescribed model weights.</p><p>• Soundness. Any malicious prover can convince the verifier of a false statement only with negligible probability. In our setting, the verifier rejects attempts to claim an incorrect output token at any checked position or use weights that differ from the prescribed ones.</p><p>Our proof system provides computational soundness: false statements may admit convincing proofs, but finding them is computationally infeasible (it would require "breaking" the underlying cryptography). This relaxation is necessary to achieve succinctness.1 Cryptographers refer to proof systems with such computational security guarantees as argument systems.</p><p>FlashProve must account for committed model weights, which determine the computation being verified. Hence we use a commit-and-prove proof system that separates the prover's work into two phases. In the offline phase, the prover commits to the model weights and publishes a short digest. In the online phase, the prover proves the correctness of each inference relative to those committed weights.</p><p>The proof system must additionally satisfy the key properties we highlighted above.</p><p>• Succinctness. Proofs are much shorter than the computations they certify, and verification is much cheaper than executing those computations. This is crucial in our setting. Model weights occupy terabytes of storage, and inference requires powerful hardware such as an H100 GPU.</p><p>Yet the verifier must run on consumer hardware without storing model weights or rerunning inference.</p><p>• Zero knowledge. The proof reveals nothing beyond the validity of the claimed inference. In particular, it hides both the model weights and the intermediate steps of the inference computation, even across repeated requests using the same committed weights.</p><p>1The proof system provides an even stronger property: computational knowledge soundness. (This is common for proof systems of this type.) Informally, this means that any malicious prover that convinces the verifier with more than negligible probability must "know" the weights and a correct trace of computation that explain the claimed output token (given the user's input tokens).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2.">The power of cryptographic hash functions</head><p>Much of cryptography relies on structured hardness assumptions involving algebraic objects such as <ref type="url" target="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">elliptic curves</ref> and <ref type="url" target="https://en.wikipedia.org/wiki/Lattice-based_cryptography">lattices</ref>. While these structures enable rich functionality (e.g., key agreement and encryption), future attackers might exploit such structures to solve the underlying problems more efficiently. In contrast, some cryptography can be based exclusively on unstructured assumptions, such as <ref type="url" target="https://en.wikipedia.org/wiki/Cryptographic_hash_function">hash functions</ref>. Amazingly, this includes zero-knowledge succinct arguments! In particular, FlashProve relies on the assumption that the cryptographic hash function <ref type="url" target="https://en.wikipedia.org/wiki/BLAKE_(hash_function)">BLAKE2</ref> (more precisely, the compression function inside BLAKE2) behaves like a random function.</p><p>More formally, we prove soundness and zero-knowledge in the <ref type="url" target="https://en.wikipedia.org/wiki/Random_oracle">random oracle model</ref> (ROM) <ref type="bibr" target="#b24">[BR93]</ref>, where the prover and verifier share access to a uniformly random function (modeling BLAKE2). Although the ROM is an idealized model, it provides a compelling basis for long-term security and precise quantitative security guarantees.2 Our protocol can be instantiated with any hash function that is believed to behave like a random oracle, allowing us to replace BLAKE2 if it is weakened or a more efficient alternative arises.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.">Anatomy of a zero-knowledge succinct argument</head><p>Hash functions can be used to construct succinct arguments via an elegant recipe [Kil92, Mic00, BCS16]; these are known as hash-based succinct arguments (sometimes also as STARKs <ref type="bibr" target="#b9">[BBHR19]</ref>).</p><p>2The random oracle is an idealized model: its security proofs do not give formal guarantees of security of the protocol when the random function is replaced with a concrete hash function (such as BLAKE2). The assumption that a concrete cryptographic hash function behaves "sufficiently like a random function" is called the random oracle heuristic. The random oracle heuristic underlies almost all modern applied cryptography protocols. This heuristic has counterexamples: protocols that can be proven secure in the ROM but are insecure for any concrete hash function. These rely on diagonalization arguments that do not seem to apply in our setting [CGH04, GK03, BBHMR19, KRS25, Fen26].</p><p>• Step 1: Construct a probabilistic proof for the desired statement.</p><p>• Step 2: Use Merkle commitments to compress the probabilistic proof into an interactive protocol.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3">• Step 3: Use the Fiat-Shamir transformation to collapse the interaction into a single message.</head><p>We elaborate on each step. The discussion below focuses on succinctness; additionally achieving zero-knowledge requires adaptations in each step, and is comparatively less hard. Interested readers can learn more about this recipe in this <ref type="url" target="https://www.youtube.com/watch?v=jVHeHmufZhk">video by PurpleMind,</ref> and in the <ref type="url" target="https://snargsbook.org/">[CY24] textbook</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Step 1:</head><p>The starting point is an information-theoretic notion known as an Interactive Oracle Proof (IOP) <ref type="bibr" target="#b17">[BCS16,</ref><ref type="bibr" target="#b67">RRR16]</ref>. This is an interactive protocol between a prover and a verifier in which the prover sends long message strings and the verifier accesses these long messages via so-called point queries (a query (𝑖, 𝑗) retrieves the 𝑗-th symbol of the 𝑖-th prover message). A beautiful line of work starting in the 1990s, with notions such as Interactive Proofs <ref type="bibr" target="#b21">[BM88,</ref><ref type="bibr" target="#b41">GMR89]</ref> and Probabilistically Checkable Proofs [BFLS91, FGLSS96, AS98, ALMSS98], tells us that every computation admits an IOP in which the prover is relatively efficient (compared to the proved computation) and the verifier is super fast (it makes very few queries and performs only cheap computations). Informally, the prover encodes the proved computation in a redundant way, and the verifier asks random questions that involve few queries to the prover's long messages; amazingly, even if the prover lies about the computation's result, the verifier will catch the lie with high probability with few queries! In a way, IOPs are to computation what error-correcting codes are to information.</p><p>Step 2: Using an IOP in practice requires somehow "implementing" the query interface for the verifier. Simply sending the long prover messages to the verifier eliminates any succinctness gained by querying them; on the other hand, the verifier cannot trust the prover to truthfully answer queries. This tension can be resolved via a commit-then-open construction that relies on cryptography. Specifically, the IOP is compiled into an interactive protocol where the prover sends only short messages. This relies on <ref type="url" target="https://en.wikipedia.org/wiki/Merkle_tree">hash trees,</ref> also known as Merkle commitment schemes. Informally, a hash tree enables anyone to compute a short commitment to a long vector, and subsequently reveal the values of any desired vector entries by supplying a corresponding authentication path to check against the prior commitment. Hash trees directly lead to a simple idea: the prover sends short commitments to oracles instead of the oracles themselves; later on, when the verifier wishes to query an oracle, the prover can reveal the queried locations along with opening proofs certifying the claimed values.</p><p>Step 3: The interactive protocol is compiled into a non-interactive protocol (i.e., a single proverto-verifier message) by applying the Fiat-Shamir transformation <ref type="bibr" target="#b36">[FS86,</ref><ref type="bibr" target="#b17">BCS16]</ref>. The starting point is that in the IOP from Step 1, and therefore also in the corresponding "compressed" interactive protocol from Step 2, the verifier's messages to the prover are all simple: uniform random challenges. We saw before that a (deterministic) hash function like BLAKE2 can be idealized as a truly random function, and we can use this intuition to have the prover emulate the interaction with the verifier on its own. Informally, the prover derives each verifier challenge by applying the hash function to the transcript of interaction so far. The prover can then send its (compressed) 3Specifically, an interactive argument, that is, an interactive proof system in which the soundness property is computational (holds against all efficient provers, in this setting assuming the hash function used to construct the hash tree is secure).  <ref type="table">CY24]</ref>), while deserving careful optimization and engineering, are "orthogonal" to the specific choice of statement proved/verified. We discuss the IOP and other ideas in the technical overview further below.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.">Formalization in Lean</head><p>All mathematical analyses of our protocol are formalized in <ref type="url" target="https://en.wikipedia.org/wiki/Lean_(proof_assistant)">Lean,</ref> a "proof-assistant" programming language used to express formal statements of theorems and their demonstrations. This significantly increases the trust one can place in the protocol: one must only ensure that the statement of the main theorem about the protocol is correct, without any need to inspect the mathematical derivations that establish the theorem. (This is provided the Lean checker is correct, of course.)</p><p>We specify several items in Lean.</p><p>• A formal relation ℛ︀ that captures all correct inference computations according to the given model.</p><p>• The abstract properties of the cryptographic proof system that we construct: the completeness property; the soundness property; and the zero-knowledge property.4 These properties, as explained in Section 2 above, are in an "idealized" world where the hash function is modeled as a truly random function, i.e., the random oracle model (ROM).</p><p>• The protocol, i.e., the prover and verifier functions.</p><p>The main theorem informally states "The protocol is an argument system in the ROM for the relation ℛ︀ that satisfies the following error bounds: (i) the completeness error is at most 𝜀 1 ; (ii) the soundness 4The succinctness property can just be measured. There is no need to formalize it in Lean.</p><p>error is at most 𝜀 2 ; and (iii) the zero-knowledge error is at most 𝜀 3 ." Here 𝜀 1 , 𝜀 2 , 𝜀 3 are concrete (small) numbers in [0, 1] that quantify the security properties of the protocol implemented in FlashProve.</p><p>The executable code of the C++ prover and verifier are obtained by AI agents from their Lean representations. In addition, we provide a verifier that is purely written in Lean compiled from the description of the protocol; while it is slower than the C++ verifier, the executable Lean verifier is formally guaranteed to be sound up to additionally trusting the Lean compiler (used to execute Lean code). At this time, formal equivalence of the C++ code to the Lean specification is not proved.</p><p>The full formal security statements and protocol compiler are presented in an <ref type="url" target="https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html">interactive viewer</ref> (download lean/STATEMENTS.html from the repository and open it in a browser). They have been checked for correctness both by hand and by an AI agent. We expect that it should not take an expert more than a few hours to independently audit them. Finally, for full trust, we point out the following standard <ref type="url" target="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">guidelines</ref> for properly validating lean proofs.</p><p>There are broad efforts in the succinct-argument community to specify in Lean the entire "stack" of techniques in modern zkSNARKs. These include <ref type="url" target="https://github.com/Verified-zkEVM/ArkLib">ArkLib</ref> (formally verified IOP-based zkSNARKs), VCVio <ref type="bibr" target="#b72">[TH24,</ref><ref type="bibr" target="#b73">TDWHH26]</ref>, <ref type="url" target="https://github.com/Verified-zkEVM/CompPoly">CompPoly</ref> (computable polynomials and finite fields), part of the Ethereum Foundation's <ref type="url" target="https://verified-zkevm.org/">Verified zkEVM</ref> initiative and its Rust-to-Lean pipeline <ref type="bibr" target="#b50">[KCT26]</ref>. The <ref type="url" target="https://proximityprize.org/">Proximity Prize</ref> [ABF26] motivated the autoresearch challenge <ref type="url" target="https://better.codes">better.codes</ref> (for a Reed-Solomon proximity problem), which spurred others such as <ref type="url" target="https://zk.golf">zk.golf</ref> (for verified circuits) and <ref type="url" target="https://snark.fast">snark.fast</ref> (for post-quantum proving speed). Earlier and parallel mechanizations include <ref type="bibr" target="#b22">[BM24]</ref> (pairingbased SNARKs in Lean 3), [AGLST22, AGGLNST26] (Cairo and the S-two AIR) and Isabelle/ STARK <ref type="bibr" target="#b57">[Mar26]</ref>. These efforts aim to ultimately also include executable code, to enable end-to-end high-assurance realizations of these systems. Our Lean work builds on these previous ideas and infrastructure.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.">Technical overview: a look at the protocol</head><p>FlashProve does not claim to be a paradigm shift compared to prior art, nor does it claim to introduce completely new methods. In contrast, FlashProve can be viewed as a bespoke composition of stateof-the-art building blocks developed in the "zkSNARK" and "zkML" research areas. The composition is intricate (and the executable code highly optimized), but its salient feature is that FlashProve fits well-established paradigms. In particular, the majority of the system is stated and proved at the level of an IOP over a given linear code, while hash functions enter only through Merkle commitments and the Fiat-Shamir transformation (with some optimizations). Hence big parts of the system concern only information-theoretic constructs that are well-suited for automated formalization and optimization.</p><p>In the following technical overview we highlight some of the ideas borrowed from the IOP/ zkSNARK literature as well as from the zkML literature, then explain how these are combined in FlashProve.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.1">Toolkit for IOPs</head><p>IOP constructions crucially rely on <ref type="url" target="https://en.wikipedia.org/wiki/Error_correction_code">error-correcting codes,</ref> the same concept underlying modern telecommunications. A code is a map that expands an input message to a longer output codeword. The added length creates redundancy so that, e.g., one can recover the original message even if a few entries of the codeword are corrupted.</p><p>Similarly, instead of adding redundancy to a message, an IOP adds redundancy to a computation; the verifier of an IOP is then able to check the correctness of a large computation while making only a few queries to the prover messages and performing cheap tests. Codes play a prominent role in enabling such capabilities. Below we highlight some of the ideas from the IOP literature that we use in FlashProve.</p><p>• Zero-knowledge encoding. The prover in an IOP typically starts by sending an oracle that encodes the (private) witness of the computation. Yet the answers to queries may leak information about the private witness. To prevent this leakage, one uses a zero-knowledge code [ISVW13, BCL22, CFW26]: a code that encodes a message using randomness to ensure that a bounded number of locations of the codeword do not reveal information about the encoded message.</p><p>• Sumcheck. The sumcheck protocol <ref type="bibr" target="#b54">[LFKN92]</ref> is the <ref type="url" target="https://zkproof.org/2020/03/16/sum-checkprotocol/">workhorse of probabilistic proofs</ref>. It is an elegant interactive protocol that reduces checking the sum of a multivariate polynomial over many points to the value of the polynomial at one random point. This simple primitive is used throughout FlashProve: in folding (next), lookup subroutines, and to reduce computation to claims on the message encoded by sent oracles. This results in two thousand sumchecks per inference request, accounting for 90-95% of all the interaction rounds of the IOP used in FlashProve. For privacy at a small overhead, we use a zero-knowledge variant with small masks [XZZPS19, CFW26].</p><p>• Fold and hop. Inference claims are reduced to linear claims on the oracles sent by the prover. These linear claims are as large as the computation itself, and to achieve succinctness we progressively reduce problem size. In line with state-of-the-art IOPs [ACFY25, NA25, CFW26], we combine three ingredients: sumcheck, interleaved codes, and code-switching. Code interleaving is a method to endow linear error-correcting codes with structure that allows shrinking the problem size [AHIV17, BCG20, GLSTW23, ACFY25, NA25, CFW26] by encoding a message by "stacking" multiple encodings of different message chunks via a small code. The codes we consider are linear, and the sumcheck protocol can be used to "squish" the stacked words together, reducing the size and creating a new claim on a single small encoding. This technique is followed by code-switching <ref type="bibr" target="#b66">[RR20]</ref> to hop from one code to another: we transfer claims relative to a code to claims relative to another code of the same size. We use this to switch to another interleaved code, allowing us to reduce problem size further (and use codes better suited for small problem sizes via "code rate improvement" [ACFY24, ACFY25]). While the strategy is code-agnostic, we choose to use Reed-Solomon codes for their efficient encoding and zeroknowledge properties <ref type="bibr" target="#b5">[AHIV17]</ref>.</p><p>• List-decoding and out-of-domain samples. Succinctness depends on the analysis of the protocol, in particular on the proximity parameter that it allows: the (Hamming) distance that oracles can be from an honest codeword. The larger this parameter, the more efficient the protocol, but the harder its analysis. State-of-the-art IOPs operate in the list-decoding regime:</p><p>the proximity parameter is large enough that there might be many codewords close to an oracle. We are no exception, and achieving this efficiency requires using out-of-domain samples to uniquely identify a codeword within the list [BGKS20, ACFY24, ACFY25, BCFW25] and using state-of-the-art mutual correlated agreement theorems for Reed-Solomon codes [BCIKS20, BCHKS25, ABF26, ProxPrize].</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.2">Toolkit for zkML</head><p>FlashProve relies on many ideas developed in the zkML literature. We highlight some of these ideas below in order to give a taste of how the specific structure of inference computations affects the design of a zero-knowledge succinct argument.</p><p>• MoE benefits the prover. Mixture-of-Experts (MoE) [JJNH91, SMMDLHD17] is a widely used architecture for large language models; such models include Mixtral <ref type="bibr" target="#b46">[Jia24]</ref>, DeepSeek-V3 <ref type="bibr" target="#b32">[Dee24]</ref>, Llama 4 <ref type="bibr" target="#b58">[Met25]</ref>, and gpt-oss <ref type="bibr" target="#b61">[Ope25]</ref>. A model processes a token through a sequence of layers, each consisting of a few matrix products with weight matrices. In an MoE model, a layer may hold many experts (groups of matrix products of the same shape) and a router (one small matrix product that scores the experts from the token's vector); only the highest-scoring experts run. In Llama 4 Maverick, one of 128 experts runs in each MoE layer, plus a shared expert, so a token uses 17 billion of the model's 400 billion weights. MoE is particularly suitable for IOPs, because the prover's work per token can match the model's: the trace (the values that the prover encodes as oracles) holds for each token only the values of the experts that ran and the choice itself. Checking the choice requires only the router's product and a comparison of scores, which is small compared with the products of a single expert. The choices, which depend on the weights, are hidden from the verifier by the zero-knowledge encoding of the trace. The trace holds each choice as an indicator vector over the experts, and the verifier checks the products of the expert that ran as a sum over all experts weighted by the vector's entries, so its queries to the weights do not depend on which expert ran.</p><p>• Quantization via integer arithmetic. Language models are commonly quantized: their weights and activations are scaled and rounded to small integers, which cuts memory and inference time with a small loss in accuracy <ref type="bibr" target="#b48">[JKC18,</ref><ref type="bibr" target="#b74">XLS23]</ref>. Quantization also suits proof systems. Most IOPs work over a finite field 𝔽 𝑝 , and integer arithmetic coincides with arithmetic in 𝔽 𝑝 as long as all input/output values stay in the interval (-𝑝/2, 𝑝/2). Many zkML systems prove such integer-quantized models [GGG17, FQZDC21, LXZ21, KHSS22, CWS24, SLZ24, QSL25], since their outputs are considered to be close enough to the true models being served. The additional complication this adds is that values must be kept in this range throughout the computation, and the verifier needs to be convinced of that fact.5 5The quantized model proved here was chosen to make zkML work. It says nothing about how inference is implemented in production at Anthropic or elsewhere.</p><p>• Lookups. Native ML computations, even quantized ones, require operations such as nonlinearities and comparisons (e.g. softmax, SiLU, ReLU), which are expensive to express as arithmetic over finite fields. Lookup protocols [BCGJM18, GW20, Hab22, STW24] can be used to address this: the nonlinear operations are known in advance and can be written down publicly, much like <ref type="url" target="https://en.wikipedia.org/wiki/Trigonometric_table">trigonometric tables</ref>. Given a table computing the function 𝑓, the prover claims that each pair (𝑥, 𝑦) is a row of a public table of all pairs (𝑥, 𝑓(𝑥)). The verifier can check such a claim via a grand product argument <ref type="bibr" target="#b43">[GWC19]</ref> or the sumcheck-based LogUpGKR protocol [GKR08, Tha13, Hab22, PH23]. The lookup method works for any 𝑓, regardless of its complexity, but one has to cleverly keep the table size under control, as it affects the complexity of the resulting proof system. In our setting the tables stay small because the model needs each function on only 2 16 inputs; beyond that, for example, the sigmoid linear unit (SiLU) is cut off and the softmax exponential is rounded to zero.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.3">A simplified IOP for inference</head><p>We explain how to combine the above ideas: we describe the flow of a simplified IOP for inference; after that we outline the main differences from the actual implementation.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A modular blueprint.</head><p>The organizing idea of our IOP for inference is modularity. Each piece of the IOP is an interactive oracle reduction (IOR) [BCGGRS19, BMNW25, BCFW25, CFW26]: an interactive protocol that reduces a "difficult" claim about an oracle to a "simpler" claim. The sumcheck protocol <ref type="bibr" target="#b54">[LFKN92]</ref> is the prototypical example: it reduces checking the sum of a polynomial's evaluations at many points to checking the value of the polynomial evaluated at a single point (chosen at random during the protocol).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Linear claims.</head><p>All reductions in the IOP start from high-level objectives of the verifier (e.g., checking that an expert's computation is correct relative to the given model, or checking that values lie in a range) and end in linear claims on the encoded messages. A linear claim for an oracle asserts that the inner product of a vector (known to the verifier and the prover) and the alleged underlying message equals a given target value. Linear claims are convenient because one can batch them via random linear combinations. This final claim includes a proximity claim for the oracle and a linear claim on the message (allegedly) encoded in the oracle; this fits known techniques in the IOP literature <ref type="bibr" target="#b2">[ACFY25,</ref><ref type="bibr" target="#b27">CFW26]</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>The simplified IOP.</head><p>To give an idea of how the above components combine, we describe an IOP for proving the inference of a Mixture-of-Experts model given:</p><p>• 𝑀 , a matrix of weights (a matrix of small integers in a fixed public layout); and • Enc, a zero-knowledge encoding.</p><p>The model's architecture is a fixed sequence of steps, known to both parties, each consisting of either a matrix product with a slice of 𝑀 whose result is requantized (a certain rounding right shift <ref type="bibr" target="#b48">[JKC18]</ref>) back to small integers, or an elementwise nonlinearity, whose small-integer output is read from a public table.</p><p>• Offline phase. The one-time offline phase is to convince the verifier about properties of the committed weights, which are going to be assumed in subsequent online phases.</p><p>1. The prover holds the weights 𝑀 and sends Enc(𝑀 ), the zero-knowledge encoding of 𝑀 .</p><p>2. The prover and the verifier run an IOP to check that Enc(𝑀 ) is "well-formed": (a) Enc(𝑀 ) is close to a codeword; (b) that codeword encodes a matrix (of the prescribed shape) whose entries are small integers in a certain range. 3. The prover and the verifier interactively reduce these claims to multiple linear claims on the message underlying the encoding, and engage in proximity tests (with respect to the oracle Enc(𝑀 )) with these linear constraints.</p><p>• Online phase. The online phase can be run multiple times, for each inference request from the verifier on the model whose encoding was sent (as an oracle) in the offline phase.</p><p>1. A request is a sequence of tokens (the prompt followed by the reply) and a range of positions in it. The claim to verify is that, for every position in the range, the next token is the committed model's greedy choice (the token with the largest score among all tokens of the vocabulary). 2. The verifier sends the request to the prover, who responds with a zero-knowledge encoding of an inference evaluation trace (detailing the computation's value after each multiplication, rounding, or nonlinearity step in the architecture) such that: (a) each step's output is the relevant function of its inputs and of 𝑀 ; (b) in each expert layer, the expert that ran is the one with the largest router score; (c) all values of the trace lie in their ranges, so that arithmetic in the field coincides with arithmetic over the integers; and (d) at every position in the range, the token there has the largest score. 3. The prover and the verifier again reduce the above assertions to linear claims. Each condition that the verifier would like to check can be formulated as a polynomial constraint between values of the trace and of 𝑀 , or a lookup of such a polynomial into a public table. 4. All linear claims of the request, on the trace oracles and on Enc(𝑀 ), are checked by the same generic proximity tests with linear constraints as in the offline phase. During the execution of these protocols, the verifier queries Enc(𝑀 ) and the encoding of the trace.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Security guarantees.</head><p>• Soundness. The soundness properties of the reductions of each of the verifier's claims guarantee that the probability, over the randomness sent by the verifier to the prover during the protocol, that the verifier approves an incorrect request (some token in the checked range is not the greedy choice of the weights pinned down in the offline phase) is small. • Zero knowledge. As long as the number of queries made by the verifier to the sent oracles is small, the encoded messages (i.e., the model's weights and the evaluation trace) remain hidden.</p><p>In particular, the specific choice of expert at any step remains hidden (as this may reveal some information about the weights). One may wonder why we can assume that the verifier makes only a small number of queries to the oracles, while in reality the verifier may want to extract information on the weights. This is because the compilation to a non-interactive protocol "enforces" an honest behavior on the verifier's side <ref type="bibr" target="#b17">[BCS16]</ref>. (A separate point altogether is how to ensure that the zero-knowledge encoding of the weights sent in the offline phase does not "wear out"; this is handled via link proofs, discussed further below.)</p><p>The implemented IOP vs. the above description. The above is a simplified version of the IOP in FlashProve, which differs somewhat for the sake of efficiency.</p><p>• Batching. The simplified IOP proves one request and checks its linear claims on Enc(𝑀 ) by a proximity test on Enc(𝑀 ). FlashProve proves a batch of requests together. Each request keeps its own trace oracles and its own reductions, but their claims on Enc(𝑀 ) are combined, so Enc(𝑀 ) is queried once per batch rather than once per request. This reduces the number of queries to the encoding, which also matters for the query budget of the zero-knowledge encoding. While a batch mixes requests of different clients, each client receives only its own part of the proof plus the shared part, revealing nothing about the other requests (not even how many there were).</p><p>• Segments. The simplified IOP sends the whole trace as one oracle, so the prover would hold the trace and its encoding until the proximity test at the end. That is far more than one GPU holds, and FlashProve is designed to run on one GPU. So it splits the model's layers into segments: the prover sends the trace of one segment, reduces its claims, and carries forward only the few values that the next segment reads, so GPU memory holds one segment at a time. The cost is more rounds, since the segments are proved one after the other.</p><p>• Approximate range checks. The simplified IOP checks that every value of the trace lies in its range, one lookup per value. This is expensive, and FlashProve instead checks random sums of the entries of a whole matrix at once. The cost is imperfect completeness: a sum of honest values can be large by chance, so an honest prover is sometimes rejected (with tiny probability). Imperfect completeness has implications for zero-knowledge as well: a rejected request might leak information about the weights. This can be fixed via retrying via a different source of randomness; we plan to address this in a future release.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.4">From IOP to FlashProve</head><p>We use BLAKE2 to compile the IOP for inference outlined above into the non-interactive protocol used in FlashProve. This mostly follows the standard recipe outlined in Section 3, but we make some adjustments motivated by our setting. We highlight two: one motivated by hiding weights across many requests; and the other motivated by concurrent executions on a GPU.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Commit-and-prove hash-based arguments.</head><p>Our setting differs from the usual one in the IOP literature: the weights are committed once and many requests are proved against the same commitment.6 For security we need:</p><p>1. Binding: no prover can produce accepting proofs for weights other than the committed ones. 2. Privacy: the commitment can be reused for many proofs without revealing anything about the weights beyond the requests and their replies.</p><p>Using the tools discussed above, one natural approach would be to use a zero-knowledge encoding for the weights. The obstacle is the query bound: an encoding hides the weights only while a bounded number of its entries are queried, and every proof reads a few. Our solution to this is link proofs: The prover proves once that its first encoding is well-formed, then sends further encodings of the same weights with fresh randomness, each with a link proof that it holds the same weights as the first; proofs of requests use the further encodings, so no encoding is read beyond its bound, and one commitment supports as many proofs as there are linked encodings. This idea is inspired by similar solutions used in hash-based signatures (see <ref type="bibr" target="#b20">[BHHLNPSSW15]</ref> and references therein), where a one-time (or few-time) signature scheme is "lifted" to a many-time signature scheme via a tree-like structure.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Fiat-Shamir on a directed acyclic graph. The Fiat-Shamir transformation (Step 3)</head><p>derives each verifier challenge by hashing the previous challenge together with the prover's new message. This hash chain prevents a prover from choosing a message after seeing its challenge. But it is a strict serialization: round 𝑖 + 1 cannot start until round 𝑖 is hashed.</p><p>FlashProve derives challenges for the underlying IOP in a more general and flexible way. A session proves multiple requests at once. Each request runs its own preamble (its segments, lookups, and ∼2000 sumchecks), independently of the others; at the end their claims on Enc(𝑀 ) meet in one shared proximity test, after which each request has a few final rounds of its own. The prover runs these preambles concurrently on one GPU, overlapping the serial hashing of one request with the 6The same setting, with pairing-based commitments, is studied for zkML in <ref type="bibr" target="#b55">[LVAKH24]</ref>. Different techniques are needed for commit-and-prove hash-based SNARKs. heavy commitment work of another. Each client must receive its own proof, learning nothing about the rest of the batch.</p><p>So the chain is forked and joined: one chain per request, a join into a shared chain for the shared rounds, and a fork back into per-request chains. The join is a small Merkle tree over the end values of the request chains; the shared chain starts from its root. A client's proof contains its own chain, the shared chain, and the opening of its own leaf. These dependencies form a directed acyclic graph.</p><p>Why is this secure? In a chain, a challenge binds the whole transcript before it. In a DAG, a challenge binds only the branches it depends on. A cheating prover can finish one request's chain, then choose another request's messages with that knowledge, or rederive one branch repeatedly while holding the others fixed. An IOP property that suffices to absorb this freedom is (a suitable extension of) round-by-round soundness <ref type="bibr" target="#b25">[CCHLRR18,</ref><ref type="bibr" target="#b29">CMS19]</ref>. Hence we establish this property (with explicit error bounds) for all relevant IOR subprotocols, which is inherited by the final IOP.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="6.">Implementation: running a 400B model on one GPU</head><p>We measured an implementation of the protocol on <ref type="url" target="https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct">Llama 4 Maverick,</ref> which has 400B parameters and 128 experts, using the publicly available 4-bit weights (converted to the integer model). Each request is a window of 1,024 tokens, and each proof checks one token, the one following the prompt: it certifies that this token is the committed model's greedy choice. We target 128 bits of security.</p><p>Prover. The prover runs on the provider's side, on a server with a single <ref type="url" target="https://en.wikipedia.org/wiki/Hopper_(microarchitecture)">H100</ref> and 24 CPU cores. The model's weights take up 232 GB and stay in host memory (the machine's ordinary RAM). The GPU (which has only 80GB of memory) streams the weights in and holds one segment of the trace at a time.</p><p>• The offline phase runs once per model and it encodes the weights, hashes the encoding into a commitment, and outputs a proof that the encoded weights are well formed. It takes about 39 minutes, and the provider stores 2.15 GB of files.</p><p>• The online phase batches up to 64 client requests, runs the quantized model, encodes and hashes the trace one segment at a time, runs the sumchecks and lookups, and opens the weight commitment once for the whole batch. A batch of 24 requests takes about 223 seconds, which is 110 tokens per second. Each proof is 18.78 MB. Here a token is any of the 1,024 tokens of a request, since the prover processes them all, even though the proof checks only one of them. We also tried checking every token of the reply instead; this made no measurable difference to the speed, which, counted in checked tokens only, comes to 39.1 tokens per second.</p><p>Since nobody is waiting on the proof, the prover works on many requests at once, and 110 tokens per second is the rate at which it gets through them; an individual request waits about five minutes, from the time its batch starts until the proofs of the whole batch are released. If we instead prove requests one at a time, a proof is ready in 58 seconds, but the prover only manages 17.6 tokens per second.</p><p>Comparison with plain inference: We ran <ref type="url" target="https://vllm.ai/">vLLM,</ref> a widely used inference engine, with the FP8 version of the same model on eight H100s, and found that, per GPU, proving a batch of 24 requests takes about 72 times longer (66 to 77 across runs) than simply running the prefill on them, and about 94 times longer than vLLM's prefill at the highest load we tried.</p><p>Verifier. The verifier runs on the client's CPU. It needs no GPU and only has access to a commitment to the weights. The client downloads the commitment, the offline proof and one link once, 6.24 MB in all, and then one proof per request. Checking a proof takes 17 seconds on 24 threads (and 21 seconds on a single thread), including the offline phase's checks.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="7.">Limitations</head><p>We summarize the limitations of FlashProve in this release. Some limitations are inherent to the choices we made (in cryptography, in architecture, and so on); others are a reflection of the fact that we are sharing intermediate progress on this project.</p><p>• Protocol. There are meaningful optimizations that we did not incorporate in the cryptographic protocol underlying FlashProve. These include optimizations in prover time, prover memory, argument size, and verifier time that would result from a more careful application of the IOP and zkML toolkits as well as fine-tuning the hash-based compilation.</p><p>• Protocol description. The repository also holds a separate, much longer <ref type="url" target="https://github.com/anthropics/FlashProve/blob/main/paper/paper.pdf">protocol description  document,</ref> which sets out the protocol in full detail. That document was AI-generated, and we did not review it in detail. A carefully-reviewed paper will follow later. This report, by contrast, was written by its authors.</p><p>• Lean code. The Lean code formally specifies the prover and the verifier algorithms at the information-theoretic (that is, IOP) layer; formal proofs of correctness and security are proved at this layer. Then, they are lifted to proofs about succinct arguments in the ROM via an (adaptation of) the BCS transformation. So far, zero knowledge is formally proved when requests are proved one at a time, and not yet when they are proved together in a batch. The Lean proofs depend (as always) on trusting the Lean kernel; moreover, if you run the Lean verifier, you are also implicitly trusting the compiler that interprets and executes this code.</p><p>• Executable code. The GPU code of the prover is generated from its Lean representation by AI (and is not proved equivalent to it). Any "mistake" in the prover code could affect completeness (even an honest prover may fail to convince the verifier) or zero-knowledge (the prover may inadvertently leak information about the weights); crucially, however, any mistake in the prover code cannot affect soundness; indeed, the verifier needs to only trust itself to ensure correctness of the request answer. The CPU code of the verifier is also AI-generated from its Lean representation; for higher assurance, one could alternatively directly run the Lean verifier (thereby only trusting the Lean kernel and the process that executes Lean) or one could prove formal equivalence to a formally specified machine language (e.g., RISC-V) and then rely on a high-assurance execution stack for that machine language.</p><p>• Integer model under greedy decoding or fixed-seed sampling. Floating-point inference does not reproduce exactly across machines, so we prove an exact integer version of the published weights, asserting that each checked token is that model's greedy choice. A reply from a floating-point implementation, or sampled decoding, could depart at some position and no longer exactly match the computation proved. The integer version is generally expected and empirically tested to be within some small error rate of true floating-point inference, though this does not cover adversarially designed prompts. See for example <ref type="bibr" target="#b65">[RKHRW25]</ref> for issues this might cause.</p><p>• Parallelism. The prover runs on one GPU: the weights are stored in host memory and are streamed to the GPU when generating a proof. Tensor parallelism and multi-GPU proving, as used in serving, are not currently supported. A multi-GPU prover, whose main gain would be lower latency for a single request, is plausible with the techniques we use but is left for future work.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Appendix: post-hoc verification &amp; non-determinism</head><p>FlashProve is for post-hoc proof generation, where model responses are served to users immediately, and proofs are generated afterwards on separate proving servers via recomputation using the finished transcript. This has implications for security, efficiency, numerics and more, which we discuss below.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Efficiency &amp; complexity.</head><p>Post-hoc verification takes proving off the critical path for inference.</p><p>Proving is much more expensive in terms of GPU time than inference and would contend with the inference engine for hardware resources like memory and bandwidth if run on the same machine. Decoupling inference from proving offers the benefits of proofs without degrading user experience, and ensures that inference engines do not have to concern themselves with co-optimizing around FlashProve's prover. Proving requests post-hoc also enables generating a proof for a whole response all at once and in parallel, which is much more efficient on GPUs due to their constrained memory bandwidth relative to flops. In inference engineering terms, this means we get to focus on proving prefill (which is highly parallelizable and compute bound) instead of decode (which is inherently sequential and typically memory bandwidth bound). In-line verification (generating proofs while tokens are generated) could let us avoid recomputing the model's activations, but the savings are small. Recomputation costs about one forward pass, while proving costs about 70 to 95 times more than that, so recomputing adds about 1 to 1.5% to the prover's work. This is typical of zkSNARKs, even specialized SOTA provers run <ref type="url" target="https://blog.succinct.xyz/introducing-flock/">200+ times slower</ref> than the proved computations.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Security implications.</head><p>Post-hoc proving does not prevent users from being served incorrect responses, it only ensures tampering will be detected. This can be remedied somewhat by waiting until a proof is generated to view a response, but this is not sufficient for all use cases of provable inference. For example, if the proofs are being used to defend against data exfiltration from inference servers, an adversary could still leak key bits of information via a tampered response before a failed proof generation signals to the operator that a server is compromised. The operator would also have to trust their logging infrastructure is faithfully recording the contents of responses, as an adversary who compromises this could simply record the "correct" outputs of the model in the logs while sending tampered outputs to users/themselves. We see post-hoc verification as part of a defense in depth approach, which alongside other safeguards can help make a model provider more secure against this kind of exfiltration.</p><p>On numerics. The <ref type="url" target="https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/">outputs of inference are often non-deterministic</ref> and subtly dependent on factors that are hard to pin down. This mostly comes down to floating point numbers being nonassociative, so different accumulation orders across chips or operations that mix data across batches can alter the logits of a response. FlashProve addresses this by proving a statement about an integer quantized version of a model, as integers are associative and do not suffer from the same numeric issues as floats. This absolves the prover of any numerics issues, but since models are typically served with floats, a served response can diverge from the integer model's output even when it hasn't been tampered with. Luckily, there are practical statistical methods for separating such benign numerical noise from tampering attempts <ref type="bibr" target="#b52">[KRRMGW25]</ref>, which can be implemented to accommodate these differences while still not allowing much room for an attacker to hide information in responses <ref type="bibr" target="#b65">[RKHRW25]</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Bibliography</head></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><figDesc>messages as a single message to the verifier. The verifier can rederive the challenges and check that the resulting transcript of interaction is an accepting one. The step that requires careful adaptation to our setting (provable inference) is designing a suitable IOP (Step 1). The other two steps (Step 2 and Step 3, known as the BCS transformation [BCS16,</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><graphic coords="3,86.40,331.74,439.20,256.27" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><graphic coords="4,86.40,304.55,439.20,182.93" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><graphic coords="7,86.40,433.11,439.20,205.02" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><graphic coords="8,86.40,379.87,439.20,207.16" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><graphic coords="9,86.40,260.88,439.20,151.62" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><graphic coords="10,86.40,79.20,439.20,210.38" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><graphic coords="10,86.40,385.61,439.20,175.64" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_8"><graphic coords="11,86.40,260.22,439.20,253.91" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_9"><graphic coords="13,86.40,174.44,439.20,168.13" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_10"><graphic coords="14,86.40,79.20,439.20,201.59" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_11"><graphic coords="16,86.40,79.20,439.20,201.59" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_12"><graphic coords="19,86.40,115.24,439.20,233.90" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_13"><graphic coords="19,125.93,529.96,360.14,169.50" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_14"><graphic coords="20,86.40,245.72,439.20,174.56" type="bitmap" /></figure>
+		</body>
+		<back>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Open problems in list decoding and correlated agreement</title>
+		<author>
+			<persName><forename type="first">Gal</forename><surname>Arnon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Boneh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Giacomo</forename><surname>Fenzi</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="2026">2026/680</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">STIR: Reed-Solomon proximity testing with fewer queries</title>
+		<author>
+			<persName><forename type="first">Gal</forename><surname>Arnon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Giacomo</forename><surname>Fenzi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eylon</forename><surname>Yogev</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-031-68403-6_12</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 44th Annual International Cryptology Conference (CRYPTO 2024)</title>
+		<imprint>
+			<biblScope unit="page" from="380" to="413" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">WHIR: Reed-Solomon proximity testing with super-fast verification</title>
+		<author>
+			<persName><forename type="first">Gal</forename><surname>Arnon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Giacomo</forename><surname>Fenzi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eylon</forename><surname>Yogev</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-031-91134-7_8</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 44th Annual International Conference on the Theory and Applications of Cryptographic Techniques (EUROCRYPT 2025)</title>
+		<imprint>
+			<biblScope unit="page" from="214" to="243" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<monogr>
+		<author>
+			<persName><forename type="first">Jeremy</forename><surname>Avigad</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Anat</forename><surname>Ganor</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lior</forename><surname>Goldberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><surname>Levit</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ohad</forename><surname>Nir</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yoav</forename><surname>Seginer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alon</forename><surname>Titelman</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2606.04311</idno>
+		<title level="m">Formal verification of the S-two AIR</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">A verified algebraic representation of Cairo program execution</title>
+		<author>
+			<persName><forename type="first">Jeremy</forename><surname>Avigad</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lior</forename><surname>Goldberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><surname>Levit</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yoav</forename><surname>Seginer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alon</forename><surname>Titelman</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/3497775.3503675</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 11th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2022)</title>
+		<imprint>
+			<biblScope unit="page" from="153" to="165" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Ligero: lightweight sublinear arguments without a trusted setup</title>
+		<author>
+			<persName><forename type="first">Scott</forename><surname>Ames</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Carmit</forename><surname>Hazay</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuval</forename><surname>Ishai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Muthuramakrishnan</forename><surname>Venkitasubramaniam</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/3133956.3134104</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 24th ACM Conference on Computer and Communications Security</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+			<biblScope unit="page" from="2087" to="2104" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">Proof verification and the hardness of approximation problems</title>
+		<author>
+			<persName><forename type="first">Sanjeev</forename><surname>Arora</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Carsten</forename><surname>Lund</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rajeev</forename><surname>Motwani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Madhu</forename><surname>Sudan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mario</forename><surname>Szegedy</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/278298.278306</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the ACM</title>
+		<imprint>
+			<biblScope unit="volume">45</biblScope>
+			<biblScope unit="issue">3</biblScope>
+			<biblScope unit="page" from="501" to="555" />
+			<date type="published" when="1998">1998</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Probabilistic checking of proofs: a new characterization of NP</title>
+		<author>
+			<persName><forename type="first">Sanjeev</forename><surname>Arora</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shmuel</forename><surname>Safra</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/273865.273901</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the ACM</title>
+		<imprint>
+			<biblScope unit="volume">45</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="70" to="122" />
+			<date type="published" when="1998">1998</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">On the (in)security of Kilian-based SNARGs</title>
+		<author>
+			<persName><forename type="first">James</forename><surname>Bartusek</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Liron</forename><surname>Bronfman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Justin</forename><surname>Holmgren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Fermi</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ron</forename><forename type="middle">D</forename><surname>Rothblum</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-030-36033-7_20</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 17th International Conference on Theory of Cryptography (TCC 2019)</title>
+		<imprint>
+			<biblScope unit="page" from="522" to="551" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Scalable zero knowledge with no trusted setup</title>
+		<author>
+			<persName><forename type="first">Eli</forename><surname>Ben-Sasson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Iddo</forename><surname>Bentov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yinon</forename><surname>Horesh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Michael</forename><surname>Riabzev</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 39th Annual International Cryptology Conference</title>
+		<imprint>
+			<publisher>CRYPTO</publisher>
+			<date type="published" when="2019">2019</date>
+			<biblScope unit="page" from="701" to="732" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">Linear-time accumulation schemes</title>
+		<author>
+			<persName><forename type="first">Benedikt</forename><surname>Bünz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Giacomo</forename><surname>Fenzi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">William</forename><surname>Wang</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-032-12287-2_13</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 23rd Theory of Cryptography Conference (TCC 2025)</title>
+		<imprint>
+			<biblScope unit="page" from="369" to="399" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Linear-time arguments with sublinear verification from tensor codes</title>
+		<author>
+			<persName><forename type="first">Jonathan</forename><surname>Bootle</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jens</forename><surname>Groth</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 18th Theory of Cryptography Conference</title>
+		<imprint/>
+	</monogr>
+	<note>TCC 2020</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Linear-size constant-query IOPs for delegating computation</title>
+		<author>
+			<persName><forename type="first">Eli</forename><surname>Ben-Sasson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lior</forename><surname>Goldberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tom</forename><surname>Gur</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Michael</forename><surname>Riabzev</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Spooner</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 17th Theory of Cryptography Conference</title>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+			<biblScope unit="page" from="494" to="521" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<analytic>
+		<title level="a" type="main">Arya: nearly lineartime zero-knowledge proofs for correct program execution</title>
+		<author>
+			<persName><forename type="first">Jonathan</forename><surname>Bootle</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andrea</forename><surname>Cerulli</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jens</forename><surname>Groth</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sune</forename><surname>Jakobsen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mary</forename><surname>Maller</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 24th International Conference on the Theory and Application of Cryptology and Information Security (ASIACRYPT 2018)</title>
+		<imprint>
+			<biblScope unit="page" from="595" to="626" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">On proximity gaps for Reed-Solomon codes</title>
+		<author>
+			<persName><forename type="first">Eli</forename><surname>Ben-Sasson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Carmon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ulrich</forename><surname>Haböck</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Swastik</forename><surname>Kopparty</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shubhangi</forename><surname>Saraf</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="2025">2025/2055</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Proximity gaps for Reed-Solomon codes</title>
+		<author>
+			<persName><forename type="first">Eli</forename><surname>Ben-Sasson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Carmon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuval</forename><surname>Ishai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Swastik</forename><surname>Kopparty</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shubhangi</forename><surname>Saraf</surname></persName>
+		</author>
+		<idno type="DOI">10.1109/FOCS46700.2020.00088</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 61st Annual IEEE Symposium on Foundations of Computer Science (FOCS 2020)</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+			<biblScope unit="volume">70</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<analytic>
+		<title level="a" type="main">Zero-knowledge IOPs with linear-time prover and polylogarithmic-time verifier</title>
+		<author>
+			<persName><forename type="first">Jonathan</forename><surname>Bootle</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Siqi</forename><surname>Liu</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-031-07085-3_10</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 41st Annual International Conference on the Theory and Applications of Cryptographic Techniques (EUROCRYPT 2022)</title>
+		<imprint>
+			<biblScope unit="page" from="275" to="304" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Interactive oracle proofs</title>
+		<author>
+			<persName><forename type="first">Eli</forename><surname>Ben-Sasson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Spooner</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-662-53644-5_2</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 14th International Conference on Theory of Cryptography (TCC 2016-B)</title>
+		<imprint>
+			<biblScope unit="page" from="31" to="60" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">Checking computations in polylogarithmic time</title>
+		<author>
+			<persName><forename type="first">László</forename><surname>Babai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lance</forename><surname>Fortnow</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Leonid</forename><forename type="middle">A</forename><surname>Levin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mario</forename><surname>Szegedy</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/103418.103428</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 23rd Annual ACM Symposium on Theory of Computing (STOC 1991)</title>
+		<imprint>
+			<biblScope unit="page" from="21" to="32" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">DEEP-FRI: Sampling outside the box improves soundness</title>
+		<author>
+			<persName><forename type="first">Eli</forename><surname>Ben-Sasson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lior</forename><surname>Goldberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Swastik</forename><surname>Kopparty</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shubhangi</forename><surname>Saraf</surname></persName>
+		</author>
+		<idno type="DOI">10.4230/LIPIcs.ITCS.2020.5</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 11th Innovations in Theoretical Computer Science Conference</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="page">32</biblScope>
+		</imprint>
+	</monogr>
+	<note>ITCS 2020</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<analytic>
+		<title level="a" type="main">SPHINCS: practical stateless hash-based signatures</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Daniel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daira</forename><surname>Bernstein</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andreas</forename><surname>Hopwood</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tanja</forename><surname>Hülsing</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ruben</forename><surname>Lange</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Louiza</forename><surname>Niederhagen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Michael</forename><surname>Papachristodoulou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Peter</forename><surname>Schneider</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zooko</forename><surname>Schwabe</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">-O'</forename><surname>Wilcox</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Hearn</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 34th Annual International Conference on the Theory and Applications of Cryptographic Techniques</title>
+		<imprint>
+			<date type="published" when="2015">2015</date>
+			<biblScope unit="page" from="368" to="397" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">Arthur-Merlin games: a randomized proof system, and a hierarchy of complexity classes</title>
+		<author>
+			<persName><forename type="first">László</forename><surname>Babai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shlomo</forename><surname>Moran</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/0022-0000(88)90028-1</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Computer and System Sciences</title>
+		<imprint>
+			<biblScope unit="volume">36</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="254" to="276" />
+			<date type="published" when="1988">1988</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Formalizing soundness proofs of linear PCP SNARKs</title>
+		<author>
+			<persName><forename type="first">Bolton</forename><surname>Bailey</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andrew</forename><surname>Miller</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 33rd USENIX Security Symposium (USENIX Security 2024)</title>
+		<imprint>
+			<biblScope unit="page" from="1489" to="1506" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Arc: accumulation for Reed-Solomon codes</title>
+		<author>
+			<persName><forename type="first">Benedikt</forename><surname>Bünz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pratyush</forename><surname>Mishra</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wilson</forename><surname>Nguyen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">William</forename><surname>Wang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 45th Annual International Cryptology Conference (CRYPTO 2025)</title>
+		<imprint>
+			<biblScope unit="page" from="128" to="160" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">Random oracles are practical: a paradigm for designing efficient protocols</title>
+		<author>
+			<persName><forename type="first">Mihir</forename><surname>Bellare</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Phillip</forename><surname>Rogaway</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/168588.168596</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 1st ACM Conference on Computer and Communications Security (CCS 1993)</title>
+		<imprint>
+			<biblScope unit="page" from="62" to="73" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<monogr>
+		<author>
+			<persName><forename type="first">Ran</forename><surname>Canetti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yilei</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Justin</forename><surname>Holmgren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alex</forename><surname>Lombardi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guy</forename><forename type="middle">N</forename><surname>Rothblum</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ron</forename><forename type="middle">D</forename><surname>Rothblum</surname></persName>
+		</author>
+		<title level="m">Fiat-Shamir from simpler assumptions. Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="1004">2018/1004</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">A zero knowledge sumcheck and its applications</title>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Michael</forename><forename type="middle">A</forename><surname>Forbes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Spooner</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="2017">2017/305. 2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">Zero-knowledge IOPPs for constrained interleaved codes</title>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Giacomo</forename><surname>Fenzi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guy</forename><surname>Weissenberg</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="2026">2026/391</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<analytic>
+		<title level="a" type="main">The random oracle methodology, revisited</title>
+		<author>
+			<persName><forename type="first">Ran</forename><surname>Canetti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oded</forename><surname>Goldreich</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shai</forename><surname>Halevi</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/1008731.1008734</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the ACM</title>
+		<imprint>
+			<biblScope unit="volume">51</biblScope>
+			<biblScope unit="page" from="557" to="594" />
+			<date type="published" when="2004">2004</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<analytic>
+		<title level="a" type="main">Succinct arguments in the quantum random oracle model</title>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Peter</forename><surname>Manohar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Spooner</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-030-36033-7_1</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 17th Theory of Cryptography Conference (TCC 2019)</title>
+		<imprint>
+			<biblScope unit="page" from="1" to="29" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<analytic>
+		<title level="a" type="main">ZKML: an optimizing system for ML inference in zero-knowledge proofs</title>
+		<author>
+			<persName><forename type="first">Bing-Jyue</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Suppakit</forename><surname>Waiwitlikhit</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ion</forename><surname>Stoica</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniel</forename><surname>Kang</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/3627703.3650088</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 19th European Conference on Computer Systems (EuroSys 2024)</title>
+		<imprint>
+			<biblScope unit="page" from="560" to="574" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<monogr>
+		<title level="m" type="main">Building Cryptographic Proofs from Hash Functions. Online textbook</title>
+		<author>
+			<persName><forename type="first">Alessandro</forename><surname>Chiesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eylon</forename><surname>Yogev</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<monogr>
+		<author>
+			<persName><forename type="first">Deepseek-Ai</forename></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2412.19437</idno>
+		<idno type="arXiv">arXiv:2412.19437</idno>
+		<title level="m">DeepSeek-V3 technical report</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<analytic>
+		<title level="a" type="main">How to prove more false statements: Fiat-Shamir limitations on (generated) R1CS</title>
+		<author>
+			<persName><forename type="first">Giacomo</forename><surname>Fenzi</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="1838">2026/1838</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<analytic>
+		<title level="a" type="main">Interactive proofs and the hardness of approximating cliques</title>
+		<author>
+			<persName><forename type="first">Uriel</forename><surname>Feige</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shafi</forename><surname>Goldwasser</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">László</forename><surname>Lovász</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shmuel</forename><surname>Safra</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mario</forename><surname>Szegedy</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/226643.226652</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the ACM</title>
+		<imprint>
+			<biblScope unit="volume">43</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="268" to="292" />
+			<date type="published" when="1996">1996</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b35">
+	<analytic>
+		<title level="a" type="main">ZEN: an optimizing compiler for verifiable, zero-knowledge neural network inferences</title>
+		<author>
+			<persName><forename type="first">Boyuan</forename><surname>Feng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lianke</forename><surname>Qin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhenfei</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yufei</forename><surname>Ding</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shumo</forename><surname>Chu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="2021">2021/087. 2021</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b36">
+	<analytic>
+		<title level="a" type="main">How to prove yourself: practical solutions to identification and signature problems</title>
+		<author>
+			<persName><forename type="first">Amos</forename><surname>Fiat</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Adi</forename><surname>Shamir</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/3-540-47721-7_12</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Advances in Cryptology</title>
+		<imprint>
+			<publisher>CRYPTO</publisher>
+			<date type="published" when="1986">1986</date>
+			<biblScope unit="page" from="186" to="194" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b37">
+	<analytic>
+		<title level="a" type="main">SafetyNets: verifiable execution of deep neural networks on an untrusted cloud</title>
+		<author>
+			<persName><forename type="first">Zahra</forename><surname>Ghodsi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianyu</forename><surname>Gu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Siddharth</forename><surname>Garg</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.1706.10268</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Advances in Neural Information Processing Systems</title>
+		<imprint>
+			<date type="published" when="2017">NeurIPS 2017</date>
+			<biblScope unit="volume">30</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b38">
+	<analytic>
+		<title level="a" type="main">On the (in)security of the Fiat-Shamir paradigm</title>
+		<author>
+			<persName><forename type="first">Shafi</forename><surname>Goldwasser</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yael</forename><forename type="middle">Tauman</forename><surname>Kalai</surname></persName>
+		</author>
+		<idno type="DOI">10.1109/SFCS.2003.1238185</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 44th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2003)</title>
+		<imprint>
+			<biblScope unit="page" from="102" to="113" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b39">
+	<analytic>
+		<title level="a" type="main">Delegating computation: interactive proofs for muggles</title>
+		<author>
+			<persName><forename type="first">Shafi</forename><surname>Goldwasser</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yael</forename><forename type="middle">Tauman</forename><surname>Kalai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guy</forename><surname>Rothblum</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/1374376.1374396</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 40th Annual ACM Symposium on Theory of Computing (STOC 2008)</title>
+		<imprint>
+			<biblScope unit="page" from="113" to="122" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b40">
+	<analytic>
+		<title level="a" type="main">Brakedown: linear-time and field-agnostic SNARKs for R1CS</title>
+		<author>
+			<persName><forename type="first">Alexander</forename><surname>Golovnev</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jonathan</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Srinath</forename><surname>Setty</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Justin</forename><surname>Thaler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Riad</forename><forename type="middle">S</forename><surname>Wahby</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-031-38545-2_7</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 43rd Annual International Cryptology Conference</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+			<biblScope unit="page" from="193" to="226" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b41">
+	<analytic>
+		<title level="a" type="main">The knowledge complexity of interactive proof systems</title>
+		<author>
+			<persName><forename type="first">Shafi</forename><surname>Goldwasser</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Silvio</forename><surname>Micali</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Charles</forename><surname>Rackoff</surname></persName>
+		</author>
+		<idno type="DOI">10.1137/0218012</idno>
+	</analytic>
+	<monogr>
+		<title level="j">SIAM Journal on Computing</title>
+		<imprint>
+			<biblScope unit="volume">18</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="186" to="208" />
+			<date type="published" when="1989">1989</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b42">
+	<analytic>
+		<title level="a" type="main">plookup: a simplified polynomial protocol for lookup tables</title>
+		<author>
+			<persName><forename type="first">Ariel</forename><surname>Gabizon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zachary</forename><forename type="middle">J</forename><surname>Williamson</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint/>
+	</monogr>
+	<note>Paper 2020/315</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b43">
+	<analytic>
+		<title level="a" type="main">PLONK: permutations over Lagrangebases for oecumenical noninteractive arguments of knowledge</title>
+		<author>
+			<persName><forename type="first">Ariel</forename><surname>Gabizon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zachary</forename><forename type="middle">J</forename><surname>Williamson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oana</forename><surname>Ciobotaru</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="2019">2019/953. 2019</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b44">
+	<analytic>
+		<title level="a" type="main">Multivariate lookups based on logarithmic derivatives</title>
+		<author>
+			<persName><forename type="first">Ulrich</forename><surname>Haböck</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="1530">2022/1530</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b45">
+	<analytic>
+		<title level="a" type="main">Zero knowledge LTCs and their applications</title>
+		<author>
+			<persName><forename type="first">Yuval</forename><surname>Ishai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Amit</forename><surname>Sahai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Michael</forename><surname>Viderman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mor</forename><surname>Weiss</surname></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-642-40328-6_42</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 16th International Workshop on Approximation Algorithms for Combinatorial Optimization Problems and the 17th International Workshop on Randomization and Computation</title>
+		<imprint>
+			<publisher>APPROX-RANDOM</publisher>
+			<date type="published" when="2013">2013</date>
+			<biblScope unit="page" from="607" to="622" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b46">
+	<monogr>
+		<author>
+			<persName><forename type="first">Albert</forename><forename type="middle">Q</forename><surname>Jiang</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2401.04088</idno>
+		<idno type="arXiv">arXiv:2401.04088</idno>
+		<title level="m">Mixtral of experts</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b47">
+	<analytic>
+		<title level="a" type="main">Adaptive mixtures of local experts</title>
+		<author>
+			<persName><forename type="first">Robert</forename><forename type="middle">A</forename><surname>Jacobs</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Michael</forename><forename type="middle">I</forename><surname>Jordan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Steven</forename><forename type="middle">J</forename><surname>Nowlan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Geoffrey</forename><forename type="middle">E</forename><surname>Hinton</surname></persName>
+		</author>
+		<idno type="DOI">10.1162/neco.1991.3.1.79</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Neural Computation</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="issue">1</biblScope>
+			<biblScope unit="page" from="79" to="87" />
+			<date type="published" when="1991">1991</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b48">
+	<analytic>
+		<title level="a" type="main">Quantization and training of neural networks for efficient integerarithmetic-only inference</title>
+		<author>
+			<persName><forename type="first">Benoit</forename><surname>Jacob</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Skirmantas</forename><surname>Kligys</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bo</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Menglong</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Matthew</forename><surname>Tang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andrew</forename><surname>Howard</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hartwig</forename><surname>Adam</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dmitry</forename><surname>Kalenichenko</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2018)</title>
+		<imprint>
+			<biblScope unit="page" from="2704" to="2713" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b49">
+	<analytic>
+		<title level="a" type="main">A note on efficient zero-knowledge proofs and arguments</title>
+		<author>
+			<persName><forename type="first">Joe</forename><surname>Kilian</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/129712.129782</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 24th Symposium on Theory of Computing (STOC 1992)</title>
+		<imprint>
+			<biblScope unit="page" from="723" to="732" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b50">
+	<monogr>
+		<author>
+			<persName><forename type="first">Natalia</forename><surname>Klaus</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Juan</forename><surname>Conejero</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Palina</forename><surname>Tolmach</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Rust</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2605.30106</idno>
+		<title level="m">Lean verification pipeline with AI provers: an experience report</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b51">
+	<monogr>
+		<title level="m" type="main">Scaling up trustless DNN inference with zero-knowledge proofs</title>
+		<author>
+			<persName><forename type="first">Daniel</forename><surname>Kang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tatsunori</forename><surname>Hashimoto</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ion</forename><surname>Stoica</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yi</forename><surname>Sun</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2210.08674</idno>
+		<idno type="arXiv">arXiv:2210.08674</idno>
+		<imprint>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b52">
+	<monogr>
+		<author>
+			<persName><forename type="first">Adam</forename><surname>Karvonen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniel</forename><surname>Reuter</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Roy</forename><surname>Rinberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Luke</forename><surname>Marks</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Adrià</forename><surname>Garriga-Alonso</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Keri</forename><surname>Warr</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2511.20621</idno>
+		<title level="m">DiFR: inference verification despite nondeterminism</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b53">
+	<analytic>
+		<title level="a" type="main">How to prove false statements: practical attacks on Fiat-Shamir</title>
+		<author>
+			<persName><forename type="first">Dmitry</forename><surname>Khovratovich</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ron</forename><forename type="middle">D</forename><surname>Rothblum</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lev</forename><surname>Soukhanov</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="2025">2025/118</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b54">
+	<analytic>
+		<title level="a" type="main">Algebraic methods for interactive proof systems</title>
+		<author>
+			<persName><forename type="first">Carsten</forename><surname>Lund</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lance</forename><surname>Fortnow</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Howard</forename><surname>Karloff</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Noam</forename><surname>Nisan</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/146585.146605</idno>
+	</analytic>
+	<monogr>
+		<title level="j">In Journal of the ACM</title>
+		<imprint>
+			<biblScope unit="volume">39</biblScope>
+			<biblScope unit="page" from="859" to="868" />
+			<date type="published" when="1992">1992</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b55">
+	<monogr>
+		<author>
+			<persName><forename type="first">Hidde</forename><surname>Lycklama</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexander</forename><surname>Viand</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nikolay</forename><surname>Avramov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicolas</forename><surname>Küchler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Anwar</forename><surname>Hithnawi</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2409.12055</idno>
+		<idno type="arXiv">arXiv:2409.12055</idno>
+		<title level="m">efficient commit-and-prove SNARKs for zkML</title>
+		<meeting><address><addrLine>Artemis</addrLine></address></meeting>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b56">
+	<analytic>
+		<title level="a" type="main">zkCNN: zero knowledge proofs for convolutional neural network predictions and accuracy</title>
+		<author>
+			<persName><forename type="first">Tianyi</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xiang</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yupeng</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 28th ACM Conference on Computer and Communications Security (CCS 2021)</title>
+		<imprint>
+			<biblScope unit="page" from="2968" to="2985" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b57">
+	<monogr>
+		<title level="m" type="main">Isabelle/STARK: a formalization of zk-STARK in Isabelle/HOL</title>
+		<author>
+			<persName><forename type="first">Diego</forename><surname>Marmsoler</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2608.01965</idno>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b58">
+	<monogr>
+		<title level="m" type="main">The Llama 4 herd: the beginning of a new era of natively multimodal AI innovation</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">I</forename><surname>Meta</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2025-04">April 2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">Blog post</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b59">
+	<analytic>
+		<title level="a" type="main">Computationally sound proofs</title>
+		<author>
+			<persName><forename type="first">Silvio</forename><surname>Micali</surname></persName>
+		</author>
+		<idno type="DOI">10.1137/S0097539795284959</idno>
+	</analytic>
+	<monogr>
+		<title level="j">SIAM Journal on Computing</title>
+		<imprint>
+			<biblScope unit="volume">30</biblScope>
+			<biblScope unit="page" from="1253" to="1298" />
+			<date type="published" when="2000">2000</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b60">
+	<analytic>
+		<title level="a" type="main">Ligerito: A small and concretely fast polynomial commitment scheme</title>
+		<author>
+			<persName><forename type="first">Andrija</forename><surname>Novakovic</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guillermo</forename><surname>Angeris</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="1187">2025/1187</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b61">
+	<monogr>
+		<idno type="DOI">10.48550/arXiv.2508.10925</idno>
+		<idno type="arXiv">arXiv:2508.10925</idno>
+		<title level="m">OpenAI, gpt-oss-120b &amp; gpt-oss-20b model card</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b62">
+	<analytic>
+		<title level="a" type="main">Improving logarithmic derivative lookups using GKR</title>
+		<author>
+			<persName><forename type="first">Shahar</forename><surname>Papini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ulrich</forename><surname>Haböck</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="1284">2023/1284</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b63">
+	<monogr>
+		<title level="m">Ethereum Foundation, The Proximity Prize</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b64">
+	<analytic>
+		<title level="a" type="main">zkGPT: an efficient non-interactive zero-knowledge proof framework for LLM inference</title>
+		<author>
+			<persName><forename type="first">Wenjie</forename><surname>Qu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yijun</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xuanming</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tao</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yanpei</forename><surname>Guo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kai</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiaheng</forename><surname>Zhang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 34th USENIX Security Symposium</title>
+		<imprint>
+			<publisher>USENIX Security</publisher>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b65">
+	<monogr>
+		<author>
+			<persName><forename type="first">Roy</forename><surname>Rinberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Adam</forename><surname>Karvonen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexander</forename><surname>Hoover</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniel</forename><surname>Reuter</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Keri</forename><surname>Warr</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2511.02620</idno>
+		<idno type="arXiv">arXiv:2511.02620</idno>
+		<title level="m">Verifying LLM inference to detect model weight exfiltration</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b66">
+	<analytic>
+		<title level="a" type="main">Local proofs approaching the witness length</title>
+		<author>
+			<persName><forename type="first">Noga</forename><surname>Ron</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">-Zewi</forename></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ron</forename><forename type="middle">D</forename><surname>Rothblum</surname></persName>
+		</author>
+		<idno type="DOI">10.1109/FOCS46700.2020.00083</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 61st Annual IEEE Symposium on Foundations of Computer Science (FOCS 2020)</title>
+		<imprint>
+			<biblScope unit="page" from="846" to="857" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b67">
+	<analytic>
+		<title level="a" type="main">Constant-round interactive proofs for delegating computation</title>
+		<author>
+			<persName><forename type="first">Omer</forename><surname>Reingold</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ron</forename><surname>Rothblum</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Guy</forename><surname>Rothblum</surname></persName>
+		</author>
+		<idno type="DOI">10.1145/2897518.2897652</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 48th Annual ACM Symposium on Theory of Computing (STOC 2016)</title>
+		<imprint>
+			<biblScope unit="page" from="49" to="62" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b68">
+	<analytic>
+		<title level="a" type="main">zkLLM: zero knowledge proofs for large language models</title>
+		<author>
+			<persName><forename type="first">Haochen</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jason</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hongyang</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2404.16109</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 31st ACM Conference on Computer and Communications Security</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b69">
+	<analytic>
+		<title level="a" type="main">Outrageously large neural networks: the sparsely-gated mixture-of-experts layer</title>
+		<author>
+			<persName><forename type="first">Noam</forename><surname>Shazeer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Azalia</forename><surname>Mirhoseini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Krzysztof</forename><surname>Maziarz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andy</forename><surname>Davis</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Quoc</forename><surname>Le</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Geoffrey</forename><surname>Hinton</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jeff</forename><surname>Dean</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 5th International Conference on Learning Representations</title>
+		<imprint>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b70">
+	<analytic>
+		<title level="a" type="main">Unlocking the lookup singularity with Lasso</title>
+		<author>
+			<persName><forename type="first">Srinath</forename><surname>Setty</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Justin</forename><surname>Thaler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Riad</forename><surname>Wahby</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 43rd Annual International Conference on the Theory and Applications of Cryptographic Techniques (EUROCRYPT 2024)</title>
+		<imprint>
+			<biblScope unit="page" from="180" to="209" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b71">
+	<analytic>
+		<title level="a" type="main">Time-optimal interactive proofs for circuit evaluation</title>
+		<author>
+			<persName><forename type="first">Justin</forename><surname>Thaler</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">the 33rd Annual International Cryptology Conference</title>
+		<imprint>
+			<publisher>CRYPTO</publisher>
+			<date type="published" when="2013">2013</date>
+			<biblScope unit="page" from="71" to="89" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b72">
+	<analytic>
+		<title level="a" type="main">VCVio: a formally verified forking lemma and Fiat-Shamir transform, via a flexible and expressive oracle representation</title>
+		<author>
+			<persName><forename type="first">Devon</forename><surname>Tuma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Hopper</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="1819">2024/1819</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b73">
+	<analytic>
+		<title level="a" type="main">VCVio: verified cryptography in Lean via oracle effects and handlers</title>
+		<author>
+			<persName><forename type="first">Devon</forename><surname>Tuma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Quang</forename><surname>Dao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">James</forename><surname>Waters</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexander</forename><surname>Hicks</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Hopper</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Cryptology ePrint Archive</title>
+		<imprint>
+			<date type="published" when="2026">2026/899</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b74">
+	<analytic>
+		<title level="a" type="main">SmoothQuant: accurate and efficient post-training quantization for large language models</title>
+		<author>
+			<persName><forename type="first">Guangxuan</forename><surname>Xiao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ji</forename><surname>Lin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mickael</forename><surname>Seznec</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hao</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Julien</forename><surname>Demouth</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Song</forename><surname>Han</surname></persName>
+		</author>
+		<idno>PMLR 202</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 40th International Conference on Machine Learning (ICML 2023)</title>
+		<imprint/>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b75">
+	<analytic>
+		<title level="a" type="main">Succinct zero-knowledge proofs with optimal prover computation</title>
+		<author>
+			<persName><forename type="first">Tiancheng</forename><surname>Xie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiaheng</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yupeng</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Charalampos</forename><surname>Papamanthou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dawn</forename><surname>Song</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Libra</forename></persName>
+		</author>
+		<idno type="DOI">10.1007/978-3-030-26954-8_24</idno>
+	</analytic>
+	<monogr>
+		<title level="m">the 39th Annual International Cryptology Conference</title>
+		<imprint>
+			<date type="published" when="2019">2019</date>
+			<biblScope unit="page" from="733" to="764" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

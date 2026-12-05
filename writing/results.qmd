@@ -1,0 +1,92 @@
+---
+title: "Results: key features of Anthropic's research articles"
+subtitle: "Every number on this page is computed from the analysis output when the document is built"
+date: today
+format:
+  docx: default
+  html:
+    embed-resources: true
+  gfm:
+    output-file: results.md
+execute:
+  echo: false
+  warning: false
+---
+
+```{r setup}
+# Built by the pipeline (targets::tar_make()) or by hand: quarto render writing/results.qmd
+# All inputs are outputs of the analysis in "key feature results/"; nothing is typed in by hand.
+source(file.path("..", "analysis", "common.R"))         # the analysis's own definitions: read_res(), robust(), f2(), KEY
+RES <- file.path("..", RES)                       # this document is rendered from writing/
+af  <- read_res("all_features.csv"); ch <- read_res("chapter_features.csv"); dm <- read_res("dimensions.csv")
+plc <- read_res("peer_lab_checks.csv"); trf <- read_res("trafilatura_check.csv")
+checks <- c("MATTR400", "MATTR100", "MTLD")
+tf <- af[!af$feature %in% checks, ]
+comp <- function(cmp) {
+  d <- tf[[paste("d", cmp)]]; key <- abs(d) > KEY
+  rb <- robust(d, tf[[paste("d", cmp, "CI low")]], tf[[paste("d", cmp, "CI high")]], tf[[paste("delta", cmp)]])
+  list(key = sum(key, na.rm = TRUE), robust = sum(rb & key, na.rm = TRUE))
+}
+rep_d <- ch[["MAT d (SPR vs MICUSP)"]]; their <- ch[["their d (SPR vs MICUSP)"]]
+rep_n <- sum(key_in(rep_d, sign(their)))
+d1 <- dm[dm$dimension == "Dimension1", ]
+spr <- comp("Anthropic vs SPR"); mic <- comp("Anthropic vs MICUSP")
+dmc <- comp("Anthropic vs DeepMind"); oac <- comp("Anthropic vs OpenAI")
+full <- plc[!plc[["without announcements"]], ]
+secure <- full$feature[grepl("^distinct from both peer labs \\(secure\\)", full$verdict)]
+# distinct by point estimate: the unqualified verdict only (a feature one peer also shows, such as nouns, or one the
+# team jackknife does not support, is not counted - the author's decision of 2026-12-01)
+distinct <- full$feature[full$verdict == "distinct from both peer labs"]
+rob_t <- trf[trf$mark == "*", ]; mft <- trf[trf$mark == "m", ]
+```
+
+## Replication of Batchelor and Smith (2026)
+
+Of the chapter's `r nrow(ch)` key features, `r rep_n` reach the cut-off (|d| > 0.5) in the same direction in
+this replication, and the two sets of effect sizes correlate at r = `r sprintf("%.2f", cor(rep_d, their, use = "complete.obs"))`.
+
+## Key features of the articles
+
+Against the science press releases, `r spr$key` features are key, `r spr$robust` of them robust; against the
+student reports, `r mic$key` are key, `r mic$robust` robust. Robust means the 95% interval lies wholly beyond 0.5
+(cluster-robust intervals with the CR2 small-sample correction, the articles' 7 research teams as clusters) and
+Cliff's delta is at least 0.33 in the same direction.
+
+```{r mc}
+mc <- read_res("multiplicity.csv")
+holm <- function(cmp) { m <- mc[mc$comparison == cmp, ]
+  list(rob = sum(m$robust), rob_h = sum(m[["robust after Holm"]]), key = sum(m$key), key0 = sum(m[["key after Holm"]])) }
+hs <- holm("Anthropic vs SPR"); hm <- holm("Anthropic vs MICUSP")
+```
+
+These marks are not corrected for the `r length(unique(mc$feature))` features tested in each comparison. With
+Holm's correction over them, `r hs$rob_h` of the `r hs$rob` robust features against the press releases stay robust
+and `r hs$key0` of the `r hs$key` key features are still shown to differ from zero; against the student reports,
+`r hm$rob_h` of `r hm$rob` and `r hm$key0` of `r hm$key`. With only seven teams as clusters, the data cannot
+support family-wise claims for most single features, so the marks are read as a screen.
+
+On Biber's (1988) Dimension 1, the articles score `r sprintf("%.1f", d1[["Anthropic mean"]])`, against
+`r sprintf("%.1f", d1[["SPR mean"]])` for the press releases and `r sprintf("%.1f", d1[["MICUSP mean"]])` for the
+student reports (d = `r f2(d1[["d Anthropic vs SPR"]])` and `r f2(d1[["d Anthropic vs MICUSP"]])`).
+
+## Against two peer AI labs
+
+Anthropic differs from DeepMind on `r dmc$key` key features and from OpenAI on `r oac$key`. On Dimension 1 it
+is more involved than both (d = `r f2(d1[["d Anthropic vs DeepMind"]])` and `r f2(d1[["d Anthropic vs OpenAI"]])`).
+Distinct from both labs, with both intervals beyond 0.5: `r paste(secure, collapse = ", ")`. Distinct from both
+by point estimate: `r paste(distinct, collapse = ", ")`.
+
+## Robustness
+
+Re-extracting the three AI-lab corpora with Trafilatura (check D) leaves `r sum(rob_t$verdict == "holds")` of
+`r nrow(rob_t)` robust theme comparisons and `r sum(mft$verdict == "holds")` of `r nrow(mft)` MFTE-only
+comparisons key in the same direction.
+
+```{r tr}
+tr <- read_res("team_robustness.csv")
+tr_s <- tr[tr$comparison == "Anthropic vs SPR", ]; tr_m <- tr[tr$comparison == "Anthropic vs MICUSP", ]
+```
+
+Leaving out one research team at a time, `r sum(tr_s$verdict == "holds")` of the `r nrow(tr_s)` key features
+against the press releases and `r sum(tr_m$verdict == "holds")` of `r nrow(tr_m)` against the student reports
+stay key in the same direction.

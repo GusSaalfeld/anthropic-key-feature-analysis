@@ -1,0 +1,13 @@
+﻿Power settings changed 2026-11-30 so the overnight MFTE runs are not interrupted (Balanced scheme, plugged-in values only).
+Original values, restored before shutdown:
+  Sleep after (AC):       600 seconds (10 minutes)   -> set to 0 (never)
+  Lid close action (AC):  1 (sleep)                  -> set to 0 (do nothing)
+Restore commands:
+  powercfg /change standby-timeout-ac 10
+  powercfg /setacvalueindex SCHEME_CURRENT SUB_BUTTONS LIDACTION 1
+  powercfg /setactive SCHEME_CURRENT
+Restored 2026-11-30 22:16 before shutdown: sleep after 600 s (AC), lid close = sleep (AC).
+2026-12-01 04:56: sleep (AC) and lid-sleep (AC) turned off again for the OpenAI MAT run and follow-up work; to be restored to 600 s / sleep afterwards.
+Restored 2026-12-01 12:40 after the OpenAI MAT run and follow-up analysis: sleep after 600 s (AC), lid close = sleep (AC); both confirmed with powercfg /query.
+2026-12-02 02:07: sleep (AC) and lid-sleep (AC) turned off again for the overnight pipeline run and the 4:13 resume; to be restored to 600 s / sleep afterwards.
+Restored 2026-12-02 06:16 after the pipeline run: sleep after 600 s (AC), lid close = sleep (AC); both confirmed with powercfg.

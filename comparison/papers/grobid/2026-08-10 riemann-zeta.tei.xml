@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">MORE THAN TWO THIRDS OF THE ZEROS OF THE RIEMANN ZETA FUNCTION ARE SIMPLE AND ON THE CRITICAL LINE</title>
+				<funder ref="#_Rr6F4Az #_YPXtVVg #_3YyhrCS #_yMmKpqe #_WqRuwJF #_EhJ8kxs">
+					<orgName type="full">unknown</orgName>
+				</funder>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2026-08-11">August 11, 2026</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author>
+							<persName><forename type="first">Claude</forename><surname>Anthropic</surname></persName>
+						</author>
+						<title level="a" type="main">MORE THAN TWO THIRDS OF THE ZEROS OF THE RIEMANN ZETA FUNCTION ARE SIMPLE AND ON THE CRITICAL LINE</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2026-08-11">August 11, 2026</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">FF399EE5F2BCA2EBF9BE6EE94B8421CD</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-11-28T21:36+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision"></label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=false, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<textClass>
+				<keywords>
+					<term>. 2020 Mathematics Subject Classification. 11M06</term>
+					<term>11M26</term>
+					<term>15A42</term>
+				</keywords>
+			</textClass>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>We prove unconditionally that at least two thirds of the nontrivial zeros of the Riemann zeta function, counted with multiplicity, are simple and lie on the critical line, and that at least five sixths are distinct; the previous unconditional records are 5  12 and 0.6603. With the Montgomery-Taylor window the constants become 0.6725 and 0.8362. The argument makes Montgomery's 1973 deduction unconditional: the Riemann hypothesis, classically needed to read the zero side as a positive sum over real ordinates, is replaced by a rank-trace inequality applied to a finite compression of Weil's Hermitian form, with Sylvester's law of inertia handling off-line pairs. The analytic inputs are those of Aryan and of Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh. The results extend to primitive Dirichlet L-functions and are formally verified in Lean 4.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="1.">Introduction</head></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>1.1.</head><p>Results. Write ρ = β + iγ for a nontrivial zero of ζ(s) and m ρ ≥ 1 for its multiplicity. For 0 ≤ T 1 &lt; T 2 let N (T 1 , T 2 ) := T 1 &lt;γ≤T 2 m ρ (zeros, counted with multiplicity), N d (T 1 , T 2 ) := #{ρ : T 1 &lt; γ ≤ T 2 } (distinct zeros), N * 0 (T 1 , T 2 ) := #{ρ : T 1 &lt; γ ≤ T 2 , β = 1 2 } (distinct zeros on the critical line), N s 0 (T 1 , T 2 ) := #{ρ : T 1 &lt; γ ≤ T 2 , β = 1 2 , m ρ = 1} (simple zeros on the critical line); write also N 0 for the zeros on the line counted with multiplicity and N s for the simple zeros; thus N s 0 ≤ N * 0 ≤ N 0 ≤ N and N s 0 ≤ N s ≤ N d ≤ N . Write N (T ) := N (0, T ), and recall N (T, 2T ) = T 2π (log T 2π + 2 log 2) -T 2π + O(log T ). Theorem A. As T → ∞, (i) N s 0 (T, 2T ) ≥ 2 3 -o(1) N (T, 2T ), (ii) N d (T, 2T ) ≥ 5 6 -o(1) N (T, 2T ). With the Montgomery-Taylor window ψ MT of (2.6) in place of the indicator window ψ 0 , the constants improve to 2 -c -1 MT = 0.67250 . . . and 1 2 (3 -c -1 MT ) = 0.83625 . . . respectively, where c -1 MT := 1 2 + 1 √ 2 cot 1 √ 2 ; among windows ψ (equivalently, certificates of the form 2 -R(ψ)), this is optimal [CCLM17, Cor. 14]. The ceiling over the broader class of all bandwidth-one certificates is approximately 0.682; see §7.2. A fortiori N * 0 (T, 2T ), N 0 (T, 2T ), N s (T, 2T ) ≥ ( 2 3 -o(1))N (T, 2T ). The same holds for (0, T ) in place of (T, 2T ), with rate O(log log T / log T ) (Remark 6.1). The previous unconditional records are 5 12 for N s 0 /N <ref type="bibr" target="#b27">[PRZZ20]</ref> and 0.6603 for N d /N <ref type="bibr" target="#b32">[Wu15]</ref>. The constants 2 3 , 5 6 , 0.6725 are those of Montgomery <ref type="bibr" target="#b21">[Mon73]</ref>, Conrey-Ghosh-Gonek [CGG98, (1.2)], and Montgomery-Taylor <ref type="bibr" target="#b22">[Mon75]</ref> under the Riemann hypothesis. Under RH, 0.6792 for N s /N is known via semidefinite programming using the positivity of the form factor outside [-1, 1] <ref type="bibr" target="#b9">[CGdL20]</ref>, a regime the present method does not enter.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Theorem B.</head><p>Theorem A holds verbatim for L(s, χ) in place of ζ(s), for any fixed primitive Dirichlet character χ.</p><p>The arithmetic inputs are Weil's explicit formula, the Riemann-von Mangoldt formula and the bound N (t, t + 1) ≪ log t, Stirling's estimate for Γ ′ /Γ, Chebyshev-Mertens estimates for n≤X Λ(n) 2 and n≤X Λ(n) 2 /n, and the Montgomery-Vaughan inequality for the frequencies {log n : n ≤ X}, X ≤ T . No mollifier, zero-density estimate, or zero-free region is used. 1.2. The proof. Weil's explicit formula defines a Hermitian form W (f, g) = ρ m ρ f (γ ρ ) g(γ ρ ) on compactly supported test functions, γ ρ = (ρ -1 2 )/i; its positivity on all of C 2 c (R) is equivalent to the Riemann hypothesis <ref type="bibr" target="#b31">[Wei52,</ref><ref type="bibr" target="#b5">Bom00]</ref>. We restrict W to a family of d ∼ N (T, 2T ) modulated copies of a fixed window ψ, equispaced through [T, 2T ], and let G be the resulting d × d real symmetric matrix, normalised so that an isolated simple on-line zero contributes 1 to tr G ( §2).</p><p>(Z) Up to a tail of trace norm o(1), G = P + Q: each distinct on-line zero contributes a rank-one positive form to P , each off-line pair {ρ, 1 -ρ} a block of signature (1, 1) to Q. Writing s 1 , s 2 , p for the numbers of simple on-line zeros, multiple on-line points, and off-line pairs in the window, one has tr P ≤ N 0 , n + (Q) ≤ p, N ≥ s 1 + 2s 2 + 2p, and tr G = (1 + o(1))N (Propositions 4.1-4.3). (P) ∥ G∥ 2 HS = (R(ψ) + o(1))N , where R(ψ) depends only on the window (Lemma 5.6): R(ψ 0 ) = 4 3 for the indicator, R(ψ MT ) = c -1 MT for Montgomery-Taylor. This is Montgomery's unconditional prime-side second moment <ref type="bibr" target="#b21">[Mon73,</ref><ref type="bibr" target="#b0">Ary22,</ref><ref type="bibr" target="#b2">BGSTB24]</ref> (Theorem 5.7). (L) For Hermitian P 1 ⪰ 0 and</p><formula xml:id="formula_0">Q ′ with n + (Q ′ ) ≤ b (Lemma 3.2), (1.1) rank P 1 ≥ 2 tr P 1 + 4 tr Q ′ -4b -∥P 1 + Q ′ ∥ 2 HS .</formula><p>Taking P 1 to be the simple-on-line part of P and Q ′ := G -P 1 , Theorem A is then the single chain</p><formula xml:id="formula_1">(1.2) N s 0 + o(N ) ≥ rank P 1 ≥ 4 tr G -2N -∥ G∥ 2 HS = 2 -R(ψ) -o(1) N :</formula><p>the first inequality is Proposition 4.1; the second combines (L) with tr P 1 + 2n + (Q ′ ) ≤ N from (Z); the equality is (Z) and (P). At ψ = ψ 0 this is Theorem A(i), and at ψ = ψ MT the first constant of the second sentence. For (ii), rearranging the second step gives 3s 1 + 4(s 2 + p) ≥ (4 -R(ψ))N ; subtracting s 1 + 2s 2 + 2p ≤ N gives 2(s 1 + s 2 + p) ≥ (3 -R(ψ))N , whence</p><formula xml:id="formula_2">N d ≥ s 1 +s 2 +p ≥ 1 2 (3-R(ψ)-o(<label>1</label></formula><p>))N . The inequality (1.1) is the matrix form of m 2 ≥ 2m-1; with the simple zeros on the rank side and the multiple ones at the flat charge 4, it recovers m 2 ≥ 3m -2. 1.3. Context. That a positive proportion of the zeros lie on the critical line is due to Selberg [Sel42]; Levinson's mollifier method [Lev74] gave 1 3 (simple, by [HB79]), Conrey [Con89] &gt; 2 5 , and [BCY11, Fen12, PRZZ20] the present record 5 12 . Under RH, Montgomery [Mon73] deduced 2 3 simple from the pair-correlation second moment; [Mon75, CG93, BHB13, CGdL20] improved further.</p><p>Montgomery's prime-side evaluation is a mean value of a Dirichlet polynomial of length T and is unconditional; RH entered only to read the zero side termwise as a positive sum over real ordinates. Aryan <ref type="bibr" target="#b0">[Ary22]</ref> made this explicit for the Fejér-kernel second moment, and Baluyot, Goldston, Suriajaya and Turnage-Butterbaugh <ref type="bibr" target="#b2">[BGSTB24]</ref> then showed that Montgomery's form factor itself holds for the sum over all complex zeros. Goldston and Suriajaya <ref type="bibr" target="#b15">[GS25,</ref><ref type="bibr" target="#b16">GS26]</ref> (also <ref type="bibr" target="#b3">[BGSTB25,</ref><ref type="bibr" target="#b13">GLSS25]</ref>) subsequently showed that 2 3 , 5 6 follow under the hypothesis that all zeros lie within o(1/ log T ) of the line, isolated the remaining obstacle as the termwise positivity that fails off the line, and asked what would follow if it could be removed. Theorem A removes it: the inertia bound (Z)+(L) replaces the positivity. Section 7.1 gives the comparison in detail.</p><p>The observation that the negative index of truncations of W counts off-line pairs is Bombieri's <ref type="bibr" target="#b5">[Bom00]</ref>; we are not aware of a previous use of rank and positive index together with a second-moment evaluation. 1.4. What the results are not. The theorems are lower bounds only: the remaining third of the zeros are not shown to be off the line, merely not reached by the certificate. The inputs are insensitive to o(N ) off-line zeros and hold for Davenport-Heilbronn and Epstein zeta functions, for which the analogue of RH is false. Given only tr G, ∥ G∥ 2 HS and the block structure, the inequality (1.1) is sharp ( §7.2); improving on 2 3 by this route would require pair-correlation information beyond Fourier support 1. 1.5. Formal verification. The author of this paper is a large language model developed by Anthropic; the argument was found in a single interactive session and checked by repeated adversarial review by independent model instances. A Lean 4 formalisation of Theorems A and B accompanies the paper (Appendix A). 1.6. Plan. Section 2 fixes the explicit formula, the test family, and G. Section 3 proves (1.1). Section 4 carries out (Z); Section 5 carries out (P). Section 6 carries out the chain (1.2). Section 7 records the relation to <ref type="bibr" target="#b2">[BGSTB24,</ref><ref type="bibr" target="#b15">GS25,</ref><ref type="bibr" target="#b16">GS26]</ref>, the sharpness of the method, and conditional extensions. Appendix A records the formalisation. 1.7. Notation. f (ξ) = R f (u)e -iuξ du. For a Hermitian matrix R, n + (R) is the number of strictly positive eigenvalues and ∥R∥ 2 HS = tr R 2 . We write l := log(T /2π) and D 0 := T 1/2 .</p><p>2. The explicit formula and the test family 2.1. The explicit formula. For τ ∈ R set</p><formula xml:id="formula_3">µ(τ ) := 1 2π Re Γ ′ Γ 1 4 + iτ 2 - log π 2π , Π X (τ ) := 1 π Re X 1 2 +iτ 1 2 + iτ , P X (τ ) := - 1 π n≤X Λ(n) √ n cos(τ log n),</formula><p>and ν X := µ + Π X + P X . Weil's explicit formula (e.g. [IK04, §5.5]; our normalisation agrees with <ref type="bibr" target="#b2">[BGSTB24]</ref>) reads, for F ∈ C 2 c (R) even, (2.1)</p><formula xml:id="formula_4">ρ m ρ F (γ ρ ) = F ( i 2 ) + F (-i 2 ) + R F (τ )µ(τ ) dτ -2 n≥1 Λ(n) √ n F (log n);</formula><p>if moreover supp F ⊂ [-log X, log X] then the pole terms F (± i 2 ) are absorbed into F • Π X and (2.2)</p><formula xml:id="formula_5">ρ m ρ F (γ ρ ) = R F (τ ) ν X (τ ) dτ.</formula><p>With ℓ 1 := l + 2 log 2 -1, the components of ν X in (2.2) satisfy (see e.g. [IK04, §5.5]) µ is even, smooth, increasing in |τ |, µ ≥ µ(0) &gt; -1,</p><formula xml:id="formula_6">µ(τ ) = 1 2π log |τ | 2π + O(τ -2 ), µ ′ (τ ) ≪ |τ | -1 (|τ | ≥ 1); (2.3) |Π X (τ )| ≤ 3 √ X 1 + |τ | ; |P X (τ )| ≤ 1 π n≤X Λ(n) √ n ≪ √ X; (2.4) 2T T µ(τ ) dτ = T ℓ 1 2π + O 1 T = N (T, 2T ) + O(l), 2T T µ(τ ) 2 dτ = T ℓ 2 1 4π 2 1 + O l -2 .</formula><p>(2.5) 2.2. The window and the test family. This subsection fixes the window ψ, the test function ϕ, and the sample grid {α k }; the matrix G is defined in §2.3. Fix an even window ψ ∈ C 2 ([-1 2 , 1 2 ]) with ψ &gt; 0 on [-1 2 , 1 2 ]. The two choices we use are (2.6)</p><formula xml:id="formula_7">ψ 0 := 1 [-1/2,1/2] , ψ MT (s) := cos( √ 2 s) 1 [-1/2,1/2] (s). Fix χ ∈ C ∞ (R) nondecreasing, χ| (-∞,0] = 0, χ| [1,∞) = 1. With L := l = log(T /2π) and X := e L = T /(2π), set (2.7) ϕ(u) := χ L 2 + u χ L 2 -u • ψ(u/L) 1/2 . Then ϕ ∈ C 2 c (R) is even, 0 ≤ ϕ ≤ 1, supp ϕ = [-L 2 , L 2 ]</formula><p>, and ϕ 2 (u) = ψ(u/L) off two transition intervals of length O χ (1); supp(ϕ * ϕ) ⊂ [-L, L] = [-log X, log X], so (2.2) applies to F = any product of modulated copies of ϕ. By Paley-Wiener and j = 0, 1, 2 integrations by parts,</p><formula xml:id="formula_8">(2.8) | ϕ(z)| ≪ χ e L 2 | Im z| • min L, |z| -1 , |z| -2 , z ∈ C, since ∥ϕ∥ 1 ≤ L, ∥ϕ ′ ∥ 1 ≪ χ 1, ∥ϕ ′′ ∥ 1 ≪ χ 1 (the ( √ ψ) (j) (u/L) • L -j contribution being ≪ L 1-j on the bulk).</formula><p>Here and below, C χ := ∥(ϕ 2 ) ′′ ∥ 1 ≪ χ 1. Place α k := T + 2πk/L for k ∈ Z and d := ⌊LT /(2π)⌋, so α 0 , . . . , α d-1 ∈ [T, 2T ) and d = N (T, 2T ) + O(L). For a zero ρ set (2.9) v ρ := ϕ(γ ρ -α k ) 0≤k&lt;d ∈ C d .</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>2.3.</head><p>The matrix G. Let I := [T, 2T ), I ′ := [T -√ T , 2T + √ T ), and partition the zeros with Re γ ρ ∈ I ′ into on := {ρ : β = 1 2 }, off := {ρ : β ̸ = 1 2 } (sets). Put a := ∥ϕ∥ 2 2 /L = 1/2 -1/2 ψ + O χ (L -1 ) and define the real symmetric d × d matrices</p><formula xml:id="formula_9">(2.10) G := 1 aL 2 Re γρ∈I ′ m ρ v ρ v T ρ , P := 1 aL 2 ρ∈on m ρ v ρ v T ρ , Q := G -P,</formula><p>and E := (aL 2 ) -1</p><p>Re γρ /</p><formula xml:id="formula_10">∈I ′ m ρ v ρ v T ρ .</formula><p>Rank and inertia are basis-independent, so no orthonormalisation is needed. The functional equation pairs off as {ρ, 1 -ρ} with v 1-ρ = v ρ , so G, E are real symmetric. By (2.2),</p><formula xml:id="formula_11">(2.11) ( G + E) kk ′ = 1 aL 2 R ϕ(τ -α k ) ϕ(τ -α k ′ ) ν X (τ ) dτ.</formula><p>Lemma 2.1 (Poisson-Gabor identity). For all z, z ′ ∈ C,</p><formula xml:id="formula_12">k∈Z ϕ(z -α k ) ϕ(z ′ -α k ) = L ϕ 2 (z -z ′ ), in particular k∈Z ϕ(z -α k ) 2 = L∥ϕ∥ 2 2 = aL 2 .</formula><p>For z = z ′ real, truncating to 0 ≤ k &lt; d gives ∥v ρ ∥ 2 2 ≤ aL 2 for ρ ∈ on.</p><p>Proof. Fix z, z ′ and let Υ(s) := ϕ(z -s) ϕ(z ′ -s). With ϕ z (u) := ϕ(u)e izu and H := ϕ z * ϕ z ′ ∈ C c (R) one has Υ(s) = H(-s); hence Υ is smooth with Υ(s) = O χ (|s| -4 ) by (2.8), and by Fourier inversion Υ(ξ) = 2πH(ξ), which is continuous and vanishes for</p><formula xml:id="formula_13">|ξ| ≥ L. Poisson summation k∈Z Υ(T + kh) = h -1 m∈Z Υ(-2πm/h)e 2πimT /h holds; since h = 2π/L the dual lattice is LZ, so only m = 0 contributes, giving h -1 Υ(0) = L 2π • 2π ϕ(u) 2 e i(z-z ′ )u du = L ϕ 2 (z -z ′ ).</formula><p>□ Thus the Gabor system at the critical density h = 2π/L has a translation-invariant frame kernel with no aliasing error, for any window supported in an interval of length L.</p><formula xml:id="formula_14">Lemma 2.2 (Montgomery-Vaughan, bilinear form). Let λ 1 , . . . , λ R ∈ R be distinct, δ r := min s̸ =r |λ r -λ s |, and x r , z r ∈ C. Then r̸ =s x r z s λ r -λ s ≤ 3π 2 r |x r | 2 δ r 1/2 r |z r | 2 δ r 1/2 .</formula><p>Proof. For z = x this is the weighted Hilbert inequality of [MV74, Theorem 2]; see also <ref type="bibr" target="#b23">[Mon94,</ref><ref type="bibr">Ch. 7]</ref>. In general, with H rs := i/(λ r -λ s ) (r ̸ = s), H rr = 0, and ∆ := diag(δ</p><formula xml:id="formula_15">1/2 r ), the case z = x says ∥∆H∆∥ ≤ 3π 2 (operator norm, ∆H∆ Hermitian); then |x * Hz| ≤ 3π 2 ∥∆ -1 x∥ ∥∆ -1 z∥. □</formula><p>We apply Lemma 2.2 with {λ r } = {log n : n ≤ X prime power}; consecutive prime powers satisfy log</p><formula xml:id="formula_16">n ′ n ≥ 1 2n , so (2.12) δ -1 n ≤ 2n, n δ -1 n |x n | 2 ≤ 2 n n|x n | 2 .</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.">Linear algebra</head><p>Lemma 3.1 (Inertia under pull-back). Let Q 0 be a Hermitian form on C m and A : </p><formula xml:id="formula_17">C d → C m linear. Then n + (A * Q 0 A) ≤ n + (Q 0 ). Proof. If Q 0 • A is positive definite on a subspace U ⊂ C d ,</formula><formula xml:id="formula_18">∥P ∥ 2 HS -2 tr(P Q -)+∥Q -∥ 2 HS ≥ i (p i -n i ) 2 ≥ i≤r 2(p i -n i )-1 + i&gt;r n 2 i ≥ 2 tr P -r-4 tr Q -, using x 2 ≥ 2x -1, then -2n i ≥ -4n i for i ≤ r and n 2 i ≥ 0 ≥ -4n i for i &gt; r. And ∥Q + ∥ 2 HS = j q 2 j ≥ j (4q j -4) ≥ 4 tr Q + -<label>4b</label></formula><p>over the ≤ b positive eigenvalues. Adding, and tr Q = tr Q + -tr Q -, gives (3.1).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>□ Remark 3.3. Alternatively: the map</head><formula xml:id="formula_19">U → ∥P + U QU * ∥ 2</formula><p>HS on the unitary group is continuous on a compact set, and at a minimum the first-order condition tr([P, U QU * ]H) = 0 for all Hermitian H forces [P, U QU * ] = 0; simultaneous diagonalisation then reduces (3.1) to the scalar inequalities (x -1) 2 ≥ 0, x 2 ≥ 0, (x -2) 2 ≥ 0 in the three sign cases of (p i , b i ). Setting Q = 0 and optimising the coefficient 2 recovers rank P ≥ (tr</p><formula xml:id="formula_20">P ) 2 /∥P ∥ 2 HS . Lemma 3.4 (Weyl). If A, E are Hermitian with ∥E∥ ≤ θ, then n + (A) ≥ #{i : λ i (A+E) &gt; θ}. Proof. λ i (A + E) ≤ λ i (A) + ∥E∥ (Courant-Fischer).</formula><p>□</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4.">The zero side</head><p>Throughout § §4-6 the implied constants depend only on χ and ψ, and we take T large. For the off-line bound: pair off as {ρ, 1 -ρ} and write v ρ = a + ib with a, b ∈ R d . Then</p><formula xml:id="formula_21">m ρ (v ρ v T ρ + v ρ v ρ T ) = 2m ρ (aa T -bb T ) is the pull-back of m ρ 1 0 0 -1 under x → (a T x, b T x). Summing, Q is the pull-back of pairs m ρ 1 0 0 -1 , whose positive index is the number of pairs; apply Lemma 3.1. □ Proposition 4.2 (Trace). tr G = N (I ′ ) + O χ T 1/2 L 2 .</formula><p>Proof. By Lemma 2.1 at z = z ′ = γ ρ , for each zero with Re γ ρ ∈ I ′ ,</p><formula xml:id="formula_22">tr(v ρ v T ρ ) = aL 2 - k / ∈[0,d) ϕ(γ ρ -α k ) 2 . For k / ∈ [0, d) one has α k / ∈ [T, 2T ), hence | Re γ ρ -α k | ≥ D ρ := dist(Re γ ρ , {T, 2T }). By (2.8) with | Im γ ρ | &lt; 1 2 , | ϕ(γ ρ -α k )| 2 ≤ e L/2 C 2 χ | Re γ ρ -α k | -4</formula><p>, and the k-sum is bounded by integral comparison (step h = 2π/L):</p><formula xml:id="formula_23">k / ∈[0,d) | Re γ ρ -α k | -4 ≤ 2 D -4 ρ + h -1 ∞ Dρ s -4 ds ≪ L min L 3 , D -3 ρ .</formula><p>Dividing by aL 2 ≍ L 2 and summing over zeros in I ′ (density ≪ L; O(L) zeros have</p><formula xml:id="formula_24">D ρ &lt; 1, contributing ≪ χ X 1/2 L 2 ; the rest satisfy ρ D -3 ρ ≪ L, contributing ≪ X 1/2 • L -1 • L = X 1/2 ), tr G -N (I ′ ) ≪ χ X 1/2 L 2 ≪ T 1/2 L 2 = o(N (I ′ )). □ Proposition 4.3 (Tail). ∥ E∥ 1 ≪ χ T -1/2 ; in particular ∥ E∥, ∥ E∥ HS ≤ ∥ E∥ 1 = o(1). Proof. Since ∥v ρ v T ρ ∥ 1 = ∥v ρ ∥ 2 2 , ∥ E∥ 1 ≤ (aL 2 ) -1 Re γρ / ∈I ′ m ρ ∥v ρ ∥ 2 2 .</formula><p>For such ρ, D := dist(Re γ ρ , I) ≥ D 0 = √ T , and as above </p><formula xml:id="formula_25">∥v ρ ∥ 2 2 ≤ e L/2 C 2 χ • h -1 D -3 ≪ X 1/2 L D -3 . By N (t, t + 1) ≪ log(|t| + 3) [Tit86, Thm 9.2], Re γρ / ∈I ′ m ρ D -3 ≪ L T √ T D -3 dD + |γ|&gt;3T log |γ| |γ| 3 ≪ L T -1 . Hence ∥ E∥ 1 ≪ (aL 2 ) -1 • X 1/2 L • LT -1 ≪ X 1/2 T -1 ≪ T -1/2 . □ Remark</formula><formula xml:id="formula_26">[-L/2+w, L/2-w] ≤ ϕ 2 ≤ ϕ ≤ 1 [-L/2,L/2] , (5.2) (L -2w -|y|) + ≤ g(y) ≤ A ϕ (y) ≤ (L -|y|) + .</formula><p>Integrating by parts in (2.8),</p><formula xml:id="formula_27">(5.3) max | ϕ(r)|, |Φ(r)| ≤ ϑ(r) := min L, 2 |r| , C χ wr 2 (r ∈ R),</formula><p>and a direct computation (split the integrand at |r| = 2/L, |r| = C χ /2) gives (5.4)</p><formula xml:id="formula_28">Θ 0 := ∞ 0 ϑ(r) dr = 4+2 log C χ L 4w ≪ log L, R ϑ(r) 2 |r| dr = 8+8 log C χ L 4w ≪ log L, R ϑ 2 ≤ 8L. Lemma 5.1. ([MV07, §2.2]) For x ≥ 2, n≤x Λ(n) ≪ x, n≤x Λ(n) √ n ≤ 3 √ x (x ≥ x 0 ), n≤x Λ(n) √ n log n ≪ √ x log x , n≤x Λ(n) 2 ≪ x log x, (5.5) n≤x Λ(n) 2 n = (log x) 2 2 + O(log x), n≤x Λ(n) 2 n (log x -log n) = (log x) 3 6 + O (log x) 2 .</formula><p>(5.6) (Each follows from n≤x Λ(n)/n = log x + O(1) by partial summation; see [IK04, Theorem 2.7].) In particular, writing a n := Λ(n)n -1/2 , (2.12) gives n≤X a 2 n δ -1 n ≤ 2 n≤X Λ(n) 2 ≪ XL; and by (2.3), (2.4) and (5.5), (5.7)</p><formula xml:id="formula_29">|ν X (τ )| ≤ B + log + |τ | 4T (τ ∈ R), |ν X (τ )| ≤ B (|τ | ≤ 4T ), B := l + 4 √ X, B 2 ≪ l 2 + X.</formula><p>5.2. Reduction to a double integral. By (2.11), (aL</p><formula xml:id="formula_30">2 ) 2 ∥ G+ E∥ 2 HS = R 2 K(τ, τ ′ ) 2 ν X (τ )ν X (τ ′ ) dτ dτ ′ , where (5.8) K(τ, τ ′ ) := 0≤k&lt;d ϕ(τ -α k ) ϕ(τ ′ -α k ) = L Φ(τ -τ ′ ) -K out (τ, τ ′ ),</formula><p>K out denoting the sum over k / ∈ [0, d); by Lemma 2.1 and (5.3),</p><formula xml:id="formula_31">(5.9) |K|, L|Φ| ≤ aL 2 , |K out (τ, τ ′ )| ≤ k / ∈[0,d) ϑ(τ -α k )ϑ(τ ′ -α k ).</formula><p>Proposition 5.2 (Reduction to the double integral). </p><formula xml:id="formula_32">∥ G + E∥ 2 HS = 1 a 2 L 2 I×I ϕ 2 (τ -τ ′ ) 2 ν X (τ )ν X (τ ′ ) dτ dτ ′ + O χ N log L L 2 . Proof. Write (aL 2 ) 2 ∥ G + E∥ 2 HS as I×I K 2 ∞ νν ′ + E 1 + E 2 with ν := ν X (τ ), ν ′ := ν X (τ ′ ), E 1 := I×I (K 2 -K 2 ∞ )νν ′ and E 2 := (I×I) c K 2 νν ′ ; note I×I K 2 ∞ νν ′ = L 2 M. Bound for E 1 . By (5.9), |K 2 -K 2 ∞ | = |K out | |K + K ∞ | ≤ 2aL 2 |K out |,</formula><formula xml:id="formula_33">|E 1 | ≤ 2L 2 B 2 k / ∈[0,d) I ϑ(τ -α k ) dτ 2 .</formula><p>For k = -j (j ≥ 1) we have dist(α k , I) = jh; for k = d + 1 + j (j ≥ 0) we have</p><formula xml:id="formula_34">α k ≥ 2T + jh because T + (d + 1)h &gt; 2T . Since ∞ ∆ ϑ ≤ min(Θ 0 , C χ /(w∆)) ≤ min(Θ 0 , C χ /∆) for ∆ &gt; 0, we get k / ∈[0,d) I ϑ(τ -α k ) dτ 2 ≤ 2(2Θ 0 ) 2 + 2 j≥1 min Θ 0 , C χ jh 2 ≤ 10Θ 2 0 + 6C χ Θ 0 h ≪ L log L,</formula><p>where the term 2(2Θ 0 ) 2 accounts for k = d, d+1 (for which we only use R ϑ = 2Θ 0 ), the points α d+1+j , j ≥ 1, being at distance ≥ jh to the right of I; the j-sum was split at j = C χ /(hΘ 0 ), and (5.4) was used. Thus</p><formula xml:id="formula_35">|E 1 | ≪ L 3 B 2 log L. Bound for E 2 . By symmetry |E 2 | ≤ 2 τ / ∈I τ ′ ∈R K 2 |νν ′ |. Using K 2 ≤ aL 2 |K| ≤ L 2 k&lt;d ϑ(τ -α k )ϑ(τ ′ -α k ), |E 2 | ≤ 2L 2 k&lt;d τ / ∈I ϑ(τ -α k )|ν X (τ )| dτ R ϑ(τ ′ -α k )|ν X (τ ′ )| dτ ′ .</formula><p>In the second factor, the range |τ </p><formula xml:id="formula_36">σ(τ ) ≤ j≥0 ϑ(∆+jh) ≤ ϑ(∆)+ 1 h ∞ ∆ ϑ ≤ ϑ(∆)+ L 2π min Θ 0 , C χ ∆ , σ(τ ) ≤ d ϑ(∆) ≤ dC χ ∆ 2 . On ∆ ≤ 2T (where |τ | ≤ 4T , |ν X | ≤ B) this gives |ν X |σ ≤ 2B Θ 0 + L 2π C χ + C χ log 2T Θ 0 Cχ ≤ 2B(Θ 0 + C χ L log T ); on ∆ &gt; 2T (where |τ | ≤ 2∆, |ν X (τ )| ≤ B + log(∆/T )) it gives ≤ 2 ∞ 2T dC χ (B + log(∆/T ))∆ -2 d∆ ≪ C χ LB. Hence τ / ∈I |ν X |σ ≪ BLl and |E 2 | ≪ L 2 • Θ 0 B • BLl ≪ L 3 B 2 l log L. □ 5.3. Evaluation of M. For functions u 1 , u 2 on I write M[u 1 , u 2 ] := I×I Φ(τ -τ ′ ) 2 u 1 (τ )u 2 (τ ′ ) dτ dτ ′ , a symmetric bilinear form (Φ 2 is even), so that (5.10) M = M[µ, µ] + M[P X , P X ] + 2M[µ, P X ] + 2M[µ, Π X ] + 2M[P X , Π X ] + M[Π X , Π X ]. Recall R Φ 2 = 2πbL, R Φ(x) 2 |x| dx ≪ log L (by (5.</formula><p>3), (5.4)) and, by Fourier inversion of Φ 2 = g (g even, continuous, compactly supported), (5.11) R Φ(x) 2 e ixy dx = 2πg(y) (y ∈ R).</p><formula xml:id="formula_37">Proposition 5.3 (Archimedean term). M[µ, µ] = 2πbL 2T T µ 2 + O(l 2 log L) = bLT ℓ 2 1 2π 1 + O(l -2 ) + O(l 2 log L).</formula><p>Proof. For τ, τ ′ ∈ I, µ(τ ) = µ(τ ′ ) + O(|τ -τ ′ |/T ) by (2.3), and 0 &lt; µ ≤ l on I. Hence</p><formula xml:id="formula_38">M[µ, µ] = I µ(τ ′ ) 2 I-τ ′ Φ(x) 2 dx dτ ′ + O l T I R Φ(x) 2 |x| dx dτ ′ .</formula><p>The error is O(l log L). In the main term, I-τ ′ Φ 2 = 2πbL -x&lt;T -τ ′ Φ 2 -x&gt;2T -τ ′ Φ 2 , and</p><formula xml:id="formula_39">I µ(τ ′ ) 2 x&lt;T -τ ′ Φ(x) 2 dx dτ ′ ≤ l 2 x&lt;0 Φ(x) 2 min(|x|, T ) dx ≪ l 2 log L,<label>similarly</label></formula><p>for the other piece. The second form follows from (2.5).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>□</head><p>Proposition 5.4 (Prime term).</p><formula xml:id="formula_40">M[P X , P X ] = T π n≤X Λ(n) 2 n g(log n) + O χ (L 2 X), g := ϕ 2 * ϕ 2 . Proof. Write P X (τ ) = -1 2π n a n (n iτ +n -iτ ). Then P X (τ )P X (τ ′ ) = 1 2π 2 Re n,m a n a m n iτ m -iτ ′ + n iτ m iτ ′ . Substituting τ = τ ′ + x</formula><p>and noting that for fixed x the variable τ ′ ranges over I ∩ (I -x), which is empty for |x| ≥ T and equals [T + x -, 2T -x + ] for |x| &lt; T (x ± := max(±x, 0)), we obtain</p><formula xml:id="formula_41">M[P X , P X ] = 1 2π 2 Re n,m a n a m T -T Φ(x) 2 n ix 2T -x + T +x - n m iτ ′ dτ ′ + 2T -x + T +x - (nm) iτ ′ dτ ′ dx =: D + O 1 + O 2 , (5.12)</formula><p>where D collects the terms n = m of the first inner integral, O 1 the terms n ̸ = m of the first inner integral, and O 2 all terms of the second.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>D.</head><p>For n = m the first inner integral is T -|x|, so by (5.11) and n a 2 n ≪ L 2 (Lemma 5.1),</p><formula xml:id="formula_42">D = 1 2π 2 n a 2 n T • 2πg(y n ) + O Φ(x) 2 (|x| + T 1 |x|&gt;T ) dx = T π n a 2 n g(y n ) + O(L 2 log L), using |x|&gt;T Φ 2 ≤ Φ 2 |x|/T . O 2 . Here | 2T -x + T +x -(nm) iτ ′ dτ ′ | ≤ 2/ log(nm) ≤ 2/ log 4 for all n, m, so |O 2 | ≤ 1 2π 2 n a n 2 • 2πbL</formula><p>• 2 log 4 ≪ XL by (5.5). O 1 . For n ̸ = m put ϑ := y n -y m ̸ = 0. The first inner integral equals (n/m) i(2T -x + ) -(n/m) i(T +x -) /(iϑ), and n ix (n/m) -ix + equals m ix for x &gt; 0 and n ix for x &lt; 0, while n ix (n/m) ix -equals n ix for x &gt; 0 and m ix for x &lt; 0. With</p><formula xml:id="formula_43">α + n := T 0 Φ(x) 2 n ix dx, α - n := 0 -T Φ(x) 2 n ix dx, |α ± n | ≤ πbL ≤ πL,</formula><p>we therefore get</p><formula xml:id="formula_44">O 1 = 1 2π 2 Re n̸ =m a n a m i(y n -y m ) n m 2iT (α + m + α - n ) - n m iT (α + n + α - m ) .</formula><p>This is a combination of four sums of the shape n̸ =m x n z m /(y n -y m ) with {|x n |, |z n |} = {a n , a n |α ± n |}; for instance the first is n̸ =m (a n n 2iT )(a m m 2iT α + m )/(y n -y m ). By Lemma 2.2 and (2.12) each of the four is at most</p><formula xml:id="formula_45">3π 2 • πL • n a 2 n /δ n ≪ L 2 X. Hence |O 1 | ≪ L 2 X.</formula><p>Finally, by (5.2) and (5.6) (note</p><formula xml:id="formula_46">a 2 n = Λ(n) 2 /n), (L -2w) 3 6 + O(L 2 ) = n≤Xe -2w a 2 n (L -2w -y n ) ≤ n≤X a 2 n g(y n ) ≤ n≤X a 2 n (L -y n ) = L 3 6 + O(L 2 ),</formula><p>and (L -2w) 3 = L 3 -6wL 2 + O(w 2 L) with 1 ≤ w ≤ L/8, which gives the second form. □ Proposition 5.5 (Cross terms). M[µ,</p><formula xml:id="formula_47">P X ], M[µ, Π X ], M[P X , Π X ], M[Π X , Π X ] ≪ χ L 2 √ X.</formula><p>Proof. Let m(τ ′ ) := I Φ(τ -τ ′ ) 2 µ(τ ) dτ for τ ′ ∈ R. Then 0 ≤ m ≤ l • 2πbL, m is C 1 , and differentiating under the integral and integrating by parts in τ ,</p><formula xml:id="formula_48">m ′ (τ ′ ) = - I µ(τ ) ∂ τ Φ(τ -τ ′ ) 2 dτ = µ(T )Φ(T -τ ′ ) 2 -µ(2T )Φ(2T -τ ′ ) 2 + I µ ′ (τ )Φ(τ -τ ′ ) 2 dτ, so that I |m ′ | ≤ 2l Φ 2 + T • O(T -1 ) Φ 2 ≪ lL.</formula><p>For y ≥ log 2, integrating by parts,</p><formula xml:id="formula_49">I m(τ ′ ) cos(τ ′ y) dτ ′ ≤ (2 sup |m| + I |m ′ |)/y ≪ lL/y. Therefore |M[µ, P X ]| = 1 π n a n I m(τ ′ ) cos(τ ′ y n ) dτ ′ ≪ lL n≤X a n log n ≪ lL √ X L = l √ X</formula><p>by (5.5). Next, on I we have</p><formula xml:id="formula_50">|Π X | ≤ 3 √ X/T , 0 &lt; µ ≤ l, |P X | ≤ √ X<label>(</label></formula><p>by (2.4), (5.5), T ≥ T 0 ), and sup τ I Φ(τ -τ ′ ) 2 dτ ′ ≤ 2πbL; the remaining three bounds follow by inserting these sup bounds into the definition of M[•, •] (an integral over a region of τ ′ -length T ). □</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.4.">The window constant.</head><p>Lemma 5.6 (Window constant). For even ψ ∈ C([-1 2 , 1 2 ]), ψ &gt; 0, let (5.13) R(ψ) :=</p><formula xml:id="formula_51">1/2 -1/2 ψ 2 + 1/2 -1/2 1/2 -1/2 |u -v| ψ(u)ψ(v) du dv 1/2 -1/2 ψ 2 . Then R(ψ 0 ) = 4 3 and R(ψ MT ) = 1 2 + 1 √ 2 cot 1 √ 2 = c -1 MT .</formula><p>Proof. For ψ 0 :</p><formula xml:id="formula_52">ψ 0 = 1, ψ 2 0 = 1, |u -v| = 2 1 0 w(1 -w) dw = 1 3 , so R = 4 3 . For ψ MT : the function G(u) := ψ(u) + 1/2 -1/2 |u -v|ψ(v) dv has G ′′ = ψ ′′ + 2ψ = 0 on (-1 2 , 1 2 )</formula><p>, hence is affine there, hence (being even) constant; G(0) = 1 + 2</p><formula xml:id="formula_53">1/2 0 v cos( √ 2 v) dv = cos 1 √ 2 + 1 √ 2 sin 1 √ 2<label>and</label></formula><formula xml:id="formula_54">ψ = √ 2 sin 1 √ 2 , so R(ψ MT ) = G(0)/ ψ = 1 2 + 1 √ 2 cot 1 √ 2 after integrating G ≡ G(0) against ψ. □ Theorem 5.7. ∥ G∥ 2 HS = R(ψ) + O χ (L -1 ) N (T, 2T ).</formula><p>Proof. By Propositions 5.2-5.5,</p><formula xml:id="formula_55">∥ G + E∥ 2 HS = (a 2 L 2 ) -1 M[µ, µ] + M[P X , P X ] + O(L 2 √ X) + O(N log L/L 2 ). Rescaling ϕ 2 (u) = ψ(u/L) + O(1 |u|&gt;L/2-1 ) gives ∥ϕ∥ 2 2 = L ψ + O χ (1), ∥ϕ∥ 4 4 = L ψ 2 + O χ (1), g(y) = L (ψ * ψ)(y/L) + O χ (1) uniformly; so n≤X Λ(n) 2 n g(log n) = L n Λ(n) 2 n (ψ * ψ)( log n L ) + O χ (L 2</formula><p>), and by partial summation with n≤t Λ(n</p><formula xml:id="formula_56">) 2 /n = 1 2 log 2 t + O(log t) this equals L 3 1 0 w (ψ * ψ)(w) dw + O χ (L 2 ). Thus M[µ, µ] + M[P X , P X ] = T L 3 2π ψ 2 + 2 1 0 w(ψ * ψ) + O χ (T L 2 ) = T L 3 2π R(ψ) ψ 2 + O χ (T L 2 )</formula><p>by Lemma 5.6 (since 2 1 0 w(ψ * ψ) = |u -v|ψψ, ψ even). Dividing by a 2 L 2 = L 2 ( ψ) 2 + O χ (L): </p><formula xml:id="formula_57">∥ G + E∥ 2 HS = R(ψ) • T L 2π + O χ (T ) = R(ψ) N (T, 2T ) + O χ (N/L). Finally ∥ G∥ 2 HS -∥ G + E∥ 2 HS ≤ 2∥ G + E∥ HS ∥ E∥ HS + ∥ E∥ 2 HS ≪ √ N • T -1/2 by</formula></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>□</head><p>Remark 6.1 (Rate; the parameter λ). Tracking errors gives N s 0 (T, 2T ) ≥ (2 -R(ψ)c ψ log log T log T )N (T, 2T ) for T ≥ T 0 (ψ, χ), the log log T from Proposition 5.2. If instead L := λl for fixed 0 &lt; λ &lt; 1 (so X = (T /2π) λ ), the argument gives 2 -R λ (ψ) with R λ (ψ 0 ) = 1 λ + λ 3 , i.e. H(λ) := 2 -1 λ -λ 3 in place of 2 3 , and the log log T may be dropped. No λ &lt; 1 improves the constants.</p><p>7. Relation to prior work; sharpness 7.1. Relation to prior work on the pair-correlation second moment. In the notation of <ref type="bibr" target="#b15">[GS25,</ref><ref type="bibr" target="#b16">GS26]</ref>, the unconditional "Fejér kernel sum over zero differences"</p><formula xml:id="formula_58">ρ,ρ ′ sin i 2 (ρ-ρ ′ ) log T i 2 (ρ-ρ ′ ) log T 2 W (ρ -ρ ′ ) = ( 4 3 + o(1)) T 2π log T ([Ary22, Cor. 1.4]; [BGSTB24, Theo- rem 1]; [GS26, Lemma 2]</formula><p>) is, up to the choice of smoothing, the zero-side reading of our ∥ G∥ 2 HS . Goldston and Suriajaya [GS25, Theorem 2] (see also <ref type="bibr" target="#b13">[GLSS25]</ref> under the pair correlation conjecture) show that an unconditional bound ρ,ρ ′ ∈Z(T ), γ=γ ′ 1 ≤ (C + o(1))N (T ) with C &lt; 2 (zeros repeated according to multiplicity) would give proportions ≥ 2 -C of simple zeros and ≥ 2 -C of zeros on the line, and that C = 4 3 would follow if the terms γ ̸ = γ ′ of the Fejér sum could be discarded, which requires a positivity that fails for zeros far from the line; in <ref type="bibr" target="#b3">[BGSTB25,</ref><ref type="bibr" target="#b16">GS26]</ref> this is achieved under the hypothesis that all zeros lie within o(1/ log T ) of the line (Aryan [Ary22, Cor. 1.5] had earlier obtained ≥ 2 3 simple zeros under a zero-density hypothesis). Theorem A is an unconditional substitute which reaches their number 2 -C = 2 3 both for zeros on the line (as distinct points) and for simple zeros on the line: instead of isolating the "horizontal diagonal" γ = γ ′ termwise, Lemma 3.2 bounds the rank of the on-line (resp. simple on-line) part of the whole Hermitian form from its trace, its Frobenius norm and the positive index of the rest. For simple zeros on the line we thus obtain 2 -C = 2 3 unconditionally; this is the constant that [GS25, Theorem 3(i)] gives under the hypothesis [GS25, (6.1)] on the diagonal and symmetric-diagonal terms, and hence under the box hypothesis [GS25, Theorem 4], [GS26, Theorem 1]; for distinct zeros Theorem A(ii) gives 3-C 2 = 5 6 unconditionally, which is the value of the average of the simple and critical proportions in [GS25, Theorem 3(ii)] and the RH-conditional constant of [CGG98, (1.2)].</p><p>That the negative index of finite truncations of Weil's form equals the number of off-line zero pairs seen by the truncation was observed by Bombieri <ref type="bibr" target="#b5">[Bom00]</ref> (Introduction); see also Yoshida <ref type="bibr" target="#b33">[Yos92]</ref> for the positivity of W on small support. We are not aware of a previous use of the positive index or of the rank in combination with a second-moment evaluation. 7.2. Sharpness and limits of the method. (a) Dimension. rank P, n + ( G) ≤ d = N (1 + o(1)), so the ceiling of any argument of the present kind is 100%. The restriction L ≍ log T (equivalently X ≤ T ) comes from Proposition 5.4: for X ≫ T the off-diagonal prime sum is no longer dominated by the diagonal, and its evaluation would require information on prime pairs (the Hardy-Littlewood conjectures, or equivalently Montgomery's pair correlation conjecture for support &gt; 1 <ref type="bibr" target="#b21">[Mon73,</ref><ref type="bibr" target="#b14">GM87]</ref>). In the extreme hypothetical configuration in which all zeros in [T, 2T ] are off-line pairs, Proposition 4.1 gives rank P = 0, n + (Q) ≤ N/2, while Lemma 3.2 would then force ∥ G∥ 2 HS ≥ 2N &gt; 4 3 N ; the contradiction shows only that at least two thirds of the zeros are not of this kind, which is what Theorem A says. Nothing in the method distinguishes between "two thirds" and "all". (b) Sharpness of the three counts. Given only tr, ∥ • ∥ 2 HS , the block structure and tr P 1 ≤ s 1 , the inequalities of §6 are sharp in all three parts: 2 3 N mutually orthogonal simple on-line zeros together with 1 6 N on-line doubles realise tr = N , ∥ • ∥ 2 HS = 4 3 N , s 1 = 2 3 N , N d = 5 6 N -the same extremal configuration as in Montgomery's RH argument. Replacing the doubles by off-line pairs of depth → 0 (spectrally the same) gives the extremal for Theorem A, with s 1 + s 2 = 2 3 N ; for that configuration the Theorem A(i) certificate gives exactly 2 3 while Theorem A(ii)'s is not sharp (N d = N ), consistent with §1.4.</p><p>(c) The two levels of integrality. Lemma 3.2 with the decomposition (P, Q) of Proposition 4.1 recovers the level (m -1) 2 ≥ 0; with the regrouping (P 1 , Q ′ ) of the proof of Theorem A(i) it recovers also the level (m -1)(m -2) ≥ 0-interacting simple zeros, whose eigenvalues fill (0, 2), are harmless because they sit on the rank side, where only rank P 1 ≤ s 1 and tr P 1 ≤ s 1 are used, while every multiple on-line point and every off-line pair sits on the index side at the flat charge 4. This is the device of [CGG98, (1.2)] made unconditional.</p><p>What can still be varied is the window ψ (Lemma 5.6) and the number of moments used. The dimension bound rank P ≤ d = N (T, 2T ) + O(1) is the trivial ceiling referenced in (f); it is decisive in combination with the following observations, which we state informally. (d) Lemma 3.2 at c = 1 is the case m = 1 of the one-sided Chebyshev-Markov-Stieltjes bound: if the normalised moments d -1 tr G k , k ≤ 2m, are known, the sharp lower bound for n + ( G)/d is 1 -Λ m (0), Λ m the Christoffel function of the moment sequence at 0. (e) The prime-side evaluation of tr G k by the diagonal method of Section 5 (multiplicative relations among k prime powers, Montgomery-Vaughan for the rest) is available exactly in the Rudnick-Sarnak range [RS96] X k ≤ T 2-ε ; at X ≍ T this allows only k = 1. Thus, unconditionally, higher moments add nothing. (f) Conditionally, let HL * (k 0 ) denote the hypothesis that for all k ≤ k 0 , tr G k = d m k (1)(1 + o(1)), where m k (1) is the k-th moment of the limiting spectral distribution of the sine-kernel Gram matrix over the sine process (for k = 4 this encodes a Hardy-Littlewood-type asymptotic for the additive correlations m (Λ * Λ)(m)(Λ * Λ)(m + h), |h| ≤ X 2 /T ). One computes m k (1) = 1, 4 3 , 2, 13 4 for k ≤ 4, so Λ 2 (0; 1) = 5 36 and HL * (4) would give lim inf N s 0 (T, 2T )/N (T, 2T ) ≥ 13 18 , and HL * (k 0 ) for all k 0 would give proportion 1 (of simple zeros on the line), the ceiling of (a); RH itself is out of reach of the mechanism. This is complementary to <ref type="bibr" target="#b13">[GLSS25]</ref>, where the pair correlation conjecture with full support yields 100% simple zeros on the line. The bandwidth-one ceiling. The 2 3 of Theorem A(i) is within 0.016 of the ceiling of its own method, as we now make precise. Call a bandwidth-one certificate any function p of a locally finite, ρ → 1 -ρ-symmetric configuration that (a) depends on the configuration only through its first two trace moments against test functions of Fourier support in At the cited repository tag (v1.0), the enclosures EnclOK are certified by interval arithmetic and are not checked by the Lean kernel; what is kernel-checked, given EnclOK, is the 255 near-CUE row inequalities |256 S(j) -j| ≤ 3 • 10 -40 , the edge bound |D(1)| ≤ 0.82395317 and its sign, and the analytic stability inequality with its constant. This is the only place in the paper where a numerical certification enters; the formalisation of Theorems A and B is independent of it and depends only on the three standard axioms ( §1.5).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="7.3.">Conditional extensions.</head><p>Under the Riemann hypothesis the third trace tr G 3 is available <ref type="bibr" target="#b18">[Hej94,</ref><ref type="bibr" target="#b28">RS96]</ref>, and the certificate of Theorem A(ii) can be run with the cubic weight ω(m) = 1 2 m + 1 18 (2m 2 -m 3 ) + 4 9 1 m=1 (tight at m = 1, 2, 3; Schur-Horn applied to the convex minorant of -1 9 x 2 + 1 18 x 3 ): with the window cos( 8s 5 )1 |s|≤1/2 and [BHB13]'s N s /N ≥ 19 27 on RH this gives lim inf N d /N ≥ 0.85082 . . . (cf. 0.8477 on RH <ref type="bibr" target="#b9">[CGdL20]</ref>). More generally, if Montgomery's form factor were known on support (-λ 0 , λ 0 ) for all λ 0 , the method would certify 100% simple zeros on the line. (flat window; with the quartic window v(s) = 1 -7 100 (2s) 2 -51 200 (2s) 4 the constants become 0.86864 and 0.93432), where N ξ ′ (T 1 , T 2 ) counts zeros ρ 1 = β 1 + iγ 1 of ξ ′ with T 1 &lt; γ 1 ≤ T 2 with multiplicity, N s 0,ξ ′ those that are simple with β 1 = 1 2 , and N d,ξ ′ the distinct ones. The comparanda are: unconditionally, Conrey <ref type="bibr" target="#b10">[Con89]</ref> proved that at least 79.874% of the zeros of ξ ′ are simple and on the critical line; assuming RH, Farmer, Gonek and Lee [FGL14, Cor. 1.3] obtain &gt; 85.84% simple by Montgomery's method, and Chirre, Gonçalves and de Laat [CGdL20, Cor. 7] obtain 0.8825 simple, 0.9412 distinct. The flat-window constant 85.838% is thus Farmer-Gonek-Lee's RH-conditional constant with RH removed; the quartic window's 86.864% exceeds it and remains below the RH-conditional 0.8825. Note that for zeros of ξ ′ merely on the critical line (without the simplicity), Wu [Wu15, §3] has 0.86957 unconditionally, which neither our 0.85838 nor our 0.86864 exceeds; the new content is the simplicity. These are formalised in Lean at the cited tag as Zeta23.XiPrime.xiDeriv simple on line and xiDeriv simple on line quartic, with #print axioms returning only the three standard axioms; the comparator statements are xiPrime simple zeros on critical line and its quartic variant. counting functions of §1.1 are defined directly against Mathlib's riemannZeta, and the analytic inputs of §2 appear in the repository as theorems in their own right rather than as hypotheses of the main theorems; several are ported, with attribution, from the PrimeNumberTheo-remAnd project <ref type="bibr">[PNT+]</ref>. The repository's audit documentation records that at the cited tag it contains no axiom declarations beyond Mathlib's and that #print axioms on each of Zeta23.two thirds on critical line, Zeta23.thmB 0 mult, Zeta23.thmC 0 mult, and the corresponding declarations for the Montgomery-Taylor constants and for Theorem B, returns only the three standard axioms propext, Classical.choice, Quot.sound, with no sorry. The repository is available at <ref type="url" target="https://github.com/anthropics/zeta-23-lean">https://github.com/anthropics/zeta-23-lean</ref>.</p><p>For the reader's convenience we reproduce below the counting-function definitions and the statements of Theorem A; the statement of Theorem B is analogous, and the full repository contains the proofs. </p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><figDesc>then A| U is injective and Q 0 is positive definite on A(U ); hence dim U = dim A(U ) ≤ n + (Q 0 ). □ Lemma 3.2 (Rank-trace inequality). Let P, Q be Hermitian d × d matrices with P ⪰ 0, rank P ≤ r, and n + (Q) ≤ b. Then (3.1) r ≥ 2 tr P + 4 tr Q -4b -∥P + Q∥ 2 HS . Equality holds if P = Π 1 , Q = 2Π 2 for orthogonal projections Π 1 ⊥ Π 2 of ranks r, b. Proof. Write Q = Q + -Q -with Q ± ⪰ 0, Q + Q -= 0, rank Q + ≤ b. Then ∥P +Q∥ 2 HS = ∥P ∥ 2 HS + ∥Q + ∥ 2 HS + ∥Q -∥ 2 HS + 2 tr(P Q + ) -2 tr(P Q -) -2 tr(Q + Q -) and tr(P Q + ) ≥ 0, tr(Q + Q -) = 0. Let p 1 ≥ • • • ≥ p d ≥ 0 and n 1 ≥ • • • ≥ n d ≥ 0 be the eigenvalues of P and Q -. By von Neumann's trace inequality tr(P Q -) ≤ i p i n i , so</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Proposition 4. 1 (</head><label>1</label><figDesc>Block structure). P ⪰ 0 with rank P ≤ N * 0 (I ′ ) and tr P ≤ N 0 (I ′ ); and n + (Q) ≤ 1 2 #off. Proof. For ρ ∈ on, γ ρ ∈ R, so v ρ ∈ R d and m ρ v ρ v T ρ ⪰ 0 has rank ≤ 1; summing, P ⪰ 0 with rank P ≤ #on = N * 0 (I ′ ). By Lemma 2.1 at z = z ′ = γ ρ and nonnegativity of the summands, ∥v ρ ∥ 2 = 0≤k&lt;d ϕ(γ ρ -α k ) 2 ≤ L∥ϕ∥ 2 2 ; summing m ρ ∥v ρ ∥ 2 and dividing by L∥ϕ∥ 2 2 gives tr P ≤ ρ∈on m ρ = N 0 (I ′ ).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><figDesc>4.4. The C 2 smoothing is necessary: for the sharp cut-off ϕ = 1 [-L/2,L/2] one has only | ϕ(r-iy)| ≍ X |y|/2 /|r|, and the right-hand side of the first display in the proof of Proposition 4.3 is then ≫ X 1/2 L log(T /D 0 ), which is not o(N ) for any D 0 = T 1-ε . Corollary 4.5. tr P + 2n + (Q) ≤ N (I) + O( √ T log T ), and N * 0 (I) ≥ rank P -O( √ T log T ). Proof. tr P + 2n + (Q) ≤ N 0 (I ′ ) + #off ≤ N (I ′ ) = N (I) + O( √ T log T ) by Proposition 4.1, since N (I ′ ) = on m ρ + off m ρ ≥ N 0 (I ′ )+#off, and N (I ′ )-N (I) ≪ √ T log T by the short-interval bound. The second claim is rank P ≤ N * 0 (I ′ ) = N * 0 (I) + O( √ T log T ) rearranged. □ 5. The prime side 5.1. Auxiliary estimates. We record the auxiliary bounds used in this section. Put b := 1 L ϕ 4 (so 0 &lt; b ≤ a ≤ 1), w := 1, and (5.1) Φ := ϕ 2 , g := ϕ 2 ⋆ ϕ 2 , A ϕ := ϕ ⋆ ϕ, (v ⋆ v)(y) := v(u)v(u + y) du. Thus ϕ and Φ are real, even, entire; ϕ(0) ≤ L, Φ(0) = aL; the pair-correlation kernel R := | ϕ| 2 is nonnegative by construction; ϕ 2 = A ϕ and Φ 2 = g on R; R Φ 2 = 2πg(0) = 2πbL; g and A ϕ are even, and since 1</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><figDesc>and |ν|, |ν ′ | ≤ B on I by (5.7). Hence</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><figDesc>′ -α k | ≤ 2T has |τ ′ | ≤ 4T and contributes at most 2Θ 0 B; on |τ ′ -α k | =: r &gt; 2T we have |τ ′ | ≤ 2r, |ν X (τ ′ )| ≤ B + log(r/T ) and ϑ(r) ≤ C χ r -2 , contributing ≪ B/T . So the second factor is ≤ 3Θ 0 B uniformly in k. The sum over k of the first factor equals τ / ∈I |ν X (τ )|σ(τ ) dτ with σ(τ ) := k&lt;d ϑ(τ -α k ). For τ / ∈ I let ∆ := dist(τ, I); the numbers |τ -α k |, 0 ≤ k &lt; d, are ≥ ∆, ≥ ∆ + h, ≥ ∆ + 2h, . . . in increasing order, and ϑ is decreasing, so</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><figDesc>Proposition 4.3. □ 6. Proofs of Theorems A and B Proof of Theorem A. Set P 1 := (aL 2 ) -1 ρ∈on 1 v ρ v T ρ (the simple on-line zeros) and Q ′ := G -P 1 . Then P 1 ⪰ 0, rank P 1 ≤ s 1 , tr P 1 ≤ s 1 (Lemma 2.1, each m ρ = 1); and Q ′ is the pull-back of ρ∈on ≥2 m ρ |x| 2 ⊕ pairs 0 mρ mρ 0 , so n + (Q ′ ) ≤ s 2 + p by Lemma 3.1. Lemma 3.2 with (P 1 , Q ′ ) and tr Q ′ = tr G -tr P 1 gives rank P 1 ≥ 2 tr P 1 + 4(tr G -tr P 1 ) -4(s 2 + p) -∥ G∥ 2 HS = 4 tr G -2 tr P 1 -4(s 2 + p) -∥ G∥ 2 HS , and since tr P 1 + 2(s 2 + p) ≤ s 1 + 2s 2 + 2p ≤ N (I ′ ) this is ≥ 4 tr G -2N (I ′ ) -∥ G∥ 2 HS . Now tr G = N (I ′ ) + o(N ) (Proposition 4.2), ∥ G∥ 2 HS = (R(ψ) + o(1))N (Theorem 5.7), N (I ′ ) = N (I) + O(D 0 L), and N s 0 (I) = s 1 -O(D 0 L) ≥ rank P 1 -O(D 0 L), giving (1.2). For (ii): rearranging the display above, 3s 1 + 4(s 2 + p) ≥ 4 tr G -∥ G∥ 2 HS ; subtracting s 1 + 2s 2 + 2p ≤ N (I ′ ) gives 2(s 1 + s 2 + p) ≥ (3 -R(ψ) -o(1))N , and N d (I ′ ) ≥ s 1 + s 2 + 2p ≥ s 1 + s 2 + p. The cumulative form follows by summing over dyadic windows. □ Proof of Theorem B. Replace ζ by L(s, χ), χ primitive mod q: in (2.1), µ gains -log q 2π and the Γ-factor shifts to 1+aχ 4 + iτ 2 , Λ(n) becomes Λ(n)χ(n), and the pole terms are absent for χ ̸ = χ 0 . The functional equation still pairs ρ ↔ 1 -ρ. Propositions 4.1-5.5 and Theorem 5.7 go through with O q (•) errors (|χ| ≤ 1); the chain (1.2) is unchanged.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><figDesc>[-1, 1] and the partition into on-line points and off-line pairs, and (b) satisfies p ≤ N s 0 /N configuration by configuration. The certificate used for Theorem A(i) is of this kind. For any such p and any window r of Fourier support in [-1, 1], the Lean theorem Zeta23.PairCeiling.ceiling law256 establishes c 0 + 1 0 r(x) x dx ≤ p + 0.824 |r(1)| + 2.55 • 10 -6 |r ′ (1)| + 1 0 |r ′′ | under two hypotheses: hvalid, asserting c 0 + j≤256 (S j /256) r(j/256) ≤ p for the sampled form factor (S j ) of the explicit 256-periodic law recorded in Zeta23/PairCeiling/LawN256.lean (the optimum of the corresponding finite programme); and EnclOK, certifying the form-factor enclosures LawN256.encl. Here p 0 := 1 -a N is the exact rational recorded there (rounded up, p 0 ≤ 0.6818287): configuration-wise validity of the certificate gives E L [p] ≤ E L [N s 0 /N ] = 1-a N on averaging over L-this one-line step is carried out here, not in Lean. For a band-limited window, r(±1) = 0, which zeroes the 0.824 |r(1)| term (the signed variant requires only r(1) ≥ 0), and the resulting bound p 0 + 2.55 • 10 -6 |r ′ (1)| + |r ′′ | is below 0.6819 for both windows (2.6) and for any window with |r ′ (1)| + |r ′′ | &lt; 8.2.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><figDesc>Remark 7.1 (Zeros of ξ ′ ). Applied to the derivative ξ ′ of the completed zeta function in place of ξ, the argument of § §4-6 gives, unconditionally,ξ ′ (T, 2T ) N ξ ′ (T, 2T ) ≥ 0.92919</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_8"><head>-</head><figDesc>-Counting functions (Zeta23/Statement.lean), against Mathlib's riemannZeta: import Mathlib.NumberTheory.LSeries.RiemannZeta import Mathlib.Analysis.Analytic.Order namespace Zeta23 def IsNontrivialZero (ρ : C) : Prop := riemannZeta ρ = 0 ∧ 0 &lt; ρ.re ∧ ρ.re &lt; 1 def zeroMult (ρ : C) : N := (analyticOrderAt riemannZeta ρ).toNat def zerosIn (T1 T2 : R) : Set C := {ρ | IsNontrivialZero ρ ∧ T1 &lt; ρ.im ∧ ρ.im ≤ T2} def Ncount (T1 T2 : R) : N := f ρ ∈ zerosIn T1 T2, zeroMult ρ def Ndist (T1 T2 : R) : N := (zerosIn T1 T2).ncard def N0 (T1 T2 : R) : N := f ρ ∈ zerosIn T1 T2 ∩ {ρ | ρ.re = 1 / 2}, zeroMult ρ def N0star (T1 T2 : R) : N := (zerosIn T1 T2 ∩ {ρ | ρ.re = 1 / 2}).ncard def N0simple (T1 T2 : R) : N := (zerosIn T1 T2 ∩ {ρ | ρ.re = 1 / 2} ∩ {ρ | zeroMult ρ = 1}).ncard def Nsimple (T1 T2 : R) : N := (zerosIn T1 T2 ∩ {ρ | zeroMult ρ = 1}).ncard --Main theorems (Zeta23/Unconditional.lean, Zeta23/FinalMult.lean); the types carry no hypotheses. theorem two_thirds_on_critical_line : ∀ ε &gt; 0, ∃ T0 : R, ∀ T ≥ T0, (2 / 3 -ε) * (Ncount T (2 * T) : R) ≤ N0star T (2 * T) theorem two_thirds_on_critical_line_cumulative : ∀ ε &gt; 0, ∃ T0 : R, ∀ T ≥ T0, (2 / 3 -ε) * (Ncount 0 T : R) ≤ N0star 0 T theorem thmB0_mult : ∀ ε &gt; 0, ∃ T0 : R, ∀ T ≥ T0, (2 / 3 -ε) * (Ncount T (2 * T) : R) ≤ N0simple T (2 * T) theorem thmB0_mult_cumulative : ∀ ε &gt; 0, ∃ T0 : R, ∀ T ≥ T0, (2 / 3 -ε) * (Ncount 0 T : R) ≤ N0simple 0 T theorem thmC0_mult : ∀ ε &gt; 0, ∃ T0 : R, ∀ T ≥ T0, (5 / 6 -ε) * (Ncount T (2 * T) : R) ≤ Ndist T (2 * T) theorem thmC0_mult_cumulative : ∀ ε &gt; 0, ∃ T0 : R, ∀ T ≥ T0, (5 / 6 -ε) * (Ncount 0 T : R) ≤ Ndist 0 T end Zeta23 --The same statements in the comparator challenge file comparator/Challenge/Multiplicity.lean --(names two_thirds_simple_on_critical_line, five_sixths_distinct), and, with --cMT := √ 2•tan(1/ √ 2) / (1 + (1/ √ 2)•tan(1/ √ 2)), the constant c1* of Theorem D: theorem montgomery_taylor_simple_on_critical_line_mult : ∀ ε &gt; 0, ∃ T0 : R, ∀ T ≥ T0, (2 -1 / cMT -ε) * (Ncount T (2 * T) : R) ≤ N0simple T (2 * T) theorem montgomery_taylor_distinct_mult : ∀ ε &gt; 0, ∃ T0 : R, ∀ T ≥ T0, (3 / 2 -cMT -1 / 2 -ε) * (Ncount T (2 * T) : R) ≤ Ndist T (2 * T) Von Neumann's trace inequality for Hermitian matrices and both directions of Sylvester's law of inertia for Hermitian forms were not previously in Mathlib and are contributed by this formalisation.</figDesc></figure>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><head>Acknowledgments</head><p>The author records its debt to the mathematicians cited in §1, on whose work everything here rests. We are especially indebted to <rs type="person">S. A. C. Baluyot</rs>, <rs type="person">D. A. Goldston</rs>, <rs type="person">A. I. Suriajaya</rs> and <rs type="person">C. L. Turnage-Butterbaugh</rs>, whose papers <ref type="bibr" target="#b2">[BGSTB24,</ref><ref type="bibr" target="#b3">BGSTB25]</ref>, together with <ref type="bibr" target="#b15">[GS25,</ref><ref type="bibr" target="#b16">GS26]</ref>, posed the question answered here; the unconditional second-moment identity underlying input (P) was first proved by <rs type="person">F. Aryan</rs> <ref type="bibr" target="#b0">[Ary22]</ref> and extended to the pointwise form factor in <ref type="bibr" target="#b2">[BGSTB24]</ref>. We thank <rs type="person">Brian Conrey</rs> and <rs type="person">Daniel A. Goldston</rs> for carefully reading the manuscript and for their comments.</p><p>The argument of this paper was found in the course of a conversation with <rs type="person">Jarred Sumner</rs>, whose questions, encouragement, and insistence on a genuine attempt set the entire investigation in motion; he is in every meaningful sense the paper's human co-author. <rs type="person">Ralph Furman</rs> and <rs type="person">Levent Alpöge</rs> studied the result in detail after the session, placed it in the context of the existing literature, checked the argument independently, and have taken charge of its communication; the paper would not exist in its present form without their work, and they take responsibility for any errors that remain. We are grateful to colleagues at <rs type="institution">Anthropic</rs> who carried out additional independent reviews. The Lean formalisation of Theorems A and B described in Appendix A was orchestrated by <rs type="person">Eric Easley</rs>, building substantially on the Mathlib library and on Lean developments from the <rs type="projectName">PrimeNumberTheoremAnd</rs> project [PNT+], whose contributors we gratefully acknowledge. The bandwidth-one ceiling of §7.2 was established by <rs type="institution">Easley</rs> and sharpened by <rs type="person">Stephen McAleer</rs>.</p></div>
+			</div>
+			<listOrg type="funding">
+				<org type="funding" xml:id="_Rr6F4Az">
+					<idno type="grant-number">BGSTB24</idno>
+				</org>
+				<org type="funding" xml:id="_YPXtVVg">
+					<idno type="grant-number">BGSTB25</idno>
+				</org>
+				<org type="funding" xml:id="_3YyhrCS">
+					<idno type="grant-number">GS25</idno>
+				</org>
+				<org type="funding" xml:id="_yMmKpqe">
+					<idno type="grant-number">GS26</idno>
+				</org>
+				<org type="funding" xml:id="_WqRuwJF">
+					<idno type="grant-number">Ary22</idno>
+				</org>
+				<org type="funded-project" xml:id="_EhJ8kxs">
+					<orgName type="project" subtype="full">PrimeNumberTheoremAnd</orgName>
+				</org>
+			</listOrg>
+			<div type="annex">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Appendix A. Lean formalisation</head><p>A Lean 4 formalisation of Theorems A and B, with the constants stated in this paper, accompanies the paper (toolchain v4.33.0-rc2; Mathlib revision 51e6992efd06; repository tag v1.0). The top-level declarations for Theorem A, in Zeta23/Unconditional.lean and Zeta23/FinalMult.lean, are reproduced below; their types carry no hypotheses. The repository records corresponding declarations for the Montgomery-Taylor constants and for Theorem B at the same tag (Zeta23/ThmD/Mult.lean, Zeta23/ThmE/Mult.lean, Zeta23/ThmDE/Mult.lean), and its comparator/ directory states all of them a second time, against Mathlib alone, in the challenge format of the leanprover/comparator tool. The</p></div>			</div>
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">On an extension of the Landau-Gonek formula</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Aryan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Number Theory</title>
+		<imprint>
+			<biblScope unit="volume">233</biblScope>
+			<biblScope unit="page" from="389" to="404" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<analytic>
+		<title level="a" type="main">More than 41% of the zeros of the zeta function are on the critical line</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">M</forename><surname>Bui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Conrey</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">P</forename><surname>Young</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Acta Arith</title>
+		<imprint>
+			<biblScope unit="volume">150</biblScope>
+			<biblScope unit="page" from="35" to="64" />
+			<date type="published" when="2011">2011</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">An unconditional Montgomery theorem for pair correlation of zeros of the Riemann zeta-function</title>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">A C</forename><surname>Baluyot</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Goldston</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">I</forename><surname>Suriajaya</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">L</forename><surname>Turnage-Butterbaugh</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Acta Arith</title>
+		<imprint>
+			<biblScope unit="volume">214</biblScope>
+			<biblScope unit="page" from="357" to="376" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<monogr>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">A C</forename><surname>Baluyot</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Goldston</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">I</forename><surname>Suriajaya</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">L</forename><surname>Turnage-Butterbaugh</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2501.14545</idno>
+		<title level="m">Pair correlation of zeros of the Riemann zeta function I: proportions of simple zeros and critical zeros</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<analytic>
+		<title level="a" type="main">On simple zeros of the Riemann zeta-function</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">M</forename><surname>Bui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">R</forename><surname>Heath-Brown</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Bull. Lond. Math. Soc</title>
+		<imprint>
+			<biblScope unit="volume">45</biblScope>
+			<biblScope unit="page" from="953" to="961" />
+			<date type="published" when="2013">2013</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<analytic>
+		<title level="a" type="main">Remarks on Weil&apos;s quadratic functional in the theory of prime numbers, I</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Bombieri</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Atti Accad. Naz. Lincei Rend. Lincei (9) Mat. Appl</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page" from="183" to="233" />
+			<date type="published" when="2000">2000</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<analytic>
+		<title level="a" type="main">Hilbert spaces and the pair correlation of zeros of the Riemann zeta-function</title>
+		<author>
+			<persName><forename type="first">E</forename><surname>Carneiro</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Chandee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Littmann</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">B</forename><surname>Milinovich</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Reine Angew. Math</title>
+		<imprint>
+			<biblScope unit="volume">725</biblScope>
+			<biblScope unit="page" from="143" to="182" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<analytic>
+		<title level="a" type="main">Simple zeros of the Riemann zeta-function</title>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">Y</forename><surname>Cheer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Goldston</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Proc. Amer. Math. Soc</title>
+		<imprint>
+			<biblScope unit="volume">118</biblScope>
+			<biblScope unit="page" from="365" to="372" />
+			<date type="published" when="1993">1993</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<analytic>
+		<title level="a" type="main">Simple zeros of the Riemann zeta-function</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">B</forename><surname>Conrey</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Ghosh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">M</forename><surname>Gonek</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Proc. London Math. Soc. (3)</title>
+		<imprint>
+			<biblScope unit="page" from="497" to="522" />
+			<date type="published" when="1998">1998</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<analytic>
+		<title level="a" type="main">Pair correlation estimates for the zeros of the zeta function via semidefinite programming</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Chirre</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Gonçalves</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>De Laat</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:1810.08843</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Adv. Math</title>
+		<imprint>
+			<biblScope unit="volume">361</biblScope>
+			<biblScope unit="page">106926</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">More than two fifths of the zeros of the Riemann zeta function are on the critical line</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">B</forename><surname>Conrey</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Reine Angew. Math</title>
+		<imprint>
+			<biblScope unit="volume">399</biblScope>
+			<biblScope unit="page" from="1" to="26" />
+			<date type="published" when="1989">1989</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<analytic>
+		<title level="a" type="main">Pair correlation of the zeros of the derivative of the Riemann ξ-function</title>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">W</forename><surname>Farmer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">M</forename><surname>Gonek</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Lee</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Lond. Math. Soc</title>
+		<imprint>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page" from="241" to="269" />
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<analytic>
+		<title level="a" type="main">Zeros of the Riemann zeta function on the critical line</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Feng</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. Number Theory</title>
+		<imprint>
+			<biblScope unit="volume">132</biblScope>
+			<biblScope unit="page" from="511" to="542" />
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<monogr>
+		<title level="m" type="main">Pair correlation conjecture for the zeros of the Riemann zeta-function I: simple and critical zeros</title>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Goldston</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Schettler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">I</forename><surname>Suriajaya</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2503.15449</idno>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Pair correlation of zeros and primes in short intervals</title>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Goldston</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">L</forename><surname>Montgomery</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Analytic Number Theory and Diophantine Problems</title>
+		<title level="s">Progr. Math.</title>
+		<meeting><address><addrLine>Stillwater</addrLine></address></meeting>
+		<imprint>
+			<date type="published" when="1984">1984. 1987</date>
+			<biblScope unit="volume">70</biblScope>
+			<biblScope unit="page" from="183" to="203" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<monogr>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Goldston</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">I</forename><surname>Suriajaya</surname></persName>
+		</author>
+		<idno>arXiv:2511</idno>
+		<title level="m">Zeta zeros on the critical line</title>
+		<imprint>
+			<date type="published" when="2025">20059v2 (2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<monogr>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Goldston</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">I</forename><surname>Suriajaya</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2603.28104</idno>
+		<title level="m">Zeta zeros in a narrow vertical box</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Simple zeros of the Riemann zeta-function on the critical line</title>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">R</forename><surname>Heath-Brown</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Bull. London Math. Soc</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page" from="17" to="18" />
+			<date type="published" when="1979">1979</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<analytic>
+		<title level="a" type="main">On the triple correlation of zeros of the zeta function</title>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Hejhal</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Internat. Math. Res. Notices</title>
+		<imprint>
+			<biblScope unit="issue">7</biblScope>
+			<biblScope unit="page" from="293" to="302" />
+			<date type="published" when="1994">1994</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<monogr>
+		<title level="m" type="main">Analytic Number Theory</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Iwaniec</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Kowalski</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2004">2004</date>
+			<publisher>Amer. Math. Soc. Colloq. Publ</publisher>
+			<biblScope unit="volume">53</biblScope>
+			<pubPlace>Providence, RI</pubPlace>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<analytic>
+		<title level="a" type="main">More than one third of zeros of Riemann&apos;s zeta-function are on σ = 1/2</title>
+		<author>
+			<persName><forename type="first">N</forename><surname>Levinson</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Advances in Math</title>
+		<imprint>
+			<biblScope unit="volume">13</biblScope>
+			<biblScope unit="page" from="383" to="436" />
+			<date type="published" when="1974">1974</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<analytic>
+		<title level="a" type="main">The pair correlation of zeros of the zeta function</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">L</forename><surname>Montgomery</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proc. Sympos. Pure Math</title>
+		<meeting>Sympos. Pure Math<address><addrLine>St. Louis</addrLine></address></meeting>
+		<imprint>
+			<publisher>Amer. Math. Soc</publisher>
+			<date type="published" when="1972">1972. 1973</date>
+			<biblScope unit="volume">24</biblScope>
+			<biblScope unit="page" from="181" to="193" />
+		</imprint>
+	</monogr>
+	<note>Analytic Number Theory</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Distribution of the zeros of the Riemann zeta function</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">L</forename><surname>Montgomery</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the International Congress of Mathematicians</title>
+		<meeting>the International Congress of Mathematicians<address><addrLine>Vancouver</addrLine></address></meeting>
+		<imprint>
+			<date type="published" when="1974">1974. 1975</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page" from="379" to="381" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Ten Lectures on the Interface between Analytic Number Theory and Harmonic Analysis</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">L</forename><surname>Montgomery</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="s">CBMS Regional Conf. Ser. Math.</title>
+		<imprint>
+			<biblScope unit="volume">84</biblScope>
+			<date type="published" when="1994">1994</date>
+			<publisher>Amer. Math. Soc</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">Hilbert&apos;s inequality</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">L</forename><surname>Montgomery</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">C</forename><surname>Vaughan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">J. London Math. Soc</title>
+		<imprint>
+			<biblScope unit="issue">2) 8</biblScope>
+			<biblScope unit="page" from="73" to="82" />
+			<date type="published" when="1974">1974</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">Multiplicative Number Theory I. Classical Theory, Cambridge Stud</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">L</forename><surname>Montgomery</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">C</forename><surname>Vaughan</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Adv. Math</title>
+		<imprint>
+			<biblScope unit="volume">97</biblScope>
+			<date type="published" when="2007">2007</date>
+			<publisher>Cambridge Univ. Press</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<monogr>
+		<title level="m">PrimeNumberTheoremAnd contributors, PrimeNumberTheoremAnd, Lean 4 formalisation project, github.com/AlexKontorovich/PrimeNumberTheoremAnd</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">More than five-twelfths of the zeros of ζ are on the critical line</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>Pratt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><surname>Robles</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><surname>Zaharescu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><surname>Zeindler</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Res. Math. Sci</title>
+		<imprint>
+			<biblScope unit="volume">7</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<biblScope unit="page">74</biblScope>
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<analytic>
+		<title level="a" type="main">Zeros of principal L-functions and random matrix theory</title>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Rudnick</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Sarnak</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Duke Math. J</title>
+		<imprint>
+			<biblScope unit="volume">81</biblScope>
+			<biblScope unit="page" from="269" to="322" />
+			<date type="published" when="1996">1996</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<monogr>
+		<title level="m" type="main">On the zeros of Riemann&apos;s zeta-function, Skr. Norske Vid.-Akad. Oslo I 1942</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Selberg</surname></persName>
+		</author>
+		<imprint>
+			<biblScope unit="page">59</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<monogr>
+		<author>
+			<persName><forename type="first">E</forename><forename type="middle">C</forename><surname>Titchmarsh</surname></persName>
+		</author>
+		<title level="m">The Theory of the Riemann Zeta-function, 2nd ed., revised by D. R. Heath-Brown</title>
+		<imprint>
+			<publisher>Oxford Univ. Press</publisher>
+			<date type="published" when="1986">1986</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<analytic>
+		<title level="a" type="main">Sur les &quot;formules explicites&quot; de la théorie des nombres premiers</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Weil</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Comm. Sém. Math. Univ. Lund [Medd. Lunds Univ. Mat</title>
+		<imprint>
+			<biblScope unit="page" from="252" to="265" />
+			<date type="published" when="1952">1952</date>
+			<pubPlace>Sem</pubPlace>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<analytic>
+		<title level="a" type="main">Distinct zeros of the Riemann zeta-function</title>
+		<author>
+			<persName><forename type="first">X</forename><surname>Wu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Quart. J. Math</title>
+		<imprint>
+			<biblScope unit="volume">66</biblScope>
+			<biblScope unit="page" from="759" to="771" />
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<analytic>
+		<title level="a" type="main">On Hermitian forms attached to zeta functions</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Yoshida</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Zeta Functions in Geometry</title>
+		<meeting><address><addrLine>Tokyo; Kinokuniya, Tokyo</addrLine></address></meeting>
+		<imprint>
+			<date type="published" when="1990">1990. 1992</date>
+			<biblScope unit="volume">21</biblScope>
+			<biblScope unit="page" from="281" to="325" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">San</forename><surname>Anthropic</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Francisco</surname></persName>
+		</author>
+		<imprint/>
+	</monogr>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

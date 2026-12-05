@@ -1,0 +1,57 @@
+Reinhart et al. (2025) grammatical markers: d for Anthropic against each corpus (positive = Anthropic more)
+  feature   SPR | MICUSP | Papers | DeepMind | Anthropic 2024-25
+  [PRESP]   +0.19 | +0.88 | +0.08 | -1.22 | +0.19
+  NOMZ      -0.18 | -0.67 | -0.59 | -0.46 | -0.78
+  PHC       -1.08 | -1.11 | +0.05 | -1.23 | -0.34
+  [PASS]    -0.76 | -1.44 | -0.68 | +0.53 | -0.07
+  [BYPA]    -0.39 | -0.79 | -0.24 | -0.05 | +0.08
+  [WZPRES]  -0.15 | -0.06 | -0.08 | -0.38 | -0.51
+
+Anthropic 25-26: 110 texts, 380,938 words | distinctive "LLM words" 66 per million (in 20% of texts) | broader list 491 per million | em dashes 0.00 per 1,000 words
+   top: notably 89, robust 89, additionally 55, crucial 45, comprehensive 34, leverage 32, crucially 29, transformative 29
+
+Anthropic 24-25: 55 texts, 128,250 words | distinctive "LLM words" 109 per million (in 16% of texts) | broader list 1263 per million | em dashes 0.00 per 1,000 words
+   top: comprehensive 179, robustness 172, crucial 125, robust 109, leverage 101, additionally 94, notably 86, enhance 70
+
+DeepMind: 48 texts, 44,114 words | distinctive "LLM words" 431 per million (in 27% of texts) | broader list 1655 per million | em dashes 0.00 per 1,000 words
+   top: robust 249, crucially 204, crucial 181, leveraging 159, comprehensive 159, additionally 136, transformative 113, enhance 91
+
+Papers: 20 texts, 192,571 words | distinctive "LLM words" 47 per million (in 25% of texts) | broader list 1116 per million | em dashes 0.00 per 1,000 words
+   top: robustness 234, notably 234, additionally 156, robust 140, comprehensive 78, crucially 52, leverage 52, crucial 36
+
+SPR: 2943 texts, 1,865,056 words | distinctive "LLM words" 149 per million (in 8% of texts) | broader list 834 per million | em dashes 0.12 per 1,000 words
+   top: crucial 132, comprehensive 132, enhance 80, enhanced 80, robust 75, landscape 74, additionally 70, notably 30
+
+MICUSP: 153 texts, 385,880 words | distinctive "LLM words" 86 per million (in 14% of texts) | broader list 788 per million | em dashes 0.73 per 1,000 words
+   top: additionally 187, landscape 163, enhance 101, crucial 96, enhancing 44, comprehensive 41, enhanced 41, foster 31
+
+Articles that mention Claude helping to write, draft or edit them:
+  [Anthropic 25-26] 2026-10-16 ai-expectations-gap.txt: Favaro and Clark (2026) report that more than 80% of the code merged into Anthropic's codebase is now written by Claude, but building a frontier model also involves research direction, experiment design and evaluation, a
+  [Anthropic 25-26] 2026-03-06 exploit.txt: This blog post will deep dive into how Claude wrote an exploit for CVE-2026-2796 (now patched)
+  [Anthropic 25-26] 2026-11-06 components-of-agent-memory.txt: For example, after seven Poke Balls in a row failed to catch a Magikarp (one of the easiest Pokemon to catch), Claude wrote, "If 3+ balls fail in a row, VARY the timing (insert extra 'wait' presses between menu steps) - 
+distinctive list: per 1,000 words 0.099 -> 0.081; d -0.07 [-0.39, +0.27]; top 5 articles hold 47% of the 2025-26 rate
+broad list: per 1,000 words 1.431 -> 0.590; d -0.64 [-0.91, -0.37]; top 5 articles hold 25% of the 2025-26 rate
+
+2025-26 articles with distinctive words:
+  2026-04-07 mythos-preview.txt                           underscores, seamlessly
+  2026-09-10 intelligence-targeting-conventional-weapons- realms, underscore
+  2026-01-09 demystifying-evals-for-ai-agents.txt         showcases, showcases
+  2026-01-15 anthropic-economic-index-january-2026-report underscores
+  2026-03-24 economic-index-march-2026-report.txt         underscoring
+  2026-09-30 what-work-can-robots-do.txt                  showcase
+  2025-12-01 smart-contracts.txt                          underscores
+  2026-01-16 cyber-toolkits-update.txt                    underscores
+  2026-05-22 exploit-evals.txt                            showcasing
+  2026-06-03 attack-navigator.txt                         underscores
+  2026-06-18 project-fetch-phase-two.txt                  underscoring
+  2026-07-24 project-pilot.txt                            underscoring
+  2026-08-13 multiagent-systems.txt                       pivotal
+  2026-09-29 glm-5-3-and-the-spread-of-advanced-cyber-cap underscores
+  2026-11-06 project-eve-claude-plays-mmorpgs.txt         intricate
+  2026-09-29 your-thoughts-on-ai.txt                      pivotal
+  2026-04-29 Evaluating-Claude-For-Bioinformatics-With-Bi showcase
+  2026-06-05 making-claude-a-chemist.txt                  noteworthy
+  2026-09-25 yes-claude-can-do-nine-loops.txt             noteworthy
+  2026-10-08 the-missing-map-of-the-sky.txt               meticulous
+  2026-10-20 claude-scorpion-toxin-binder-design.txt      showcase
+  2026-10-13 redesigning-source-control.txt               invaluable

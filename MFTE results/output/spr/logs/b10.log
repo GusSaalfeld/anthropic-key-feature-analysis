@@ -1,0 +1,669 @@
+/home/saalf/mfte_run/spr_batches/b10/937134.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/937101.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/938933.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/939166.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/935857.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/936730.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/936967.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/938129.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/937866.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/938387.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/939025.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/939424.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/939311.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/937304.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/936862.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/938281.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/936025.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/938490.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/935991.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/936461.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/938052.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/938547.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/938898.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/936626.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+/home/saalf/mfte_run/spr_batches/b10/937088.txt already exists. It will not be re-tagged. Please delete all previously tagged files and restart the program to change this behaviour.
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 1 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/935971.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936429.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937696.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937744.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938133.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937234.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939188.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938227.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938309.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937940.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 2 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938258.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938215.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939187.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936989.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936841.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937420.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938865.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937376.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936251.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938544.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 3 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939161.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939431.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939466.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938837.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936919.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936981.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/935783.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936445.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937074.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/935871.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 4 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938228.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937566.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936441.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938712.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936278.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939117.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937465.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939636.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936808.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936622.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 5 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938235.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938209.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939177.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936425.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936494.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936836.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939666.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939330.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937246.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937000.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 6 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938614.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938729.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/935923.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937604.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936599.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937546.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936086.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937574.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938706.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938520.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 7 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939554.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/935782.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938046.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936683.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939642.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937045.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937569.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938926.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938186.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937093.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 8 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938340.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937787.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/935990.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938165.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938134.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939281.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936819.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936649.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939623.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937708.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 9 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938774.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937630.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936944.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938533.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/935921.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939341.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938488.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937059.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936386.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938760.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 10 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937170.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937010.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936827.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937520.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937212.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939179.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939121.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936483.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936061.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936300.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 11 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/935982.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939396.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936934.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938015.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937845.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936939.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938356.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937894.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936941.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939519.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 12 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938542.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938771.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938977.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936926.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/936807.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938501.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937154.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939692.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937544.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939655.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 13 of 13
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939508.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/939190.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/935980.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/938125.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_batches/b10/937695.txt
+Time spent on tagging process (micro seconds): 281849380.669
+  0%|          | 0/150 [00:00<?, ?it/s]100%|██████████| 150/150 [00:00<00:00, 1978445.28it/s]
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936683.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935921.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937894.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937246.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937212.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936981.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936622.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938614.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938046.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937604.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937544.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937574.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939117.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936445.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938356.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937696.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939508.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937088.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936441.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939311.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937420.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938501.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937000.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939431.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938898.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938544.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939466.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936827.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938052.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936807.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935982.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937134.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938760.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938542.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936461.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936941.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937940.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939655.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938340.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936934.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937154.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939341.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938134.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939177.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937010.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938227.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936025.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936626.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936061.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936599.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938215.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938281.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937376.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938125.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938490.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936086.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935923.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938165.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937234.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936300.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936836.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939187.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939025.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936967.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938387.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939281.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935980.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938488.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938520.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937059.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939161.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939179.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939554.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938774.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939692.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936939.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937093.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936919.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938186.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936494.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937170.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936819.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937101.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939121.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937866.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937566.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939636.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938133.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938712.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939666.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939396.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938209.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937520.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937695.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938015.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936251.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936841.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939330.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937074.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935971.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938729.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936944.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938837.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935990.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938309.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937630.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938129.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939166.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939519.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936649.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936862.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936730.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938865.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938771.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936989.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938926.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939190.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938533.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938706.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937045.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936429.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936808.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937845.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935857.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939188.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937744.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939623.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938547.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935782.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935871.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936483.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937546.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936386.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935991.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937465.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939642.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936425.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938258.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938933.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937787.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938228.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936278.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936926.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937569.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937304.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939424.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938235.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937708.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938977.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935783.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936683.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935921.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937894.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937246.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937212.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936981.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936622.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938614.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938046.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937604.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935982.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937134.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938760.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938542.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936461.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936941.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937940.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939655.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938340.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936934.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939161.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939179.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939554.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938774.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939692.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936939.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937093.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936919.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938186.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936494.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936862.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936730.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938865.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938771.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936989.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938926.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939190.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938533.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938706.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937045.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937154.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939341.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938134.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939177.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937010.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938227.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936025.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936626.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936061.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936599.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937544.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937574.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939117.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936445.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938356.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937696.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939508.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937088.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936441.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939311.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936429.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936808.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937845.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935857.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939188.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937744.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939623.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938547.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935782.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935871.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937170.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936819.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937101.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939121.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937866.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937566.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939636.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938133.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938712.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939666.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938215.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938281.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937376.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938125.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938490.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936086.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935923.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938165.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937234.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936300.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936483.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937546.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936386.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935991.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937465.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939642.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936425.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938258.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938933.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937787.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939396.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938209.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937520.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937695.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938015.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936251.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936841.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939330.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937074.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935971.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937420.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938501.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937000.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939431.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938898.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938544.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939466.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936827.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938052.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936807.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936836.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939187.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939025.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936967.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938387.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939281.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935980.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938488.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938520.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937059.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938228.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936278.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936926.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937569.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937304.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939424.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938235.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937708.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938977.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935783.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938729.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936944.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938837.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/935990.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938309.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/937630.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/938129.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939166.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/939519.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_batches/b10_MFTE/POS_Tagged/936649.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937134.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937101.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938933.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939166.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935857.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936730.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936967.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938129.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937866.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938387.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939025.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939424.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939311.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937304.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936862.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938281.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936025.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938490.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935991.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936461.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938052.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938547.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938898.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936626.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937088.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935971.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936429.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937696.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937744.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938133.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937234.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939188.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938227.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938309.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937940.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938258.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938215.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939187.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936989.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936841.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937420.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938865.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937376.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936251.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938544.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939161.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939431.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939466.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938837.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936919.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936981.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935783.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936445.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937074.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935871.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938228.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937566.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936441.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938712.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936278.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939117.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937465.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939636.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936808.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936622.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938235.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938209.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939177.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936425.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936494.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936836.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939666.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939330.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937246.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937000.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938614.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938729.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935923.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937604.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936599.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937546.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936086.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937574.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938706.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938520.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939554.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935782.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938046.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936683.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939642.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937045.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937569.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938926.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938186.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937093.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938340.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937787.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935990.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938165.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938134.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939281.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936819.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936649.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939623.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937708.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938774.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937630.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936944.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938533.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935921.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939341.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938488.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937059.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936386.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938760.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937170.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937010.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936827.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937520.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937212.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939179.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939121.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936483.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936061.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936300.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935982.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939396.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936934.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938015.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937845.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936939.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938356.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937894.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936941.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939519.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938542.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938771.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938977.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936926.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/936807.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938501.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937154.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939692.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937544.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939655.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939508.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/939190.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/935980.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/938125.txt
+Tag counting file: /home/saalf/mfte_run/spr_batches/b10_MFTE/MFTE_Tagged/937695.txt
+writing statistics...
+finished!

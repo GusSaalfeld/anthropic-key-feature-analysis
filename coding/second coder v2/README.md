@@ -1,0 +1,52 @@
+# Second coding, version 2: short codebooks (draft, 2026-12-03)
+
+The same items as `coding/second coder/`, in the same order, with short codebooks: only the codes the paper
+reports, plus X (not this feature) and ? (unsure). Version 1 stays as it was until the author adopts this one.
+Don't open the other coding folders while coding: they hold Claude's codes.
+
+| Sheet | Rows | Codebook | Codes |
+|---|---|---|---|
+| will_coding_sheet.csv | 150 | will_codebook.md | S D R X ? |
+| we_coding_sheet.csv | 150 | we_codebook.md | F N Q X ? |
+| imperatives_coding_sheet.csv | 100 | imperatives_codebook.md | T P C Q X ? |
+| links_coding_sheet.csv | 100 | links_codebook.md | S X D P O ? |
+| communication verbs coding sheet.csv | 100 | communication verbs codebook.md | A B M O X ? |
+
+The tagger accuracy sheet is unchanged: code it in `coding/second coder/`.
+
+## Scope and rows (2026-12-03, the author's decision; this is an exploratory analysis)
+
+Second coding covers three sheets, **50 rows each**, in the order the sheet gives (the order is random):
+- will: rows **75-124** (rows 1-74 were the pilot, below), against Claude's codes under will codebook 2.1
+  (`coding/will_we/codes_claude_will_v2_1.txt`, made before the author coded these rows);
+- we: rows 1-50;
+- communication verbs: rows 1-50.
+
+Imperatives and links are set aside (kept in case the analysis becomes an academic paper); their claims are reported
+as coded by Claude only. Agreement is reported with kappa's 95% interval; there is no extension rule. With 50 rows
+the interval is wide (about +/-0.14), enough to show a large disagreement, not to establish reliability precisely.
+This replaces the 75-row rule (also fixed before the rows concerned were coded).
+
+**will sheet, 2026-12-03 (after the first result):** rows 1-74 are a pilot (kappa 0.46 [0.28, 0.62]). The codebook is
+revised on the boundaries the pilot exposed; rows 75-150 are then coded by both coders under the revised codebook, and
+the agreement reported is over those rows, with the pilot reported beside it.
+`will_pilot_reconciled.csv` holds the author's pilot codes after seeing the disagreements (17 changed; a
+reconciliation record, not an agreement measure). The committed pilot codes are in `will_coding_sheet.csv`, rows 1-74.
+
+How:
+1. Code each row with its codebook's letter. Use ? (with a note) rather than guessing or leaving a row empty.
+2. Then run, from the corpus root:  `Rscript "coding/second coder v2/second_coder_agreement_v2.R"`
+   It maps Claude's version 1 codes to the short codes (every short code is a merge of version 1 codes, so Claude
+   does not recode) and writes `second_coder_agreement_v2.txt`. Add `--test` to see it work first.
+
+Changes from version 1:
+- will: P, I, H -> S (stance expressing forecasts, plans and suppositions); D, R, X unchanged; the S vs D test is now a "not real yet" question with fit-in checks (it was a tense swap).
+- we: A, O -> F (first-hand); N, Q, X unchanged.
+- communication verbs: C, D -> M (model talk); E, F, H -> O (other use); G -> X; A, B unchanged.
+- imperatives, links: codes unchanged; rules shortened (links: the mid-coding amendments merged into four rules).
+- every codebook: ? added; every sheet has a notes column.
+- the will/we sheet is split into a will sheet and a we sheet (one codebook per sheet; same rows, same order within each).
+
+`make_sheets_v2.R` made the sheets from version 1 (it refuses to overwrite a sheet with codes in it).
+`coding_intervals.R` needs no change: it already reports the merged groups (P+I+H, A+O, T+P+C, C+D).
+The sheets quoting press releases are withheld from the public copy (`make_public_copy.py`).

@@ -1,0 +1,29 @@
+Codebook: prediction modals (will) and first-person pronouns (we)
+==================================================================
+Code the highlighted [[token]] in each line. One code per line. Code the use in context, not the word.
+
+WILL (MAT's prediction modals: will, would, shall, 'll, 'd)
+  P  authorial prediction: the writer forecasts the world, the field or a result
+       "AI will transform how science is done"; "we expect this gap will narrow"
+  I  intention or commitment of the writer or organisation (volition, plans)
+       "we will release the dataset"; "we'll continue to study this"
+  H  hypothetical or counterfactual reasoning by the writer (mostly would)
+       "this would mean that..."; "a model that did this would be hard to detect"
+  D  description of what a system, model, tool, person or process does or did (habitual, conditional, generic
+     behaviour; past-in-future narration; research questions reported as "we tested whether X would...")
+       "the model will refuse such requests"; "Bloom will then generate scenarios"; "a claim that would become famous"
+  R  reported or quoted: someone else's words, a prompt, a transcript, a quoted model output
+  X  not a prediction modal (tagging error)
+  Reading for the paper: P + I + H = the writer's stance (theme 6); D = description; R, X = neither.
+  A contracted 'd meaning had (we'd secured) is X.
+
+WE (MAT's first-person pronouns: I, me, my, we, us, our, ours ...)
+  A  the authors or research team (exclusive): "we trained a classifier"; "in our experiments"
+  O  the organisation: Anthropic ("our mission"; "our models"; "at Anthropic, we believe"), or for a press
+     release the issuing institution in its own, unquoted voice ("Our hospital is following...")
+  N  inclusive: writer and reader, or people/society in general: "as we saw above"; "we as a society"
+  Q  quoted: someone else's or a model's "I/we" (quotations, prompts, transcripts). Code Q when quotation marks
+     or a reporting verb (said, says) show reported speech; otherwise code the referent.
+  X  not first person (e.g. US, the country)
+  Reading for the paper: A + O = first-hand reporting by the organisation (theme 1); N = involvement of the
+  reader (theme 2); Q, X = neither.

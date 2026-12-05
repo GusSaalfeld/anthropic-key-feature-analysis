@@ -1,0 +1,9 @@
+deepmind: 48 texts, 43828 words
+papers: 20 texts, 194728 words
+anthropic: 110 texts, 381670 words
+anthropic_2024_25: 55 texts, 128044 words
+micusp: 153 texts, 389803 words
+spr: 2943 texts, 1858192 words
+deepmind: MFTE exit 0, 2 min 48 s, 48 tagged files
+/mnt/c/Users/Saalf/Documents/Anthropic corpus/proposals/mfte/run_all.sh: line 29:  3904 Killed                     "$ENV/bin/mfte" --path "$RUN/$name/" --parallel_md_tagging True > "$RUN/$name.log" 2>&1
+papers: MFTE exit 137, 12 min 38 s, 0 tagged files

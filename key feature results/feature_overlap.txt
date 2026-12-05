@@ -1,0 +1,26 @@
+Feature overlap and ranking (feature_overlap.R).
+
+1. EVERY TAGGER FEATURE RANKED BY |d| (top 25; * robust, ~ key, blank not key; full list: feature_ranking.csv)
+   vs SPR: 1 FPP1 +1.79*; 2 PIN -1.29*; 3 nn_all_st -1.26*; 4 RB +1.20*; 5 NN -1.20*; 6 PIT +1.13~; 7 ANDC +1.11*; 8 PHC -1.08*; 9 AWL -1.04*; 10 [CONT] +0.99~; 11 JJ -0.86*; 12 nn_proper -0.86*; 13 [PUBV] -0.84*; 14 [PASS]+[BYPA] -0.82*; 15 all_def_art -0.82~; 16 PRMD +0.80*; 17 [PROD] +0.80~; 18 PLACE +0.79*; 19 [PASS] -0.76*; 20 [STPR] +0.67~; 21 INPR +0.66~; 22 [SUAV] +0.65~; 23 XX0 +0.63~; 24 nn_common -0.62~; 25 [WZPAST] -0.59~
+   vs MICUSP: 1 [CONT] +1.66*; 2 [PASS]+[BYPA] -1.52*; 3 FPP1 +1.48*; 4 [PASS] -1.44*; 5 RB +1.28*; 6 all_def_art -1.23*; 7 PHC -1.11*; 8 PIN -1.04~; 9 [WHCL] +0.99*; 10 PIT +0.94~; 11 [THATD] +0.90~; 12 [PRESP] +0.88*; 13 nn_place -0.87*; 14 EMPH +0.87~; 15 [STPR] +0.84~; 16 NEMD -0.81*; 17 [BYPA] -0.79~; 18 [PUBV] +0.78*; 19 ANDC +0.77~; 20 vb_comm +0.74~; 21 [PROD] +0.73~; 22 TTR +0.71~; 23 [PRIV] +0.71~; 24 PLACE +0.69~; 25 EX -0.68~
+
+2. OVERLAP AMONG THE 34 THEME FEATURES KEY AGAINST EITHER REFERENCE (Spearman rho across the 110 articles)
+   median |rho| 0.13; pairs with |rho| >= 0.7 (largely the same measurement): 1
+     all passives (5) ~ agentless passives (5): rho +0.98
+   Clusters of co-occurring features (average linkage, members correlate at rho >= 0.4 on average); theme in brackets:
+     nominalisations (3), word length (4)
+     proper nouns (1), all nouns (3), prepositions (3)
+     all passives (5), agentless passives (5)
+     contractions (2), prediction modals (6)
+     omitted that (2), private verbs (2)
+     adverbs (2), pronoun it (2), negation (6)
+     stranded prepositions (2), existential there (7)
+     on their own: first-person pronouns (1), public verbs (1), clausal and (2), pro-verb do (2), indefinite pronouns (2), wh-clauses (2), demonstrative pronouns (2), attributive adjectives (3), phrasal coordination (3), lexical diversity (TTR) (4), definite article the (5), by-passives (5), suasive verbs (6), present tense (6), necessity modals (6), be as main verb (6), linking adverbials (7), concessive subordinators (7)
+   Themes spread over clusters (1 = the theme's features co-occur): theme 1: 3, theme 2: 9, theme 3: 4, theme 4: 2, theme 5: 3, theme 6: 6, theme 7: 3
+
+3. THE SAME, POOLED OVER ANTHROPIC, PRESS RELEASES AND STUDENT REPORTS (3,206 texts; register differences included)
+   median |rho| 0.10; pairs with |rho| >= 0.7: 1
+     all passives (5) ~ agentless passives (5): rho +0.96
+
+Reading: features in one cluster are one piece of evidence, not several; a theme whose features fall into different
+clusters groups them by interpretation rather than by co-occurrence.

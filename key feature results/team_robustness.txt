@@ -1,0 +1,117 @@
+Team robustness (team_robustness.R; d with effectsize; values unrounded, printed to 2 decimals).
+Leave one team out: d without each of the 7 research teams. Team jackknife: d +/- t(0.975, 6) x SE.
+"*" = the jackknife interval is wholly beyond 0.5.
+
+Anthropic vs SPR: 32 key features; 27 stay key without every single team; 14 have a team-jackknife interval wholly beyond 0.5
+  FPP1             d +1.79  one team out +1.71 .. +1.93  jackknife [+1.35, +2.23] *  holds
+  PIN              d -1.29  one team out -1.17 .. -1.61  jackknife [-2.08, -0.50] *  holds
+  nn_all_st        d -1.26  one team out -1.20 .. -1.55  jackknife [-1.96, -0.56] *  holds
+  RB               d +1.20  one team out +1.14 .. +1.35  jackknife [+0.73, +1.68] *  holds
+  NN               d -1.20  one team out -1.10 .. -1.49  jackknife [-1.93, -0.46]    holds
+  PIT              d +1.13  one team out +1.02 .. +1.37  jackknife [+0.48, +1.78]    holds
+  ANDC             d +1.11  one team out +1.03 .. +1.18  jackknife [+0.81, +1.41] *  holds
+  PHC              d -1.08  one team out -1.04 .. -1.15  jackknife [-1.29, -0.87] *  holds
+  AWL              d -1.04  one team out -0.99 .. -1.12  jackknife [-1.27, -0.82] *  holds
+  [CONT]           d +0.99  one team out +0.87 .. +1.14  jackknife [+0.48, +1.51]    holds
+  JJ               d -0.86  one team out -0.82 .. -0.90  jackknife [-1.02, -0.71] *  holds
+  nn_proper        d -0.86  one team out -0.79 .. -1.00  jackknife [-1.24, -0.48]    holds
+  [PUBV]           d -0.84  one team out -0.80 .. -0.86  jackknife [-0.97, -0.71] *  holds
+  [PASS]+[BYPA]    d -0.82  one team out -0.78 .. -0.85  jackknife [-0.96, -0.68] *  holds
+  all_def_art      d -0.82  one team out -0.73 .. -0.90  jackknife [-1.20, -0.43]    holds
+  PRMD             d +0.80  one team out +0.76 .. +0.84  jackknife [+0.65, +0.96] *  holds
+  [PROD]           d +0.80  one team out +0.76 .. +0.86  jackknife [+0.58, +1.02] *  holds
+  PLACE            d +0.79  one team out +0.73 .. +0.85  jackknife [+0.59, +0.98] *  holds
+  [PASS]           d -0.76  one team out -0.72 .. -0.79  jackknife [-0.89, -0.62] *  holds
+  [STPR]           d +0.67  one team out +0.60 .. +0.76  jackknife [+0.40, +0.95]    holds
+  INPR             d +0.66  one team out +0.55 .. +0.74  jackknife [+0.34, +0.98]    holds
+  [SUAV]           d +0.65  one team out +0.59 .. +0.72  jackknife [+0.40, +0.89]    holds
+  XX0              d +0.63  one team out +0.56 .. +0.79  jackknife [+0.20, +1.07]    holds
+  nn_common        d -0.62  one team out -0.56 .. -0.77  jackknife [-1.02, -0.21]    holds
+  [WZPAST]         d -0.59  one team out -0.54 .. -0.67  jackknife [-0.81, -0.37]    holds
+  POMD+NEMD+PRMD   d +0.57  one team out +0.53 .. +0.68  jackknife [+0.31, +0.84]    holds
+  THVC             d -0.57  one team out -0.51 .. -0.62  jackknife [-0.79, -0.35]    holds
+  TTR              d +0.57  one team out +0.43 .. +0.72  jackknife [+0.03, +1.10]    falls below 0.5 without engineering, science
+  EMPH             d +0.56  one team out +0.42 .. +0.69  jackknife [+0.09, +1.04]    falls below 0.5 without economics
+  VPRT             d +0.55  one team out +0.43 .. +0.64  jackknife [+0.14, +0.96]    falls below 0.5 without economics, interpretability
+  TOBJ             d +0.54  one team out +0.50 .. +0.61  jackknife [+0.30, +0.78]    falls below 0.5 without frontier red team
+  TO               d +0.51  one team out +0.45 .. +0.74  jackknife [-0.06, +1.08]    falls below 0.5 without alignment, engineering, frontier red team, interpretability, science, societal impacts
+
+Anthropic vs MICUSP: 37 key features; 32 stay key without every single team; 14 have a team-jackknife interval wholly beyond 0.5
+  [CONT]           d +1.66  one team out +1.50 .. +1.84  jackknife [+1.05, +2.26] *  holds
+  [PASS]+[BYPA]    d -1.52  one team out -1.49 .. -1.55  jackknife [-1.65, -1.39] *  holds
+  FPP1             d +1.48  one team out +1.41 .. +1.59  jackknife [+1.13, +1.84] *  holds
+  [PASS]           d -1.44  one team out -1.41 .. -1.47  jackknife [-1.56, -1.31] *  holds
+  RB               d +1.28  one team out +1.21 .. +1.45  jackknife [+0.73, +1.82] *  holds
+  all_def_art      d -1.23  one team out -1.15 .. -1.31  jackknife [-1.58, -0.88] *  holds
+  PHC              d -1.11  one team out -1.06 .. -1.20  jackknife [-1.37, -0.84] *  holds
+  PIN              d -1.04  one team out -0.89 .. -1.40  jackknife [-1.93, -0.15]    holds
+  [WHCL]           d +0.99  one team out +0.89 .. +1.10  jackknife [+0.56, +1.41] *  holds
+  PIT              d +0.94  one team out +0.84 .. +1.19  jackknife [+0.27, +1.62]    holds
+  [THATD]          d +0.90  one team out +0.84 .. +1.00  jackknife [+0.55, +1.25] *  holds
+  [PRESP]          d +0.88  one team out +0.76 .. +1.00  jackknife [+0.50, +1.27]    holds
+  nn_place         d -0.87  one team out -0.85 .. -0.94  jackknife [-1.07, -0.68] *  holds
+  EMPH             d +0.87  one team out +0.74 .. +1.02  jackknife [+0.36, +1.39]    holds
+  [STPR]           d +0.84  one team out +0.74 .. +0.93  jackknife [+0.51, +1.16] *  holds
+  NEMD             d -0.81  one team out -0.75 .. -0.89  jackknife [-1.08, -0.55] *  holds
+  [BYPA]           d -0.79  one team out -0.74 .. -0.93  jackknife [-1.15, -0.42]    holds
+  [PUBV]           d +0.78  one team out +0.75 .. +0.85  jackknife [+0.57, +0.99] *  holds
+  ANDC             d +0.77  one team out +0.69 .. +0.84  jackknife [+0.48, +1.06]    holds
+  vb_comm          d +0.74  one team out +0.66 .. +0.85  jackknife [+0.38, +1.09]    holds
+  [PROD]           d +0.73  one team out +0.69 .. +0.79  jackknife [+0.49, +0.96]    holds
+  TTR              d +0.71  one team out +0.59 .. +0.85  jackknife [+0.25, +1.17]    holds
+  [PRIV]           d +0.71  one team out +0.66 .. +0.76  jackknife [+0.44, +0.97]    holds
+  PLACE            d +0.69  one team out +0.62 .. +0.75  jackknife [+0.47, +0.91]    holds
+  EX               d -0.68  one team out -0.64 .. -0.72  jackknife [-0.82, -0.53] *  holds
+  NOMZ             d -0.67  one team out -0.53 .. -0.82  jackknife [-1.14, -0.19]    holds
+  VBD              d +0.67  one team out +0.59 .. +0.87  jackknife [+0.12, +1.21]    holds
+  TIME             d +0.65  one team out +0.56 .. +0.74  jackknife [+0.30, +1.00]    holds
+  TSUB             d +0.63  one team out +0.56 .. +0.79  jackknife [+0.19, +1.07]    holds
+  [BEMA]           d -0.60  one team out -0.54 .. -0.63  jackknife [-0.75, -0.44]    holds
+  nn_common        d -0.59  one team out -0.54 .. -0.75  jackknife [-1.00, -0.19]    holds
+  DEMP             d +0.59  one team out +0.50 .. +0.67  jackknife [+0.27, +0.90]    falls below 0.5 without frontier red team
+  CONJ             d -0.59  one team out -0.52 .. -0.73  jackknife [-0.97, -0.20]    holds
+  [WHQU]           d +0.55  one team out +0.50 .. +0.59  jackknife [+0.37, +0.72]    falls below 0.5 without economics
+  CONC             d -0.55  one team out -0.50 .. -0.59  jackknife [-0.74, -0.36]    falls below 0.5 without engineering
+  nn_all_st        d -0.53  one team out -0.47 .. -0.81  jackknife [-1.21, +0.16]    falls below 0.5 without alignment, engineering, frontier red team, interpretability, science
+  INPR             d +0.52  one team out +0.37 .. +0.60  jackknife [+0.12, +0.91]    falls below 0.5 without frontier red team, science
+
+Anthropic vs DeepMind: 38 key features; 34 stay key without every single team; 17 have a team-jackknife interval wholly beyond 0.5
+  AWL              d -1.67  one team out -1.62 .. -1.76  jackknife [-1.92, -1.41] *  holds
+  JJ               d -1.52  one team out -1.47 .. -1.60  jackknife [-1.74, -1.31] *  holds
+  [BEMA]           d +1.29  one team out +1.26 .. +1.39  jackknife [+1.05, +1.54] *  holds
+  nn_all_st        d -1.29  one team out -1.21 .. -1.65  jackknife [-2.16, -0.42]    holds
+  PHC              d -1.23  one team out -1.19 .. -1.31  jackknife [-1.45, -1.01] *  holds
+  [PRESP]          d -1.22  one team out -1.19 .. -1.29  jackknife [-1.44, -1.00] *  holds
+  PRED             d +1.15  one team out +1.09 .. +1.23  jackknife [+0.90, +1.40] *  holds
+  vb_comm          d +1.09  one team out +1.03 .. +1.19  jackknife [+0.78, +1.40] *  holds
+  XX0              d +1.05  one team out +0.96 .. +1.22  jackknife [+0.55, +1.55] *  holds
+  [PIRE]           d +1.03  one team out +0.96 .. +1.09  jackknife [+0.75, +1.30] *  holds
+  NN               d -1.00  one team out -0.89 .. -1.36  jackknife [-1.89, -0.11]    holds
+  [SMP]            d +0.96  one team out +0.91 .. +1.13  jackknife [+0.55, +1.37] *  holds
+  THVC             d +0.94  one team out +0.86 .. +1.02  jackknife [+0.61, +1.27] *  holds
+  PIT              d +0.88  one team out +0.78 .. +1.13  jackknife [+0.22, +1.55]    holds
+  CONJ             d +0.86  one team out +0.76 .. +0.95  jackknife [+0.54, +1.18] *  holds
+  nn_proper        d -0.85  one team out -0.76 .. -1.04  jackknife [-1.35, -0.35]    holds
+  DWNT             d +0.83  one team out +0.76 .. +0.89  jackknife [+0.59, +1.07] *  holds
+  TOBJ             d +0.81  one team out +0.77 .. +0.89  jackknife [+0.56, +1.07] *  holds
+  VBD              d +0.81  one team out +0.72 .. +1.03  jackknife [+0.23, +1.38]    holds
+  EX               d +0.80  one team out +0.77 .. +0.84  jackknife [+0.65, +0.95] *  holds
+  jj_time          d -0.79  one team out -0.70 .. -0.84  jackknife [-1.05, -0.53] *  holds
+  INPR             d +0.78  one team out +0.71 .. +0.86  jackknife [+0.52, +1.04] *  holds
+  nn_common        d -0.75  one team out -0.68 .. -0.93  jackknife [-1.23, -0.26]    holds
+  ANDC             d +0.73  one team out +0.65 .. +0.81  jackknife [+0.44, +1.02]    holds
+  DEMP             d +0.71  one team out +0.62 .. +0.80  jackknife [+0.40, +1.02]    holds
+  COND             d +0.69  one team out +0.66 .. +0.78  jackknife [+0.46, +0.93]    holds
+  RB               d +0.69  one team out +0.62 .. +0.84  jackknife [+0.21, +1.16]    holds
+  all_def_art      d +0.69  one team out +0.58 .. +0.79  jackknife [+0.24, +1.13]    holds
+  TO               d -0.64  one team out -0.47 .. -0.69  jackknife [-1.06, -0.22]    falls below 0.5 without economics
+  GER              d -0.63  one team out -0.57 .. -0.71  jackknife [-0.91, -0.35]    holds
+  HDG              d +0.60  one team out +0.52 .. +0.64  jackknife [+0.38, +0.82]    holds
+  CONC             d +0.59  one team out +0.54 .. +0.64  jackknife [+0.42, +0.76]    holds
+  [PROD]           d +0.58  one team out +0.52 .. +0.64  jackknife [+0.32, +0.84]    holds
+  [WHOBJ]          d +0.55  one team out +0.51 .. +0.58  jackknife [+0.39, +0.71]    holds
+  EMPH             d +0.54  one team out +0.38 .. +0.68  jackknife [-0.02, +1.10]    falls below 0.5 without economics, societal impacts
+  [PASS]           d +0.53  one team out +0.50 .. +0.58  jackknife [+0.38, +0.69]    falls below 0.5 without interpretability
+  [PUBV]           d +0.52  one team out +0.50 .. +0.58  jackknife [+0.36, +0.69]    holds
+  VPRT             d +0.50  one team out +0.37 .. +0.61  jackknife [+0.04, +0.97]    falls below 0.5 without economics, interpretability, societal impacts
+

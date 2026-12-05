@@ -1,0 +1,45 @@
+# Reproduce the whole analysis from the shared per-text tables on every push, in the study's Docker image (R 4.6.2,
+# the packages in renv.lock, Quarto 1.11.9). The pipeline ends with two test suites that recompute every output, so a
+# green run means a fresh clone reproduces the study. Then it checks that every statistic in the CSV results matches
+# the committed files (to 1e-9; figures and the dated .docx differ by platform, as REPRODUCING.md explains).
+name: Reproduce
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the analysis image
+        run: docker build -t anthropic-corpus .
+
+      - name: Keep the committed results for comparison
+        run: cp -r "key feature results" /tmp/committed
+
+      - name: Run the pipeline from the shared tables (includes both test suites)
+        run: docker run --rm -e FROM_TABLES=1 -v "$PWD:/work" anthropic-corpus Rscript -e "targets::tar_make()"
+
+      - name: Compare the regenerated statistics with the committed ones
+        run: |
+          docker run --rm -v "$PWD:/work" -v /tmp/committed:/committed anthropic-corpus Rscript -e '
+            files <- list.files("key feature results", pattern = "[.]csv$", recursive = TRUE)
+            bad <- character()
+            for (f in files) {
+              old <- file.path("/committed", f); if (!file.exists(old)) next
+              a <- read.csv(old, check.names = FALSE); b <- read.csv(file.path("key feature results", f), check.names = FALSE)
+              ok <- identical(dim(a), dim(b)) && identical(names(a), names(b)) &&
+                isTRUE(all.equal(a, b, tolerance = 1e-9, check.attributes = FALSE))
+              if (!ok) bad <- c(bad, f)
+            }
+            cat(length(files), "result tables compared;", length(bad), "differ\n")
+            if (length(bad)) { cat(bad, sep = "\n"); quit(status = 1) }'

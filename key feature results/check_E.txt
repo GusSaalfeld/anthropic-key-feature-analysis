@@ -1,0 +1,24 @@
+Check E (prespecified checks.md E, approved 2026-12-02 before these results were read): main intervals for
+comparisons with an Anthropic corpus are clubSandwich (CR2, Satterthwaite); the team bootstrap is the
+sensitivity check. Key tagger features only; * = robust (interval beyond 0.5 and |delta| >= 0.33).
+
+Anthropic vs SPR: 32 key features; robust with team bootstrap 19, with clubSandwich 15; clubSandwich intervals 1.14 times as wide (median)
+    [CONT]           d +0.99  team bootstrap [+0.67, +1.52] * -> clubSandwich [+0.44, +1.55] ~
+    PIT              d +1.13  team bootstrap [+0.70, +1.67] * -> clubSandwich [+0.43, +1.82] ~
+    [PROD]           d +0.80  team bootstrap [+0.60, +1.07] * -> clubSandwich [+0.33, +1.26] ~
+    all_def_art      d -0.82  team bootstrap [-1.19, -0.53] * -> clubSandwich [-1.20, -0.43] ~
+Anthropic vs MICUSP: 37 key features; robust with team bootstrap 14, with clubSandwich 12; clubSandwich intervals 1.00 times as wide (median)
+    [BYPA]           d -0.79  team bootstrap [-1.11, -0.50] * -> clubSandwich [-1.11, -0.46] ~
+    [PUBV]           d +0.78  team bootstrap [+0.49, +1.11] ~ -> clubSandwich [+0.54, +1.02] *
+    [STPR]           d +0.84  team bootstrap [+0.57, +1.22] * -> clubSandwich [+0.49, +1.19] ~
+    [THATD]          d +0.90  team bootstrap [+0.57, +1.36] * -> clubSandwich [+0.48, +1.32] ~
+Anthropic vs Papers: 44 key features; robust with team bootstrap 18, with clubSandwich 16; clubSandwich intervals 0.99 times as wide (median)
+    JJ               d -1.00  team bootstrap [-1.62, -0.51] * -> clubSandwich [-1.53, -0.48] ~
+    PIT              d +1.10  team bootstrap [+0.54, +1.76] * -> clubSandwich [+0.42, +1.78] ~
+    PRED             d +0.98  team bootstrap [+0.49, +1.56] ~ -> clubSandwich [+0.52, +1.43] *
+    TPP3             d +0.88  team bootstrap [+0.51, +1.34] * -> clubSandwich [+0.42, +1.33] ~
+Anthropic vs DeepMind: 38 key features; robust with team bootstrap 12, with clubSandwich 12; clubSandwich intervals 0.90 times as wide (median)
+    EX               d +0.80  team bootstrap [+0.45, +1.28] ~ -> clubSandwich [+0.52, +1.08] *
+    [SMP]            d +0.96  team bootstrap [+0.62, +1.37] * -> clubSandwich [+0.45, +1.47] ~
+Anthropic vs OpenAI: 22 key features; robust with team bootstrap 6, with clubSandwich 6; clubSandwich intervals 0.96 times as wide (median)
+Anthropic vs Anthropic 2024-25: 12 key features; robust with team bootstrap 0, with clubSandwich 0; clubSandwich intervals 1.06 times as wide (median)

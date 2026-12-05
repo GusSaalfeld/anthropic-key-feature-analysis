@@ -1,0 +1,17 @@
+words: ours 381,670  trafilatura 365,424
+in ours, missing from trafilatura: {'caption': '23,260', 'other': '22,374', 'paragraph': '4,234', 'footnote': '2,549', 'title/heading': '815', 'list item': '325', 'quote': '56'} total 53,613
+in trafilatura, not in ours:       {'other': '24,210', 'code/transcript (pre)': '18,226', 'French': '1,638'} total 44,074
+
+HTML papers (our extraction vs trafilatura):
+  2026-01-09 next-generation-constitutional-classifi ours   5628 traf   7335 | ours kept 60% | traf in ours 44%
+  2026-01-14 property-based-testing.html             ours   2306 traf   5995 | ours kept 71% | traf in ours 25%
+  2026-01-19 assistant-axis.html                     ours   8769 traf  10178 | ours kept 87% | traf in ours 73%
+  2026-01-28 disempowerment-patterns.html            ours  11629 traf  14024 | ours kept 78% | traf in ours 62%
+  2026-01-29 AI-assistance-coding-skills.html        ours   8728 traf   9755 | ours kept 84% | traf in ours 74%
+  2026-03-13 diff-tool.html                          ours   5494 traf  15143 | ours kept 69% | traf in ours 26%
+  2026-04-02 emotion-concepts-function.html          ours  17583 traf  37448 | ours kept 82% | traf in ours 38%
+  2026-05-07 natural-language-autoencoders.html      ours  12024 traf  13571 | ours kept 79% | traf in ours 69%
+  2026-05-22 exploit-evals.html                      ours   5995 traf   8639 | ours kept 94% | traf in ours 55%
+  2026-06-08 agents-in-biology.html                  ours   7197 traf   7690 | ours kept 82% | traf in ours 76%
+  2026-07-06 global-workspace.html                   ours  29890 traf  41870 | ours kept 77% | traf in ours 55%
+  2026-10-16 designing-efficient-quantum-circuits.ht ours   4636 traf  25939 | ours kept 45% | traf in ours 7%

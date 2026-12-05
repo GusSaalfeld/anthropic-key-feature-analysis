@@ -1,0 +1,30 @@
+IMPERATIVES - CODEBOOK (2026-11-29)
+
+Unit: one token that MFTE 1.6.0.2 tagged as an imperative (VIMP) in the Anthropic articles.
+Code its FUNCTION in the article. The first three codes follow Hyland's (2002) classes of directives in academic
+writing (Hyland, K. 2002. Directives: argument and engagement in academic writing. Applied Linguistics 23(2):
+215-239 - check the reference); Q and X are added for what this corpus contains.
+
+T  Textual act - sends the reader to another part of the text or to another text or resource.
+     "(see Figure 3.1)", "See the next section", "See Fine (1955)", "Read the paper here", "Learn more."
+P  Physical act - tells the reader to do something outside the text: a practice, a procedure, an action
+   (advice, recommendations, tips; also headings phrased as advice, and formulaic sign-offs such as "Enjoy.").
+     "Write unambiguous tasks with reference solutions", "Report the configuration you used", "Fail loudly."
+C  Cognitive act - guides the reader's reasoning or attention: note, consider, recall, imagine, take (a case),
+   "let's ...", and conditional imperatives that set up a thought experiment ("Flip a molecule into its mirror
+   image, and a sedative becomes a teratogen").
+     "Note that the fix is not correct", "Take the centralized market.", "Recall the company that..."
+Q  Quoted - not addressed to the article's reader: words given to or produced by a model or another person, quoted
+   or reported (prompts, system prompts, instructions to an agent, a person's stated plan or requirements).
+     "keep text between tool calls to <=25 words" (system prompt), "process it: FT, phase, baseline-correct" (prompt)
+X  Not an imperative - a tagging error: a noun or label ("Use case.", "fail-to-pass"), a figure caption, code
+   ("execute(name, input)"), a name ("gget virus"), a verb in a declarative clause ("Eloundou et al. mark"), or a
+   bare infinitive in a list after a lead-in ("they can: ... Accelerate migrations").
+
+Decision rules
+- Code the function in context: read the previous line. A heading in imperative form that gives advice is P.
+- "let's" + a verb of thinking or doing in the analysis (let's measure, let's consider) is C; "let's turn to
+  section 3" would be T.
+- A directive inside quotation marks, or reported as an instruction to a model or study participant, is Q even if
+  it is phrased for a reader.
+- Imperative-like bare verbs after a colon or "can:" are X unless the lead-in addresses the reader.

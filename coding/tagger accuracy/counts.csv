@@ -1,0 +1,15 @@
+"feature","corpus","tagger","tagged","candidates"
+"pronoun it","Anthropic","MAT",4857,0
+"pronoun it","SPR","MAT",10999,0
+"pro-verb do","Anthropic","MAT",568,1260
+"pro-verb do","SPR","MAT",784,2851
+"contractions","Anthropic","MAT",1980,3737
+"contractions","SPR","MAT",4122,24933
+"attributive adjectives","Anthropic","MAT",29786,1324
+"attributive adjectives","SPR","MAT",172196,10741
+"phrasal coordination","Anthropic","MAT",2572,8345
+"phrasal coordination","SPR","MAT",22447,38156
+"prediction modals","Anthropic","MAT",1553,5
+"prediction modals","SPR","MAT",4047,12
+"imperatives","Anthropic","MFTE",576,330
+"imperatives","SPR","MFTE",393,426
