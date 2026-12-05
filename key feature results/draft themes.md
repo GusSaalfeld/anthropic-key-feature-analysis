@@ -32,7 +32,7 @@
 - **Dimensions.** Biber's dimensions are scored by MAT and recomputed with MFTE's counts
   (`multidimensional analysis.md`).
 - **Coded samples** check what a feature means where reading showed mixed senses:
-  - communication verbs: 100 coded
+  - communication verbs: 100 coded (second coder Gemini, an AI model, not human: 24/24 agree on held-out rows; no human check)
   - imperatives: 100 coded (Claude only, unverified; second coding set aside)
   - links: all 1,805 coded (Claude only, unverified; second coding set aside)
 
@@ -207,15 +207,15 @@ reporting others' words.
 - The article has more first person than its own paper (17/20).
 **Check by reading:** "AI" is tagged as a proper noun, and *write* is often code. The direction holds without them
 (`review_sensitivity.txt`).
-**Who "we" is** (100 first-person pronouns coded, `coding/will_we/will_we_summary.txt`; Claude only,
-**unverified**):
+**Who "we" is** (100 first-person pronouns coded, `coding/will_we/will_we_summary.txt`; Claude's version 1 codes.
+Second-coded by the author by hand under we codebook 2.3: 23/23 agree on held-out rows, 48/48 on the development rows):
 - 48% the authors or research team, 32% Anthropic as an organisation: 80% first-hand [67-90%; survey package,
   clustered by article].
 - 7% inclusive, 8% quoted, 5% "US" mistagged.
 - Press releases (50 coded): 68% of their *we* is quoted [53-81%] and 14% the writer's or institution's own voice
   [6-27%]. So the contrast is coded on both sides: first-hand *we* in Anthropic, quoted *we* in press releases.
-- Coded by Claude only; the planned second coder is the author.
-- If a human coder confirms this, it supports the theme and adds a nuance: a third of the voice is corporate.
+- The author's second coding agrees with Claude's codes, which supports the theme and its nuance: a third of the
+  voice is corporate. To do: recompute the shares from the reconciled codes under codebook 2.4.
 **Checks:** none flagged.
 
 ## 2. Conversational involvement
@@ -405,8 +405,10 @@ recommendation to "minimise expressions of authorial stance", Anthropic is unlik
 - prediction modals vs press releases: L (+0.47 at equal length);
 - present tense: T, H, and it did not replicate in the chapter comparison;
 - *be* vs students: L, H.
-**What the prediction modals do** (150 coded, `coding/will_we/will_we_summary.txt`; coded by Claude only,
-**unverified**; the planned second coder is the author, who drafted these themes; intervals from the survey package, clustered by article (coding_intervals_R.txt),
+**What the prediction modals do** (150 coded, `coding/will_we/will_we_summary.txt`; Claude's version 1 codes.
+Second-coded by the author by hand under will codebook 2.1: kappa 0.73 [0.53, 0.89] on 50 held-out rows; the
+shares below still use the version 1 codes and are to be recomputed under codebook 2.2 with the reconciled codes;
+intervals from the survey package, clustered by article (coding_intervals_R.txt),
 because up to 7 of the 100 Anthropic tokens come from one article):
 - Description of what a system or process does is the largest single use: 30% [19-44%].
 - 57% [45-68%] express the writer's stance: hypothetical reasoning 29% (mostly *would*), prediction 18%,

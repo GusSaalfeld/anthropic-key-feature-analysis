@@ -72,6 +72,8 @@ was made. List them in the methods, or in an appendix.
 | The will sheet's rows 1-74 become a pilot (kappa 0.46 [0.28, 0.62], 68 rows compared); the codebook is revised on three boundaries the pilot exposed (hypothetical *would*, reported speech, text-guiding *we'll*), and both coders code fresh rows 75-150 under it, Claude blind to the author's codes. Decided after the pilot result, so it is reported as such, with the pilot kappa | 2026-12-03, the author's decision | no |
 | will codebook 2.1, from the pilot: indirect speech is coded by content (S/D), not R, so that press releases, whose voice is largely paraphrased researchers, stay comparable (consistent with the communication-verbs codebook); hypothetical *would* is S only when it imagines something that does not exist or might happen, D for baselines, measures and set-ups; text-guiding *we'll* is D; `` '' are quotation marks. No separate hypothetical code | 2026-12-03, the author's decision, before the fresh rows were coded | no |
 | Second coding scope: will (rows 75-124, against Claude's recodes under codebook 2.1), we and communication verbs, 50 rows each, no extension rule; imperatives and links set aside, their claims reported as Claude-only and unverified. Exploratory analysis, so precision is traded for time (kappa's interval about +/-0.14) | 2026-12-03, the author's decision, before these rows were coded | no |
+| we sheet: the author refined the codebook (2.1-2.3) while reading rows 1-50 before coding them, so rows 1-50 are a development set (48/48 agree; not reported as reliability) and rows 51-75 the held-out test, coded by both with the rules frozen (23/23 agree, 2 unsure; 92% if the unsure rows count as disagreements). Codebook 2.4 (after the test) closes the two gaps the unsure rows exposed: quotations that open in an earlier sentence, and indirect speech coded by who is meant. will: the 8 disagreements on rows 75-124 reconciled (6 to the second coder, 2 to Claude) and the rules used written into will codebook 2.2. Reconciled codes: `will_reconciliation.csv`, `we_reconciliation.csv` | 2026-12-05, the author's decisions | the development/test split and codebooks 2.2/2.4 were decided after seeing agreement; the reported kappas are from codes fixed before comparison |
+| Communication verbs: the author amended the codebook (2.1) after reading rows 1-50, so rows 1-50 are the development set and rows 51-75 the held-out test (Claude recoded rows 1-75 first). The sheet itself was coded by Gemini (Google; version not recorded) used as a second coder, not by the author: development 47/47 and test 24/24 agree, which shows two AI coders apply the codebook consistently, not that a human would. The will and we second coding is by the author by hand. No human check of communication verbs (the author's decision, for time): their shares are reported as Claude-coded, checked for consistency against a second AI coder, without human validation | 2026-12-05, the author's statement and decision | no: a description of who coded |
 
 ## 3. Statements the methods need
 
@@ -177,6 +179,12 @@ was made. List them in the methods, or in an appendix.
     releases only phrasal coordination passes Holm's correction, and 10 of the 32 key features are shown to differ
     at all (section 3). The `*` marks are per-feature evidence for an exploratory key feature analysis. Claims should
     rest on effect sizes and on themes that several features support, not on any one mark.
+12. **Blockquotes lose their quotation marks in the extracted text.** In 21 of the 110 articles, quotations from
+    outside experts, participants or customers are HTML blockquotes; the extracted text keeps the words but not the
+    quotation, so a coder sees the speaker's *we* or *will* as the writer's own. It touches 2.1% of the articles'
+    first-person pronouns and 1.3% of their prediction modals, and 1 of the coded sample rows (we id 230, resolved
+    from the source to Q; `coding/blockquote_check.txt`). The tagger counts are unaffected; the coded shares of F
+    (theme 1) and S (theme 6) can be overstated by at most about that much.
 
 ## 5. Data availability (draft)
 

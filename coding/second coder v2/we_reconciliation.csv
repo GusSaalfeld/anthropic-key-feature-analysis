@@ -1,0 +1,5 @@
+"id","set","second coder","Claude","resolved","reason"
+"230","development","?","?","Q","Inside an HTML blockquote: a statement by an outside expert (Susana Vazquez Torres), attributed after the quote; the extracted text drops the quotation (coding/blockquote_check.txt)."
+"295","development","?","N","N","The quotation opens after the pronoun, so no cue; people in general (codebook 2.4)."
+"263","test","?","N","N","The quotation opens after the pronoun, so no cue; 'our planet' = people in general (codebook 2.4)."
+"296","test","?","Q","N","Indirect speech ('..., Zelano noted') is coded by who is meant: people in general (codebook 2.4)."

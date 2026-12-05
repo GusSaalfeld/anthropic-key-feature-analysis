@@ -1,4 +1,4 @@
-# Codebook: *will* (prediction modals) - short version 2.1 (2026-12-03, after the pilot)
+# Codebook: *will* (prediction modals) - short version 2.2 (2026-12-05)
 
 Code the `[[modal]]` (will, would, shall, 'll, 'd). Read the whole line. One code per line.
 Used for theme 6 (stance expressing forecasts, plans and suppositions): the share of S.
@@ -13,18 +13,22 @@ Used for theme 6 (stance expressing forecasts, plans and suppositions): the shar
 
 **Rules**
 - Check R and X first.
-  - The texts write quotation marks as `` (open) and '' (close). A quotation can open in an earlier sentence.
+  - The texts write quotation marks as `` (open) and '' (close). A quotation can open in an earlier sentence: the
+    modal is R if a closing mark follows it with no opening mark in between. A mark that only opens after it is not a cue.
+  - The text is tokenised: *ca n't* = can't, *wo n't* = won't, *'ll* and *'d* as usual.
   - Indirect speech is the writer's wording, not R: "Smith says the method [[will]] spread" is coded S or D by content.
 - S vs D: ask whether the writer is saying something about a time or world that is not real yet.
-S when the would imagines something that doesn't exist or might happen.
-D when it sets a baseline, a measure or a method ("the time a person would need to fill in the form").
-
   - If "whenever", "always" or "typically" fits without changing the point, code D: habits, how a system works,
     past habits ("each morning they [[would]] ...") and later events in a past story.
   - If "in future", "we intend to" or "if ..." fits, code S: forecasts, plans and promises, and imagined cases.
   - Hypothetical *would*: S when it imagines something that does not exist or might happen; D when it sets a
     baseline, a measure or a method ("the time a person [[would]] need to fill in the form").
   - *We'll* about the text itself (naming, defining, showing, walking the reader through) is D: it is done in the text.
+    So is "we hope this [[will]] show / help the reader see..." when the subject is the text: the hope hedges the
+    effect, not the act.
+  - *Would have* tied to a real past time reports a past view or disposition: "two years ago, I [[would]] have
+    recommended..." is D. *Would* with *otherwise* or an unreal *if* imagines a case: "questions we [[would]]n't
+    otherwise be able to answer" is S.
   - If both fit, or neither does, code ? with a note.
 
 *Version 1 → 2:* P, I and H → S. D, R and X unchanged. The S vs D test was rewritten on 2026-12-03, before any
@@ -32,3 +36,7 @@ second coding: the tense swap became the "not real yet" question with fit-in che
 *Version 2.0 → 2.1 (after the pilot, rows 1-74, kappa 0.46):* rules added for quotation marks, indirect speech (coded
 by content, no longer R), hypothetical *would* (baselines and set-ups are D) and text-guiding *we'll* (D). Examples
 replaced where they resembled sheet items. These change the version 1 boundaries, so Claude recodes rows 75-150.
+*Version 2.1 → 2.2 (2026-12-05, the author's decision, AFTER the test on rows 75-124):* quotations opening earlier
+(closing-mark rule), tokenisation, text-as-subject *we hope this will show* (D), *would have* with a real past time
+(D) vs *otherwise* (S). They come from the reconciliation (will_reconciliation.csv) and do not change the
+reported agreement.

@@ -19,8 +19,8 @@ The tagger accuracy sheet is unchanged: code it in `coding/second coder/`.
 Second coding covers three sheets, **50 rows each**, in the order the sheet gives (the order is random):
 - will: rows **75-124** (rows 1-74 were the pilot, below), against Claude's codes under will codebook 2.1
   (`coding/will_we/codes_claude_will_v2_1.txt`, made before the author coded these rows);
-- we: rows 1-50;
-- communication verbs: rows 1-50.
+- we: rows 1-50 (development set) and 51-75 (held-out test), below;
+- communication verbs: rows 1-50 (development set) and 51-75 (held-out test), below.
 
 Imperatives and links are set aside (kept in case the analysis becomes an academic paper); their claims are reported
 as coded by Claude only. Agreement is reported with kappa's 95% interval; there is no extension rule. With 50 rows
@@ -32,6 +32,19 @@ revised on the boundaries the pilot exposed; rows 75-150 are then coded by both 
 the agreement reported is over those rows, with the pilot reported beside it.
 `will_pilot_reconciled.csv` holds the author's pilot codes after seeing the disagreements (17 changed; a
 reconciliation record, not an agreement measure). The committed pilot codes are in `will_coding_sheet.csv`, rows 1-74.
+
+**we sheet, 2026-12-05:** the author refined the we codebook (2.1-2.3) while reading rows 1-50, before coding
+them, and Claude recoded those rows under each version first. Because the rules were written on rows 1-50, they are
+the development set (reported, not as reliability). Rows 51-75 are the held-out test: Claude coded them under 2.3
+(`coding/will_we/codes_claude_we_test.txt`) before the author, and the rules stay frozen while they are coded.
+
+**communication verbs, 2026-12-05:** the same design. The author amended the codebook (2.1) after reading rows 1-50
+and coding some of them, and a `corpus` column was added to the sheet (the press-release rules depend on it). Rows
+1-50 are the development set and rows 51-75 the held-out test; Claude recoded rows 1-75 under 2.1
+(`coding/codes_claude_comm_verbs_v2_1.txt`) before the author coded the test rows.
+**The communication-verbs sheet was coded by Gemini (version not recorded), used as the second coder, not by the author** (the
+author's statement, 2026-12-05). Its agreement with Claude is a consistency check between two AI coders, not human
+reliability. The will and we sheets were coded by the author by hand.
 
 How:
 1. Code each row with its codebook's letter. Use ? (with a note) rather than guessing or leaving a row empty.

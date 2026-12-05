@@ -1,0 +1,56 @@
+# Claude's codes for the we sheet's rows 1-50 (sheet order), under we codebook 2.1 (2026-12-05), made before
+# the author coded these rows, from the sheet lines only (no source look-ups). Format: id code.
+# Re-checked against we codebooks 2.2 and 2.3 (2026-12-05, still before the author coded); under 2.3, id 230 F -> ? (both "the authors" and "people in general" fit).
+# id 159: the model's turn in a transcript ("Turn 17" label in the line) - Q.
+# id 295: the quotation opens after the pronoun, so no visible cue - coded by who is meant (people at large).
+# id 271: no visible cue in the line - coded by who is meant (the research team).
+166 Q
+269 X
+230 ?
+187 N
+229 F
+202 F
+209 F
+239 F
+251 Q
+159 Q
+190 F
+151 F
+281 Q
+195 F
+252 X
+300 Q
+216 F
+232 F
+262 Q
+271 F
+213 F
+157 F
+267 Q
+244 F
+265 Q
+225 F
+260 Q
+274 Q
+295 N
+243 F
+172 F
+240 F
+198 F
+222 F
+191 F
+264 Q
+192 F
+197 Q
+234 F
+285 Q
+249 F
+203 Q
+292 Q
+173 X
+189 F
+181 F
+219 F
+186 F
+287 Q
+180 F
