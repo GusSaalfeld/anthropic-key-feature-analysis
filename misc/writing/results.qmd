@@ -1,0 +1,219 @@
+---
+title: "Results: key features of Anthropic's research articles"
+subtitle: "Every number on this page is computed from the analysis output when the document is built"
+date: today
+format:
+  docx: default
+  html:
+    embed-resources: true
+  gfm:
+    output-file: results.md
+execute:
+  echo: false
+  warning: false
+knitr:
+  opts_knit:
+    root.dir: "../.."
+---
+
+```{r setup}
+# Built by the pipeline (targets::tar_make()) or by hand: quarto render misc/writing/results.qmd
+# All numbers are outputs of the analysis in analysis/; nothing numeric is typed in by hand. Definitions and
+# interpretive labels (the dimensions' descriptions, how a theme relates to the chapter) are text. The R code runs
+# from the repository root (root.dir above), so the paths are the analysis's own.
+# Order (the author's decision, 2026-12-06): replication, the chapter's themes, Biber's dimensions, the six themes,
+# robustness.
+source("scripts/analysis/common.R")         # the analysis's own definitions: read_res(), robust(), mark(), f2(), KEY
+af  <- read_res("all_features.csv"); rownames(af) <- af$feature
+mf  <- read_res("mfte_all_features.csv"); rownames(mf) <- mf$feature
+ch  <- read_res("chapter_features.csv"); dm <- read_res("dimensions.csv")
+plc <- read_res("peer_lab_checks.csv"); trf <- read_res("trafilatura_check.csv")
+th  <- read_data("themes.csv"); cth <- read_data("chapter_themes.csv")
+pdm <- read_pt("per_text_dimensions.csv")
+checks <- c("MATTR400", "MATTR100", "MTLD")
+tf <- af[!af$feature %in% checks, ]
+comp <- function(cmp) {
+  d <- tf[[paste("d", cmp)]]; key <- abs(d) > KEY
+  rb <- robust(d, tf[[paste("d", cmp, "CI low")]], tf[[paste("d", cmp, "CI high")]], tf[[paste("delta", cmp)]])
+  list(key = sum(key, na.rm = TRUE), robust = sum(rb & key, na.rm = TRUE))
+}
+rep_d <- ch[["MAT d (SPR vs MICUSP)"]]; their <- ch[["their d (SPR vs MICUSP)"]]
+rep_n <- sum(key_in(rep_d, sign(their)))
+spr <- comp("Anthropic vs SPR"); mic <- comp("Anthropic vs MICUSP")
+full <- plc[!plc[["without announcements"]], ]
+rob_t <- trf[trf$mark == "*", ]; mft <- trf[trf$mark == "m", ]
+fmt_d <- function(d, m) ifelse(is.na(d), "-", paste0(sprintf("%+.2f", d), gsub("([*~])", "\\\\\\1", m)))   # marks escaped for Markdown
+# d with its mark for a feature: MAT's table where MAT counts it, otherwise MFTE's (marked "(MFTE)")
+cell_mat <- function(f, r) { col <- paste("d Anthropic vs", r)
+  fmt_d(af[f, col], mark(af[f, col], af[f, paste(col, "CI low")], af[f, paste(col, "CI high")], af[f, paste("delta Anthropic vs", r)])) }
+cell_mfte <- function(f, r) { k <- mf[f, paste("key Anthropic vs", r)]; fmt_d(mf[f, paste("d Anthropic vs", r)], ifelse(is.na(k), "", k)) }
+dim_row <- function(k) dm[dm$dimension == paste0("Dimension", k), ]
+d1 <- dim_row(1)
+```
+
+## Replication of Batchelor and Smith (2026)
+
+```{r replication}
+NOT_REP <- cth$label[match(ch[["their feature"]][abs(rep_d) < 0.3], cth[["their feature"]])]
+```
+
+Of the chapter's `r nrow(ch)` key features, `r rep_n` reach the cut-off (|d| > 0.5) in the same direction in
+this replication, and the two sets of effect sizes correlate at r = `r sprintf("%.2f", cor(rep_d, their, use = "complete.obs"))`.
+All `r sum(sign(rep_d) == sign(their))` go in the chapter's direction. `r length(NOT_REP)` do not separate the two
+registers here (|d| < 0.3): `r paste(NOT_REP, collapse = ", ")`. Where a theme below uses one of them, it is noted.
+
+## Anthropic and the chapter's themes
+
+The chapter grouped its key features into three themes of the press releases and four of the student reports. The
+table places Anthropic's articles on each feature. d is positive where a feature is more frequent in Anthropic.
+
+```{r chapter-themes}
+k <- match(cth[["their feature"]], ch[["their feature"]]); mat <- ch[["MAT feature"]][k]
+tab <- data.frame(`Chapter's theme` = ifelse(duplicated(cth[["chapter theme"]]), "", cth[["chapter theme"]]),
+                  Feature = cth$label, `More frequent in (chapter)` = cth[["more frequent in"]],
+                  `Chapter's d` = sprintf("%+.2f", their[k]), `Replication d` = sprintf("%+.2f", rep_d[k]),
+                  `Anthropic vs press releases` = cell_mat(mat, "SPR"), `Anthropic vs student reports` = cell_mat(mat, "MICUSP"),
+                  `Anthropic's position` = ch[["Anthropic reading"]][k], check.names = FALSE)
+knitr::kable(tab, align = "llllrrrl")
+```
+
+*Note.* Chapter's d and the replication: press releases against student reports (positive = more in press
+releases). \* = robust (95% cluster-robust interval wholly beyond 0.5 and |Cliff's delta| ≥ 0.33 in the same
+direction); ~ = key but not robust.
+
+## Biber's dimensions
+
+```{r dims}
+DEF <- c("High: interactive, personal, spoken-like (pronouns, contractions, present tense, private verbs, hedges). Low: dense, exact information (nouns, prepositions, long words, attributive adjectives, varied vocabulary).",
+         "High: telling what happened (past tense, third-person pronouns, perfect aspect, public verbs). Low: describing or explaining in the present.",
+         "High: reference spelled out in the text (wh-relative clauses, phrasal coordination, nominalisations). Low: reference that relies on context (time and place adverbials, other adverbs).",
+         "The writer argues or predicts openly (prediction and necessity modals, suasive verbs, conditional clauses, to-infinitives).",
+         "High: impersonal, technical (agentless and by-passives, past-participle clauses, linking adverbials).",
+         "Information added as the writer goes (that-clauses after verbs and adjectives, demonstratives, that-relatives).")
+NAMES <- c("Involved vs informational production", "Narrative vs non-narrative concerns", "Explicit vs situation-dependent reference",
+           "Overt expression of persuasion", "Abstract vs non-abstract information", "On-line informational elaboration")
+reading <- function(r) {
+  means <- unlist(r[paste(CORPORA, "mean")]); a <- r[["Anthropic mean"]]; s <- r[["SPR mean"]]; m <- r[["MICUSP mean"]]
+  ds <- r[["d Anthropic vs SPR"]]; dmc <- r[["d Anthropic vs MICUSP"]]
+  if (a == max(means) && abs(ds) > KEY && abs(dmc) > KEY) return(sprintf("highest of all %d corpora", length(means)))
+  if (a == min(means) && abs(ds) > KEY && abs(dmc) > KEY) return(sprintf("lowest of all %d corpora", length(means)))
+  if (abs(ds) <= KEY && abs(dmc) <= KEY) return("no difference from either")
+  if ((a - s) * (a - m) < 0) return(paste("between the two, nearer", if (abs(ds) < abs(dmc)) "press releases" else "student reports"))
+  if (abs(ds) <= KEY) return("like press releases")
+  if (abs(dmc) <= KEY) return("like student reports")
+  "beyond both"
+}
+dcell <- function(r, c) { d <- r[[paste("d Anthropic vs", c)]]
+  if (abs(d) > KEY) sprintf("**%+.2f** [%+.2f, %+.2f]", d, r[[paste("d Anthropic vs", c, "CI low")]], r[[paste("d Anthropic vs", c, "CI high")]])
+  else sprintf("%+.2f", d) }
+tab <- do.call(rbind, lapply(1:6, function(k) { r <- dim_row(k)
+  data.frame(Dimension = paste0(k, ". ", NAMES[k]), `What it measures` = DEF[k],
+             `Anthropic vs press releases` = dcell(r, "SPR"), `vs student reports` = dcell(r, "MICUSP"),
+             Reading = reading(r), check.names = FALSE) }))
+knitr::kable(tab)
+tt <- function(c) { x <- table(pdm[["Closest Text Type"]][pdm$corpus == c]); top <- names(which.max(x))
+  sprintf("%s (%.0f%%)", tolower(top), 100 * max(x) / sum(x)) }
+```
+
+*Note.* d = Cohen's d, positive = higher score for Anthropic's articles; bold: |d| > 0.5, with the 95% cluster-robust
+interval. Scores from MAT 1.3.3, standardised against Biber's (1988) norms. MAT's documentation describes Dimension
+3 scores as less reliable than the others.
+
+On Biber's (1988) Dimension 1, the articles score `r sprintf("%.1f", d1[["Anthropic mean"]])`, against
+`r sprintf("%.1f", d1[["SPR mean"]])` for the press releases and `r sprintf("%.1f", d1[["MICUSP mean"]])` for the
+student reports (d = `r f2(d1[["d Anthropic vs SPR"]])` and `r f2(d1[["d Anthropic vs MICUSP"]])`). The closest
+text type (Biber 1989) is `r tt("Anthropic")` for Anthropic's articles, `r tt("SPR")` for the press releases and
+`r tt("MICUSP")` for the student reports.
+
+![Biber's Dimensions 1 and 4: every text, with corpus means.](../../analysis/1-core/figures/fig3_dimensions.png)
+
+## Six themes
+
+```{r themes}
+# the coded shares, from coding_intervals.R's report (part of the pipeline)
+ci <- readLines(res("coding_intervals_R.txt"), encoding = "UTF-8")
+block <- function(head) { i <- grep(head, ci, fixed = TRUE)[1]; j <- i + which(ci[(i + 1):length(ci)] == "" | grepl("^[A-Z0-9]", ci[(i + 1):length(ci)]))[1] - 1
+  ci[(i + 1):j] }
+pct <- function(head, label) { l <- grep(label, block(head), fixed = TRUE, value = TRUE)[1]; sub("^.* (\\d+)% \\[.*$", "\\1%", l) }
+ratio <- sub("^.*: ", "", grep("Stance uses per 1,000 words, Anthropic / press releases", ci, value = TRUE, fixed = TRUE))
+ratio <- sub(" \\(.*$", "", ratio)
+CONTEXT <- c(
+  `1` = sprintf("%s of *we* is the authors, team or organisation (press releases: %s quoted); %s of communication verbs report others' words (press releases %s)",
+                pct("WE - Anthropic", "own voice (F)"), pct("WE - SPR", "quoted (Q)"),
+                pct("3. COMMUNICATION VERBS", "Anthropic: A reporting"), pct("3. COMMUNICATION VERBS", "SPR: A reporting")),
+  `2` = sprintf("%s of imperatives address the reader", pct("2. IMPERATIVES", "addressed to the reader")),
+  `3` = "", `4` = "", `5` = "",
+  `6` = sprintf("%s of *will* is the writer's stance (press releases %s); stance uses per 1,000 words: %s the press releases'",
+                pct("WILL - Anthropic", "writer's stance (S)"), pct("WILL - SPR", "writer's stance (S)"), ratio))
+dimc <- function(k, r) f2(dim_row(k)[[paste("d Anthropic vs", r)]])
+DIMS <- c(`1` = "Dim. 1 (first person)",
+          `2` = sprintf("Dim. 1: %s / %s", dimc(1, "SPR"), dimc(1, "MICUSP")),
+          `3` = sprintf("Dim. 1 (informational side); Dim. 3: %s / %s", dimc(3, "SPR"), dimc(3, "MICUSP")),
+          `4` = "-", `5` = sprintf("Dim. 5 vs students: %s", dimc(5, "MICUSP")),
+          `6` = sprintf("Dim. 4: %s / %s", dimc(4, "SPR"), dimc(4, "MICUSP")))
+CHAPTER <- c(`1` = "Reverses \"informational reports of past events\"", `2` = "None: new",
+             `3` = "Partly reverses \"informational reports of past events\"",
+             `4` = "Splits \"information density\": shorter words, vocabulary not less varied",
+             `5` = "Reverses \"scientific style\"",
+             `6` = "Within \"expression of stance\", but will/would rather than must/should")
+STATUS <- c(`6` = " *(partly supported)*")
+feats <- function(t) { x <- th[th$theme == t, ]
+  out <- character()
+  for (i in seq_len(nrow(x))) {
+    if (!is.na(x$MAT[i]) && x$MAT[i] %in% af$feature) { a <- cell_mat(x$MAT[i], "SPR"); b <- cell_mat(x$MAT[i], "MICUSP"); ds <- af[x$MAT[i], c("d Anthropic vs SPR", "d Anthropic vs MICUSP")]; tag <- "" }
+    else { a <- cell_mfte(x$MFTE[i], "SPR"); b <- cell_mfte(x$MFTE[i], "MICUSP"); ds <- mf[x$MFTE[i], c("d Anthropic vs SPR", "d Anthropic vs MICUSP")]; tag <- " (MFTE)" }
+    if (any(abs(unlist(ds)) > KEY, na.rm = TRUE)) out <- c(out, sprintf("%s %s / %s%s", x$label[i], a, b, tag))
+  }
+  paste(out, collapse = "; ") }
+peers <- function(t) { x <- full[full$theme == as.character(t), ]
+  dis <- x$feature[startsWith(x$verdict, "distinct from both")]; sh <- x$feature[startsWith(x$verdict, "shared with both")]
+  paste(c(if (length(dis)) paste("distinct from both:", paste(dis, collapse = ", ")),
+          if (length(sh)) paste("shared with both:", paste(sh, collapse = ", "))), collapse = "; ") }
+tab <- do.call(rbind, lapply(1:6, function(t) { nm <- th[["theme name"]][th$theme == t][1]
+  data.frame(Theme = paste0(nm, if (!is.na(STATUS[as.character(t)])) STATUS[as.character(t)] else ""),
+             `Key features: d vs press releases / vs student reports` = feats(t), `In context` = CONTEXT[as.character(t)],
+             `Biber dimension` = DIMS[as.character(t)], `Relation to the chapter's themes` = CHAPTER[as.character(t)],
+             `Peer labs (DeepMind, OpenAI)` = peers(t), check.names = FALSE, row.names = NULL) }))
+knitr::kable(tab)
+dmc_ <- comp("Anthropic vs DeepMind"); oac <- comp("Anthropic vs OpenAI")
+```
+
+*Note.* Themes are groups of key features that share a function, defined against the press releases and the student
+reports only; the other corpora test them. Features listed are key (|d| > 0.5) against at least one of the two;
+values from MAT 1.3.3 unless marked MFTE. \* = robust; ~ = key but not robust. "In context" shares come from
+hand-coded samples (*will* and *we*: second-coded by the author; imperatives and communication verbs: AI-coded).
+Peer labs: the features whose verdict is distinct from, or shared with, both labs (`peer_lab_checks.txt`).
+
+Against the press releases, `r spr$key` features are key, `r spr$robust` of them robust; against the
+student reports, `r mic$key` are key, `r mic$robust` robust. Robust means the 95% interval lies wholly beyond 0.5
+(cluster-robust intervals with the CR2 small-sample correction, the articles' 7 research teams as clusters) and
+Cliff's delta is at least 0.33 in the same direction. Against the peer labs, Anthropic differs on `r dmc_$key` key
+features from DeepMind and on `r oac$key` from OpenAI, and is more involved on Dimension 1 than both
+(d = `r f2(d1[["d Anthropic vs DeepMind"]])` and `r f2(d1[["d Anthropic vs OpenAI"]])`).
+
+**Not supported:** narrating the research. Past tense is at the press releases' level
+(d = `r f2(af["VBD", "d Anthropic vs SPR"])`). **Outside the themes:** distributive *each/every* is far more
+frequent than in the press releases (d = `r f2(mf["QUANeach", "d Anthropic vs SPR"])`, MFTE).
+
+## Robustness
+
+```{r mc}
+mc <- read_res("multiplicity.csv")
+holm <- function(cmp) { m <- mc[mc$comparison == cmp, ]
+  list(rob = sum(m$robust), rob_h = sum(m[["robust after Holm"]]), key = sum(m$key), key0 = sum(m[["key after Holm"]])) }
+hs <- holm("Anthropic vs SPR"); hm <- holm("Anthropic vs MICUSP")
+tr <- read_res("team_robustness.csv")
+tr_s <- tr[tr$comparison == "Anthropic vs SPR", ]; tr_m <- tr[tr$comparison == "Anthropic vs MICUSP", ]
+```
+
+The marks are not corrected for the `r length(unique(mc$feature))` features tested in each comparison. With
+Holm's correction over them, `r hs$rob_h` of the `r hs$rob` robust features against the press releases stay robust
+and `r hs$key0` of the `r hs$key` key features are still shown to differ from zero; against the student reports,
+`r hm$rob_h` of `r hm$rob` and `r hm$key0` of `r hm$key`. With only seven teams as clusters, the data cannot
+support family-wise claims for most single features, so the marks are read as a screen.
+
+Leaving out one research team at a time, `r sum(tr_s$verdict == "holds")` of the `r nrow(tr_s)` key features
+against the press releases and `r sum(tr_m$verdict == "holds")` of `r nrow(tr_m)` against the student reports
+stay key in the same direction. Re-extracting the three AI-lab corpora with Trafilatura (check D) leaves
+`r sum(rob_t$verdict == "holds")` of `r nrow(rob_t)` robust theme comparisons and `r sum(mft$verdict == "holds")`
+of `r nrow(mft)` MFTE-only comparisons key in the same direction.

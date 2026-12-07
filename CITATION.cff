@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this analysis, its data or its code, please cite it as below."
+type: software
+title: "Key features of Anthropic's research articles: a corpus study"
+abstract: >-
+  A key feature analysis of the 110 research articles Anthropic published between 27 November 2025 and
+  27 November 2026, compared with science press releases, student science reports and two peer AI labs.
+  It replicates and extends Batchelor and Smith (2026). Includes the full analysis pipeline, the per-text
+  tagger counts and every result.
+authors:
+  - given-names: Gus
+    family-names: Saalfeld
+repository-code: "https://github.com/GusSaalfeld/anthropic-key-feature-analysis"
+license: MIT
+date-released: "2026-12-03"
+keywords:
+  - corpus linguistics
+  - register analysis
+  - key feature analysis
+  - multidimensional analysis
+  - science communication
+references:
+  - type: book-section
+    authors:
+      - family-names: Batchelor
+        given-names: J.
+      - family-names: Smith
+        given-names: J.
+    title: "Communicating science to the public: A comparison of lexicogrammatical features in student-produced and popular science misc/writing"
+    collection-title: "Liminality: The work of resilience in technical communication"
+    editors:
+      - family-names: Williams
+        given-names: M. F.
+      - family-names: Meloncon
+        given-names: L.
+    publisher:
+      name: WAC Clearinghouse
+    year: 2026
+    start: 183
+    end: 211
+    doi: "10.37514/TPC-B.2026.2869.2.08"

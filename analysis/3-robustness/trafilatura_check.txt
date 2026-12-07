@@ -1,0 +1,91 @@
+Check D: the three AI-lab corpora extracted with Trafilatura, tagged with MAT and MFTE, against the main results.
+
+Anthropic: 110 texts; mean words per text current 3498, Trafilatura 3194
+DeepMind: 48 texts; mean words per text current 914, Trafilatura 880
+OpenAI: 62 texts; mean words per text current 1576, Trafilatura 1538
+
+1. THEME FEATURES, Anthropic (Trafilatura) vs press releases / student reports (unchanged): 60 key feature-comparisons tested, 23 of them robust (*)
+   robust (*) that stay key in the same direction: 23 of 23
+   borderline (~) that cross the cut-off: 0 of 27
+   MFTE-only (m) that stay key in the same direction: 10 of 10
+   1  first-person pronouns          vs SPR    *  d +1.79 -> +1.82  holds
+   1  first-person pronouns          vs MICUSP *  d +1.48 -> +1.51  holds
+   1  proper nouns                   vs SPR    *  d -0.86 -> -0.73  holds
+   1  public verbs                   vs SPR    *  d -0.84 -> -0.84  holds
+   1  public verbs                   vs MICUSP *  d +0.78 -> +0.78  holds
+   1  activity verbs, % of verbs     vs SPR    m  d +0.74 -> +0.71  holds
+   2  contractions                   vs SPR    ~  d +0.99 -> +1.04  holds
+   2  contractions                   vs MICUSP *  d +1.66 -> +1.73  holds
+   2  adverbs                        vs SPR    *  d +1.20 -> +1.24  holds
+   2  adverbs                        vs MICUSP *  d +1.28 -> +1.31  holds
+   2  clausal and                    vs SPR    *  d +1.11 -> +1.12  holds
+   2  clausal and                    vs MICUSP ~  d +0.77 -> +0.78  holds
+   2  pro-verb do                    vs SPR    ~  d +0.80 -> +0.83  holds
+   2  pro-verb do                    vs MICUSP ~  d +0.73 -> +0.76  holds
+   2  pronoun it                     vs SPR    ~  d +1.13 -> +1.16  holds
+   2  pronoun it                     vs MICUSP ~  d +0.94 -> +0.98  holds
+   2  stranded prepositions          vs SPR    ~  d +0.67 -> +0.66  holds
+   2  stranded prepositions          vs MICUSP ~  d +0.84 -> +0.81  holds
+   2  indefinite pronouns            vs SPR    ~  d +0.66 -> +0.68  holds
+   2  indefinite pronouns            vs MICUSP ~  d +0.52 -> +0.54  holds
+   2  wh-clauses                     vs MICUSP *  d +0.99 -> +0.99  holds
+   2  omitted that                   vs MICUSP ~  d +0.90 -> +0.88  holds
+   2  private verbs                  vs MICUSP ~  d +0.71 -> +0.62  holds
+   2  demonstrative pronouns         vs MICUSP ~  d +0.59 -> +0.66  holds
+   2  imperatives                    vs SPR    m  d +0.99 -> +0.87  holds
+   2  imperatives                    vs MICUSP m  d +0.71 -> +0.60  holds
+   3  all nouns                      vs SPR    *  d -1.26 -> -1.24  holds
+   3  all nouns                      vs MICUSP ~  d -0.53 -> -0.54  holds
+   3  prepositions                   vs SPR    *  d -1.29 -> -1.40  holds
+   3  prepositions                   vs MICUSP ~  d -1.04 -> -1.16  holds
+   3  attributive adjectives         vs SPR    *  d -0.86 -> -0.92  holds
+   3  phrasal coordination           vs SPR    *  d -1.08 -> -1.09  holds
+   3  phrasal coordination           vs MICUSP *  d -1.11 -> -1.12  holds
+   3  nominalisations                vs MICUSP ~  d -0.67 -> -0.69  holds
+   3  finite verbs                   vs SPR    m  d +1.06 -> +1.01  holds
+   3  finite verbs                   vs MICUSP m  d +1.29 -> +1.21  holds
+   3  lexical verbs (Biber 2006 clas vs SPR    m  d +0.97 -> +0.92  holds
+   3  lexical verbs (Biber 2006 clas vs MICUSP m  d +1.48 -> +1.39  holds
+   3  activity verbs                 vs SPR    m  d +1.27 -> +1.20  holds
+   3  activity verbs                 vs MICUSP m  d +1.33 -> +1.25  holds
+   3  lexical density                vs SPR    m  d -1.00 -> -0.91  holds
+   4  lexical diversity (TTR)        vs SPR    ~  d +0.57 -> +0.84  holds
+   4  lexical diversity (TTR)        vs MICUSP ~  d +0.71 -> +0.94  holds
+   4  word length                    vs SPR    *  d -1.04 -> -1.00  holds
+   5  all passives                   vs SPR    *  d -0.82 -> -0.86  holds
+   5  all passives                   vs MICUSP *  d -1.52 -> -1.55  holds
+   5  agentless passives             vs SPR    *  d -0.76 -> -0.79  holds
+   5  agentless passives             vs MICUSP *  d -1.44 -> -1.46  holds
+   5  definite article the           vs SPR    ~  d -0.82 -> -0.86  holds
+   5  definite article the           vs MICUSP *  d -1.23 -> -1.27  holds
+   5  by-passives                    vs MICUSP ~  d -0.79 -> -0.80  holds
+   6  prediction modals              vs SPR    *  d +0.80 -> +0.83  holds
+   6  negation                       vs SPR    ~  d +0.63 -> +0.63  holds
+   6  suasive verbs                  vs SPR    ~  d +0.65 -> +0.68  holds
+   6  present tense                  vs SPR    ~  d +0.55 -> +0.51  holds
+   6  necessity modals               vs MICUSP *  d -0.81 -> -0.78  holds
+   6  be as main verb                vs MICUSP ~  d -0.60 -> -0.58  holds
+   7  linking adverbials             vs MICUSP ~  d -0.59 -> -0.53  holds
+   7  concessive subordinators       vs MICUSP ~  d -0.55 -> -0.51  holds
+   7  existential there              vs MICUSP ~  d -0.68 -> -0.68  holds
+   (mark m = MFTE-only feature, tested with MFTE on both extractions; key in the same direction = holds)
+
+2. DISTINCT FROM BOTH PEER LABS (both labs re-extracted with Trafilatura)
+   attributive adjectives   secure   DeepMind -1.52 -> -1.30; OpenAI -0.91 -> -0.96   still key against both
+   word length              secure   DeepMind -1.67 -> -1.70; OpenAI -1.26 -> -1.16   still key against both
+   lexical density          secure   DeepMind -1.64 -> -1.60; OpenAI -1.28 -> -1.09   still key against both
+   pronoun it                        DeepMind +0.88 -> +1.06; OpenAI +0.86 -> +0.85   still key against both
+   pro-verb do                       DeepMind +0.58 -> +0.79; OpenAI +0.58 -> +0.57   still key against both
+   indefinite pronouns               DeepMind +0.78 -> +0.80; OpenAI +0.74 -> +0.63   still key against both
+   demonstrative pronouns            DeepMind +0.71 -> +0.87; OpenAI +0.61 -> +0.69   still key against both
+   phrasal coordination              DeepMind -1.23 -> -1.34; OpenAI -0.76 -> -0.79   still key against both
+   all nouns                         DeepMind -1.29 -> -1.49; OpenAI -0.56 -> -0.45   NOT key against both
+   adverbs                           DeepMind +0.69 -> +0.93; OpenAI +0.60 -> +0.60   still key against both
+
+3. DIMENSION 1 (MAT), Anthropic vs ...: current -> Trafilatura
+   SPR      +1.45 -> +1.48
+   MICUSP   +0.95 -> +0.98
+   DeepMind +1.49 -> +1.73
+   OpenAI   +0.78 -> +0.70
+
+READING (rule D): the tested results do NOT depend on this study's extraction. Every theme feature was tested.

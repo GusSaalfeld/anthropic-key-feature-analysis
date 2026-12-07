@@ -1,0 +1,10 @@
+Codebook: communication verbs (code the [[verb]] in each line; one code per line)
+  A  reporting others' words or research (attribution)
+  B  the authors' own voice: reporting their work, pointing within the text, advising the reader
+  C  talking with a model (prompting, asking or telling a model)
+  D  a model's own communication (what the model said, wrote, acknowledged)
+  E  writing code or other artefacts (code, firmware, proofs)
+  F  naming ("a molecule called IgE")
+  G  not a communication sense (add, confirm = verify, maintain, predict = calculate)
+  H  other people communicating, narrated (not attribution of a claim)
+Blind sheet: communication verbs coding sheet.csv (corpus hidden, random order). Ids match communication verbs coded sample.csv.

@@ -1,0 +1,17 @@
+Agreement with Claude's codes, mapped to the short codes (irr 0.85; R 4.6.2)
+
+will: 46 of 50 rows compared (3 unsure, 1 empty); agreement 83%; Cohen's kappa 0.73 [95% CI 0.53, 0.89]; Krippendorff's alpha 0.73
+    id 86: second coder D, Claude S
+    id 27: second coder S, Claude D
+    id 46: second coder D, Claude S
+    id 51: second coder D, Claude S
+    id 139: second coder S, Claude R
+    id 63: second coder D, Claude S
+    id 115: second coder S, Claude D
+    id 24: second coder S, Claude D
+we, rows 1-50 (development set: the codebook was written on these rows): 48 of 49 rows compared (1 unsure, 0 empty); all 48 agree (95% CI for agreement 93-100%, exact)
+we, rows 51-75 (held-out test): 23 of 25 rows compared (2 unsure, 0 empty); all 23 agree (95% CI for agreement 85-100%, exact)
+imperatives: not coded yet (100 rows to compare)
+links: not coded yet (100 rows to compare)
+communication verbs, rows 1-50 (development set; second coder: Gemini, an AI model, not human): 47 of 49 rows compared (2 unsure, 0 empty); all 47 agree (95% CI for agreement 92-100%, exact)
+communication verbs, rows 51-75 (held-out test; second coder: Gemini, an AI model, not human): 24 of 25 rows compared (1 unsure, 0 empty); all 24 agree (95% CI for agreement 86-100%, exact)

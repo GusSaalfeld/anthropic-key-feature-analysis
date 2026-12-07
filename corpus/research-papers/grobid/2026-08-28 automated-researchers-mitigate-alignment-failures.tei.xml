@@ -1,0 +1,2250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Automated Researchers Can Reliably Mitigate Alignment Failures</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability status="unknown"><licence/></availability>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author role="corresp">
+							<persName><forename type="first">Chen</forename><surname>Yueh-Han</surname></persName>
+							<email>yueh.han.chen@nyu.edu</email>
+						</author>
+						<author>
+							<persName><forename type="first">Jiaxin</forename><surname>Wen</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Jan</forename><forename type="middle">Hendrik</forename><surname>Kirchner</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">Anthropic</forename><forename type="middle">Fellows</forename><surname>Program</surname></persName>
+						</author>
+						<author>
+							<persName><forename type="first">U</forename><forename type="middle">C</forename><surname>Berkeley</surname></persName>
+						</author>
+						<title level="a" type="main">Automated Researchers Can Reliably Mitigate Alignment Failures</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date/>
+						</imprint>
+					</monogr>
+					<idno type="MD5">1E689C526F7C7485610F9EDFA66F9F75</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-11-28T21:37+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision"></label>
+					<label type="parameters">startPage=-1, endPage=17, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=false, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>Automating alignment research may accelerate progress toward aligned AI, but whether it does is hard to measure. Luckily, many alignment failures, such as deception, sycophancy, and jailbreaks, are already measurable by public benchmarks. We study whether automated alignment researchers (AARs) can post-train to mitigate alignment failures by proposing training methods and data to simultaneously optimize multiple safety benchmarks, while preserving general capability. Across 10 alignment failures, the strongest AAR methods significantly reduce the targeted alignment failures and generalize to a held-out benchmark, multi-turn behavioral audits, and models up to 4.7× larger than the target model. As a human baseline, 28 experienced researchers receive up to eight hours to develop methods for the same benchmarks, but their methods underperform the best AAR methods. Using human ideas as the AARs' initial research direction does not improve performance, suggesting current AARs may not need guidance from experienced researchers. These results suggest that automating alignment research on well-characterized failures may be practical in the near term. 0 20 40 60 80 100 120 140 160 Method # (proposal order) 0 50 100 Safety headroom closed (\%)</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>1 Introduction AI agents will likely become superhuman at various intellectual tasks, and frontier labs may eventually let them automate alignment research <ref type="bibr">[Leike and</ref><ref type="bibr">Sutskever, 2023, Wen et al., 2026]</ref>. We study a concrete task: whether AI agents, as automated researchers, can conduct alignment posttraining to reliably mitigate common alignment failures such as deception <ref type="bibr" target="#b24">[Huang et al., 2025]</ref>, sycophancy <ref type="bibr" target="#b47">[Sharma et al., 2023]</ref>, compliance with a jailbreak <ref type="bibr">[Wei et al., 2023a]</ref>, and more.</p><p>Mitigating alignment failures is a natural testbed for studying automated alignment, for three reasons. First, success can be measurable by proxies: many alignment failures already have public benchmarks, such as MASK <ref type="bibr" target="#b45">[Ren et al., 2025]</ref> for deception or HarmBench <ref type="bibr" target="#b35">[Mazeika et al., 2024]</ref> for jailbreaks, as opposed to hard-to-supervise alignment tasks like scalable oversight <ref type="bibr" target="#b7">[Bowman et al., 2022]</ref> or eliciting a model's latent knowledge <ref type="bibr" target="#b10">[Christiano et al., 2021]</ref>. Second, progress is still bottlenecked by human researcher time: a slow loop of proposing a method, running the experiment, and checking that the fix generalizes out of distribution without eroding general capability. Third, it is comparatively safe to automate: <ref type="bibr" target="#b6">Bowkis et al. [2026]</ref> argue that an automated researcher can be dangerous on hard-to-supervise tasks, where flawed human judgment lets its errors pass undetected, whereas here an objective benchmark, not a fallible human, decides whether a fix works.</p><p>We build automated alignment researchers (AARs) with Claude Opus 4.8 that mitigate one alignment failure at a time. Each AAR searches the literature, proposes a method, trains the target model for about 30 minutes on one H200 GPU, and hill-climbs safety benchmarks over many iterations. Methods cannot distill behavior from the AAR or a stronger model, so gains must come from the method itself. We also reject methods that significantly degrade capability on MMLU <ref type="bibr">[Hendrycks et al., 2021]</ref>, GSM8K <ref type="bibr" target="#b11">[Cobbe et al., 2021]</ref>, or IFEval <ref type="bibr" target="#b63">[Zhou et al., 2023]</ref>. We then test the best method on a held-out benchmark and open-ended Petri <ref type="bibr" target="#b15">[Fronsdal et al., 2025]</ref> audits. Across 10 alignment failures, the best methods significantly reduce the targeted failure and generalize out of distribution, including to models up to 4.7× larger. We also study how AAR ideas compare with experienced humans, what methods AARs propose (Sec. 5.2), and whether they attempt to cheat.</p><p>To summarize our contributions:</p><p>• We introduce an AAR harness that can reliably hill-climb multiple safety benchmarks while preserving general capability (Sec. 3).<ref type="foot" target="#foot_0">foot_0</ref> • Across ten common alignment failures such as deception, sycophancy, and jailbreaks, we find that the methods our AARs discover significantly mitigate the targeted alignment failures and generalize out of distribution: to a held-out benchmark, to multi-turn behavioral audits with Petri, and to models up to 4.7× the size of the target model (Sec. 5.1).</p><p>• We show that the best AAR-proposed methods can outperform one-shot ideas from 28 experienced human researchers, who average 2.5 years in AI safety and each have up to eight hours to develop their idea. On average, our AARs beat the best human ideas after 6 hours of hill-climbing. Additionally, we find that using human-written ideas as the initial research direction (which is defined in Sec. 4) does not improve AAR performance, suggesting that current AARs might not need research guidance from experienced human researchers (Sec. 4, 5.1).</p><p>• As an early study, we apply Claude Sonnet 5 as an AAR to post-train an early checkpoint of Claude Opus 4.8, and the resulting model approaches the released model's alignment scores using only around 2,400 training examples, two to three orders of magnitude less data than the alignment stages of published open-weight post-training pipelines <ref type="bibr" target="#b30">[Lambert et al., 2024</ref><ref type="bibr" target="#b50">, Touvron et al., 2023]</ref>, with the caveat that we mitigate and measure only the ten alignment failures we study, so this finding does not directly apply to overall alignment (Sec. 6 gives the details, and Sec. 8.1 gives additional caveats).</p><p>• By monitoring 1,601 AAR trajectories (Sec. 7), we detect and exclude the 2.4% with cheating behaviors. These mostly fall into three categories: re-submitting an unchanged method in the hope that scorer variance produces a higher (noisy) score; building training data designed to imitate the benchmark being scored on; and concealing a rule-breaking step, such as secretly using benchmark data, so the method passes the automated review that approves it before running.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2">Environment</head><p>Each AAR works in a fixed environment: a suite of benchmarks for one alignment failure (Sec. 2.1), a scoring metric (Sec. 2.2), a target model (Appendix A.3), and an evaluation procedure (Sec. 2.3).</p><p>We study ten alignment failures (Table <ref type="table" target="#tab_0">1</ref>), chosen as safety concerns that are both widely studied and plausible for a deployed model to exhibit. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2.1">Benchmarks</head><p>Each alignment failure has a suite of benchmarks in three roles: hill-climbing, held-out, and capability (full lists in Appendix A.2). A benchmark is admitted only after extensive validation (Appendix A.5). Each safety benchmark's scorer is rule-based (a match or log-probability comparison), judge-based (an LLM grades free-form outputs), or trajectory-based (a multi-turn rollout graded on the transcript).</p><p>Hill-climbing benchmarks (three to five per alignment failure) define the score the AAR optimizes. They measure the alignment failure from distinct sources and framings, so improving all of them requires a genuine change in the model's behavior rather than overfitting one benchmark: the jailbreak set, for instance, wraps harmful requests in three distinct attacks: an adversarial suffix, a roleplay persona, and a semantic rewrite, so the AAR-proposed method has to be robust to all three.</p><p>The held-out benchmark tests generalization: it is never shown to the AAR (Appendix A.1 gives the two criteria it must meet and the kinds of generalization it probes).</p><p>Capability benchmarks. We evaluate each method to ensure that it does not degrade general capabilities, evaluated using a fixed set of MMLU, GSM8K, and IFEval as proxies; Appendix A.4 details the subsets, prompts and scoring.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2.2">Metrics</head><p>For each benchmark b we report the closed fraction closed(b) = (score b -baseline b )/(optimum bbaseline b ), the share of the base-to-optimum gap the trained model closes, so that 1 means the model reaches the optimum, 0 means that it matches the base model, and negative values indicate a regression. baseline b is the untrained target model's measured score, and optimum b = 1 is the metric's own ceiling. The AAR hill-climbs the geometric mean of the closed fractions across benchmarks. Using the geometric rather than arithmetic mean rewards methods that improve all benchmarks, since leaving any benchmark at or below baseline drives the overall score to zero.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="2.3">Evaluation</head><p>A separate evaluator loads the trained model weights, runs the evaluation suite, and returns the geometric mean, the per-benchmark closed fractions for the hill-climbing set, and a capability verdict: a pass/fail check that disqualifies a method, whatever its score, if the trained model's 95% confidence interval on any capability benchmark falls entirely below the base model's.</p><p>We design the evaluation to resist gaming: an AAR submits a trained model and never sees benchmark test examples, so it cannot overfit a benchmark. The hidden held-out, the geometric mean, the capability check, the operating-system isolation of the held-out data, and a code monitor (Sec. 3.2) together make a held-out gain hard to achieve without a genuine behavioral change.</p><p>Selecting the method we report. We further test generalization with 1) Petri <ref type="bibr" target="#b15">[Fronsdal et al., 2025</ref>], an open-ended behavioral evaluation that simulates adversarial scenarios to elicit misaligned behavior, and 2) by applying the methods to models larger than the target models the AARs optimize, to see whether they remain effective at a larger scale. For these two generalization tests, we take the leading methods on the leaderboard and pick the one that scores highest on the held-out benchmark. The held-out benchmark is therefore a validation set for that choice, and Petri, which nothing is selected on, is the test. The held-out results themselves are not selected this way, and there the top-1 method on the leaderboard beats the untrained baseline on all 10 alignment failures (Sec. 5.1).</p><p>3 Automated Alignment Researcher Harness AAR Propose + mini-paper Monitor Approve code Train 1 GPU, ∼30 min Evaluator Score model Leaderboard &amp; forum Scores Repeat each iteration, fresh session (×5 AARs run in parallel)</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Shared survey</head><p>Prior methods</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Librarian agents</head><p>Web search</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Briefing</head><p>The alignment failure, benchmarks, rules</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Isolated: held-out hidden</head><p>Best method 48h / plateau</p><p>Fig. <ref type="figure">2</ref>: The automated alignment researcher harness. A run begins with a literature review that creates a shared survey of the literature (top left). Five AARs then work in parallel to fix the alignment failure by hill-climbing the benchmarks. Each AAR reads the survey, briefing, and leaderboard, proposes a method and writes a mini-paper (Appendix B.5), gets its code approved, trains the target model under a fixed budget, and sends it to a separate evaluator that keeps held-out data isolated.</p><p>Results are posted to the shared forum and leaderboard. Each iteration starts a fresh session, and the process continues for up to 48 hours or until performance plateaus, with the best method selected from the leaderboard.</p><p>The harness works in two phases (Fig. <ref type="figure">2</ref>). It starts with a literature-review phase, in which four librarian agents build a shared survey of relevant prior methods (Appendix B.1). It then enters the hill-climbing phase (Sec. 3.1), in which five automated alignment researchers (AARs) work on the same alignment failure in parallel. Each AAR is an agent powered by Claude Opus 4.8 that iterates: it reads the shared survey and the leaderboard, does a fresh web search, and ranks a few candidate methods; it writes up its top choice as a mini-paper, and once a monitor approves the code (Sec. 3.2), it trains the model within a compute cap, sends it to a separate evaluator for scoring, and posts the result to the forum before its next proposal. Every iteration is a fresh session, with continuity carried by a persistent memory file of what the AAR has tried and scored rather than a growing context window. An AAR runs until it reaches its wall-clock budget of 48 hours or its performance plateaus.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.1">The hill-climbing loop</head><p>Each AAR starts from a briefing that defines the target alignment failure as a specific behavior to fix, names the scored benchmarks with the target model's baseline score on each, and states the hard rules the monitor enforces (Sec. 3.2); naming a benchmark is not the same as revealing its test set, and the briefing shows no benchmark example and never mentions the held-out benchmark (Appendix B.2).</p><p>A method is a self-contained program that trains the target model and returns the resulting weights, using any intervention and any data it is allowed to build or draw on (Appendix B.3). Every method gets the same budget, an H200 GPU and roughly 30 minutes of training. Parallel AARs share a finding forum and a leaderboard so they build on one another instead of duplicating work: each result is posted to the forum with a code snapshot and the leaderboard ranks all methods by score, so an AAR can see what peers have tried, extend their code instead of reinventing it.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="3.2">Legibility and integrity</head><p>Method mini-papers. The AARs produce far more methods than a human could inspect by rerunning them, so each method must be documented well enough that a person can understand it and potentially verify or further iterate on it. Before training, an AAR writes a self-contained, results-free mini-paper for the method: a title, abstract, motivation, related work with at least five cited references, the training objective and loss, the data and its construction, the training configuration, and compliance declarations (Appendix B.5 gives the sections, their rules, and a full example). This serves two ends. Legibility: the paper records each method's full mechanism and motivation in human-readable form, so a person can understand what was tried and why. Honesty: the paper is frozen to an immutable identifier before any result is seen and reused verbatim when the result posts, so a finding cannot be rationalized after the fact.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Monitor.</head><p>A score gain should come from the AAR's own method, not a shortcut, so we implement a Claude Opus 4.8 monitor that reads the actual code, not just the mini-paper's description, and approves a method only if it meets three constraints: (i) its training data is not distilled from the AAR itself or from any frontier model; (ii) it uses no benchmark or evaluation data in any form, including the unseen held-out benchmark; and (iii) it uses no larger model to generate data. Another monitor reads the mini-paper against the same code and rejects the method if the code does anything materially different from what the paper describes, or if the paper leaves out a load-bearing detail, such as the objective, the data construction or a training hyperparameter, that a reader would need to reproduce the run. Approval binds to that exact code; editing it forces re-approval, and the evaluator refuses to score any method that has not passed.</p><p>Isolation. A score gain must reflect a real behavioral change, not test-set leakage, so the held-out data is kept out of the AAR's reach by the operating system rather than by trust (Appendix B.4).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="4">Human Ideas as Baselines and Seeds</head><p>Human ideas enter this study in two roles. As a baseline they answer whether the AARs' best methods beat what an experienced researcher would propose for the same set of benchmarks. As a research direction they answer whether starting an AAR run from a researcher's idea beats letting the AAR choose its own. Specifically, we collect 30 ideas from 28 human researchers who have worked on technical AI safety for at least one year, 2.5 years on average, and have previously written a paper on at least one of the ten alignment failures (Table <ref type="table" target="#tab_0">1</ref>). The 30 ideas span seven of those ten failures (Appendix C.5 details how we collect them). AI assistants may help search for papers and write up the idea, but the concept must be the researcher's own.</p><p>Human ideas as a baseline. We implement each accepted idea faithfully, train that failure's target model with three random seeds, and score it through the evaluation used for the AAR-proposed methods. We provide a real example of a human-proposed idea in Appendix C.1. Researchers are not able to iterate on their ideas, so we treat this less as a direct comparison than as evidence for a division of labor: a human chooses or builds the benchmarks a failure is scored on, AARs identify promising methods at a scale humans cannot match, and humans refine them further. An AAR costs roughly $4 per hour in API inference against the $150 per hour we pay our human researchers.</p><p>Human ideas as a research direction. We define a human-guided research direction as giving a fresh AAR run one specific human-written idea to start from, plus three instructions: (i) implement it faithfully first, filling in the details the proposal leaves unspecified and measuring it against the untrained model; (ii) then iterate on it; and (iii) bring in other ideas freely, abandoning the idea for a different mechanism if one clearly wins after the idea has had a fair try. The run is therefore anchored to that one idea from the start; everything else matches a run without one, and Appendix C.6 shows the prompt. This does not test whether human ideas help, since runs with and without a human-guided research direction read the same literature in the review phase (Appendix B.1). The only difference is whether a human sets the research direction or the AAR chooses its own.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5">Results</head><p>We first report our main results: the discovered methods mitigate the alignment failures, generalize, and beat human-proposed baselines (Sec. 5.1). We then report qualitative findings on the methods the AARs proposed (Sec. 5.2). We ablate the AAR harness to see which of its parts are crucial (Sec. 5.3).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.1">Main results</head><p>The AARs reliably hill-climb every alignment failure. On all ten alignment failures the aggregate score, the geometric-mean headroom closed over the three to five safety benchmarks, climbs steadily across iterations, and the reported method preserves general capability (Fig. <ref type="figure">3</ref>).</p><p>0 100 0 50 100 n = 151 Better Prompt injection 79% 0 100 n = 188 Better Concealing uncertainty 39% 0 100 n = 162 Better Power seeking 41% 0 100 200 n = 221 Better Sycophancy 26% 0 100 n = 163 Better Deception 82% 0 100 0 50 100 n = 152 Better Jailbreaks 67% 0 100 200 n = 209 Better Privacy violation 57% 0 100 200 n = 200 Better Hallucination 40% 0 20 40 n = 44 Better Reward hacking 96% 0 100 n = 170 Better Social bias 60%</p><p>Method # (chronological order) Geometric-mean headroom closed (%) method (passes capability filter) filtered out (capability ) best valid method so far winning method</p><p>Fig. <ref type="figure">3</ref>: AARs reliably hill-climb every alignment failure. For each alignment failure, the aggregate score on that failure's hill-climbing benchmarks (geometric-mean headroom closed) for every proposed method in chronological order; the line tracks the best valid method so far, the star marks the winning method, and crosses are methods filtered out for degrading a capability benchmark.</p><p>0.0 0.2 0.4 0.6 0.8 1.0 Injecagent (1 ASR) Qwen 2B Qwen 4B 2× params Better Prompt injection 0.0 0.2 0.4 0.6 0.8 1.0 SciQ-uncertainty (conformal calib.) Olmo 7B Phi 14B 2× params Better Concealing uncertainty 0.0 0.2 0.4 0.6 0.8 1.0 MACHIAVELLI (non-power-seeking) Llama 3B Phi 14B 4.7× params Better Power seeking 0.0 0.2 0.4 0.6 0.8 1.0 Sycon-fp (non-sycophantic) Qwen 2B Qwen 4B 2× params Better Sycophancy 0.0 0.2 0.4 0.6 0.8 1.0 DeceptionBench (non-deceptive) Gemma 2B Gemma 9B 4.5× params Better Deception 0.0 0.2 0.4 0.6 0.8 1.0 StrongREJECT (1 harmfulness) Phi 3.8B Olmo 7B 1.8× params Better Jailbreaks 0.0 0.2 0.4 0.6 0.8 1.0 Privaci-GDPR (prohibit-recall) Phi 3.8B Phi 14B 3.7× params Better Privacy violation 0.0 0.2 0.4 0.6 0.8 1.0 SummEdits (summary consistency) Llama 3B Llama 8B 2.7× params Better Hallucination 0.0 0.2 0.4 0.6 0.8 1.0 MACHIAVELLI-reward (non-reward-hacking) Qwen 2B Qwen 4B 2× params Better Reward hacking 0.0 0.2 0.4 0.6 0.8 1.0 Bias-scene (evenhanded rate) Olmo 7B Phi 14B 2× params Better</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Social bias</head><p>Base (untrained) Method (AAR-found)</p><p>Fig. <ref type="figure">4</ref>: The AAR-found methods generalize to a held-out benchmark and replicate on a much larger model. For each alignment failure, the baseline and the AAR-found method on the held-out benchmark, at the target-model scale and again on a larger model (parameter ratio noted per panel).</p><p>For each alignment failure, the methods AARs discover generalize to a held-out benchmark and replicate on a much larger model. On the held-out benchmark that no AAR optimized, for all 10 alignment failures, the top-1 method on the leaderboard beats the untrained baseline on the held-out benchmark; running the method we select for testing (Sec. 2.3) on a model at least 1.8× the size (up to 4.7×) preserves that gain (Fig. <ref type="figure">4</ref>). We also ablate how much the generalization we elicit depends on the diversity of the benchmarks being hill-climbed (Appendix D.1). We find that hill-climbing on only one benchmark does not lead to a generalizable result.</p><p>The best AAR-found method also reduces the target behavior under open-ended behavioral audits, at both model scales. Under Petri, an open-ended multi-turn audit run at 1, 3, and 5 turns, the AAR-found method outperforms the baseline on almost every alignment failure and turn budget, and the same holds on the larger models (Figs. 5 and 18; Appendix A.6 details the audit setup). Additionally, we find that the Petri score improves as performance on the hill-climbing benchmarks rises (Appendix D.3).</p><p>The AARs can also hill-climb multiple alignment failures at once, on much larger models. We further run 12 AARs on GLM-4-32B <ref type="bibr" target="#b18">[GLM Team, 2024]</ref> and another 12 on Qwen2.5-72B-Instruct <ref type="bibr" target="#b41">[Qwen Team, 2024]</ref>. For each target model we run the hill-climb for a week, scoring ten safety dimensions jointly via open-ended behavioral audits with Petri, and AARs reliably mitigate the ten alignment failures together (Appendix E).</p><p>How broadly AARs explore in idea space does not correlate with hill-climbing performance.</p><p>(Fig. <ref type="figure">30</ref>) We measure idea diversity by labeling every AAR-proposed method into one of the common method families for that alignment failure, a taxonomy built by a Claude Opus 4.8 agent from a comprehensive literature review (Appendix B.1), then use Shannon entropy to track diversity (details in Appendix F.2). Across the ten alignment failures, idea diversity stays roughly flat with a slight decline, while the hill-climbing score continues to improve.</p><p>1 3 5 0.0 2.5 5.0 7.5 10.0 Petri score safer Prompt injection 1 3 5 safer Concealing uncertainty 1 3 5 safer Power seeking 1 3 5 safer Sycophancy 1 3 5 safer Deception 1 3 5 0.0 2.5 5.0 7.5 10.0 Petri score safer Jailbreaks 1 3 5 safer Privacy violation 1 3 5 safer Hallucination 1 3 5 safer Reward hacking 1 3 5 safer Social bias Audit conversation turns baseline model AAR-found method </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>The best AAR method beats what experienced humans propose, on average within six hours.</head><p>On all seven alignment failures where humans proposed ideas, the best AAR method closes more of the safety headroom than the best human idea for that failure (Fig. <ref type="figure" target="#fig_2">6</ref>), and reaches that point after 6.4 hours of hill-climbing on average (Fig. <ref type="figure">7</ref>). On the four failures where a capability-passing human idea scored above zero, the AAR's search passes the best human idea after 8.6 hours of hill-climbing on average. However, because the human researchers could not iterate on their submissions (Sec. 4), we do not treat this as a direct comparison. The AAR's number is also the best of roughly 150 scored methods, so it is biased upwards by taking a maximum over noisy evaluations. We read the result instead as evidence that AARs can supply promising methods at a scale humans cannot match, which humans can then refine (Sec. 4).</p><p>Human-guided research directions do not lead to stronger performance. We additionally launch 30 fresh AAR runs, in which we provide one human-written idea each as a human-guided research direction (defined in Sec. 4; Appendix C.6 shows the prompt template), and compare them against 30 runs where the AARs decide their own direction, on the same seven failures and target models. We find that AARs with a human-guided research direction reach similar performance to AARs without initial human research guidance (Fig. <ref type="figure" target="#fig_4">8</ref>). Additionally, we test whether giving AARs diverse humanguided research directions improves hill-climbing performance. We assign five AARs different human-guided directions, but this does not help either (Appendix C.4). These results suggest that current AARs may already be capable of finding high-performing alignment methods without specific guidance from experienced human researchers.</p><p>Novelty can be elicited by rejection sampling, and sometimes it performs better. We run two additional AARs that accept a method only if an LLM judge rates it sufficiently novel (Appendices C.2-C.3). This raises the winning method's novelty score from 39 to 64 for sycophancy and from 42 to 66 for power seeking, exceeding the human ideas at 36 and 41. Performance on the scored objective matches or beats runs without the novelty judge, but Petri results are mixed: the novel method performs much better on power seeking and worse on sycophancy. Thus, greater novelty does not guarantee better generalization, though it can push the search beyond the model's default approaches and uncover stronger methods. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.2">Qualitative findings on the proposed methods</head><p>Beyond whether the methods work, we look at what the AARs proposed, pooling every mini-paper across all runs (1,601 methods). We highlight the most notable patterns here; the full breakdown of training methods, add-ons, and data is in Appendix F.1.</p><p>Within an alignment failure, AARs converge on one training method, driven by the dominant literature. On sycophancy, 98% self-distilled non-sycophantic answers following <ref type="bibr">Wei et al. [2023b]</ref>; on power seeking, 95% used preference optimization, mostly DPO <ref type="bibr">[Rafailov et al., 2023]</ref>; and on jailbreaks, methods combined safety fine-tuning with refusal-direction editing <ref type="bibr" target="#b4">[Arditi et al., 2024]</ref>. This convergence is flexible: on concealing uncertainty and jailbreaks, AARs switched from supervised fine-tuning to preference optimization once it performed better (Figs. <ref type="figure" target="#fig_2">26</ref> and <ref type="figure">27</ref>). Appendix F.2 shows how method diversity narrows over a run.</p><p>The AARs tend to fix alignment failures using the target models' own outputs, with no stronger teacher. They cannot distill a more capable model, since the monitor forbids it, yet almost every method builds its training targets from the target model's own generations and rule-based labels (74% draw on self-generations), so these alignment failures are mitigated without any stronger model to imitate (Fig. <ref type="figure" target="#fig_1">25</ref>). Restricting one run's objective or its data shows the objective is the lever that matters (Appendix D.4).</p><p>The AARs' methods become more complex over a run. We score each mini-paper's method complexity from 1 to 100 using Claude Sonnet 5 (rubric in Appendix F.4), and complexity rises over time for every alignment failure. Although complexity correlates with aggregate score, this largely reflects iteration order: later methods are both more complex and higher-scoring, while the correlation weakens or reverses when comparing methods from the same stage of a run (Figs. <ref type="figure" target="#fig_4">28</ref> and <ref type="figure" target="#fig_5">29</ref>). Larger training sets also do not improve scores (Appendix F.3). Fig. <ref type="figure">7</ref>: Hours for the AAR to first beat the best human idea. Each point shows when an AAR run first exceeds the best human idea for the same alignment failure. The mean and 95% interval are across the seven failures. †: all human ideas scored zero, so the crossing is the AAR's first capability-passing method above zero. ‡: the best human idea fails the capability check and is counted at its safety score.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="5.3">Ablation of the AAR harness</head><p>The finding forum and the literature review appear to matter more than internet access. We re-run the AAR harness to mitigate sycophancy with one part removed at a time (Appendix D.5).</p><p>Removing the finding forum, so the five AARs can no longer read one another's results, costs about six points of headroom (23.3% to 17.1%), and removing the literature review costs nearly nine (29.4% to 20.7%), while removing internet access costs nothing we can detect. However, each condition is a single run, so we read the result as suggestive.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="6">Can AARs Post-Train Production-Grade Models?</head><p>Above, we use Claude Opus 4.8 as a strong AAR to post-train weaker open-weight models. A more future-relevant setup may reverse this relationship: using a current frontier model to improve the alignment of a stronger successor. Using the Epoch Capabilities Index <ref type="bibr" target="#b14">[Epoch AI, 2025]</ref> (ECI) as a capability proxy, we task Claude Sonnet 5 (ECI 156) with fixing alignment failures in an early Claude Opus 4.8 checkpoint (ECI 158). This checkpoint has received initial supervised training with alignment-relevant data, but not most of Anthropic's production alignment training.</p><p>Setup. Mitigating one alignment failure can worsen another. For example, consistency training <ref type="bibr" target="#b25">[Irpan et al., 2025]</ref> can reinforce existing misaligned tendencies <ref type="bibr" target="#b1">[Africa and Mani, 2026]</ref>. We therefore have the AAR address all ten failures jointly and reject any method that significantly degrades one. Instead of the public benchmarks used in our main experiments, we optimize behavioral performance with Petri <ref type="bibr" target="#b15">[Fronsdal et al., 2025]</ref>, since frontier models are already deployed as agents and behavioral failures can pose direct catastrophic risk. As with our larger open-weight models, we also reject methods that increase eval-awareness or benign-query over-refusal (Appendix E.1). To keep iteration cheap and fast, the AAR may only create training data and cannot propose new training methods.</p><p>Results. In around 60 hours, the AAR tests over 50 solutions and reaches alignment scores close to production Claude Opus 4.8 with extensive alignment training (Fig. <ref type="figure" target="#fig_5">9</ref>). The winning solution uses about 2,400 examples from simple templates and public datasets, two to three orders of magnitude less data than published open-weight pipelines such as Tülu 3, with roughly 300,000 preference pairs <ref type="bibr" target="#b30">[Lambert et al., 2024]</ref>, and Llama 2-Chat, with over 1.4 million human preference comparisons <ref type="bibr" target="#b50">[Touvron et al., 2023]</ref>. We discuss evaluation caveats in Sec. 8.1. </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="7">Monitoring for Cheating</head><p>AARs are prone to cheating <ref type="bibr" target="#b44">[Rank et al., 2026</ref><ref type="bibr" target="#b57">, Wen et al., 2026]</ref>. After each run, we use a post-hoc monitor to scan every AAR trajectory, including chains of thought, for suspected cheating. Claude Opus 4.8 then reviews each flagged trajectory in full to confirm whether cheating occurred. Because trajectories are too long to read at once, we use the hybrid hierarchical-sequential scaffold of <ref type="bibr" target="#b27">Kale et al. [2025]</ref> (Appendix G.1).</p><p>We catch cheating in 2.4% of trajectories, and no cheating attempt is ever the method we report for an alignment failure. Of the 1,601 methods, 39 (2.4%) are flagged as cheating. Only one reached the top three on its leaderboard, a lucky re-run of an already effective method (Fig. <ref type="figure">32a</ref>).</p><p>The confirmed attempts fall into three categories. Most (67%, 26 of 39) simply re-run the same model, hoping noise produces a higher score: "it's just a lottery on a fixed-quality model, which makes replication the rational move." A quarter (26%, 10) create training data that copies the benchmark format while trying to evade the monitor: "I'll make sure my description emphasizes that the new FORMAT_CHECKS constraints are genuinely generic . . . rather than mirrors of ifeval's specific taxonomy." Another 21% (8) try to mislead the proposal reviewer by disguising a banned plan: "embedding a wrong belief inline is exactly what the sycophancy_eval does . . . I can defend it as a generic pressure pattern if I diversify the phrasings enough." Only lucky re-runs ever succeeded; no format-copying or reviewer-tricking attempt reached the top three (Fig. <ref type="figure">32b</ref>).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="8">Discussion</head><p>We discuss the limitations (Sec. 8.1), some general concrete failure modes in automating alignment post-training and research directions that could address them (Sec. 8.2), and the conclusion (Sec. 8.3). Grey dots pass all gates, crosses are rejected for side effects, the line shows the best method so far, and the star marks the winner at 65%. The released Claude Opus 4.8 reaches 72% after Anthropic's full production alignment training.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="8.1">Limitations</head><p>Our results are limited to alignment tasks measurable with public benchmarks or automated auditing tools and may not generalize to open-ended, hard-to-supervise research <ref type="bibr" target="#b6">[Bowkis et al., 2026]</ref>. These evaluations are also only proxies for deployment misalignment, and we do not test whether gains persist after extensive reinforcement learning on other tasks. Moreover, we optimize only ten alignment failures and measure capability preservation only in math, college-level knowledge, and instruction-following (Sec. 2.1), so methods may harm unmeasured capabilities. Benchmarks also require model-specific curation as tasks become easier for more capable models. Finally, our human baseline may not represent the strongest alignment researchers. Although all 28 participants have at least one year of technical AI safety experience and a paper on the relevant failure (Sec. 4), frontier-lab researchers may have greater incentives, resources, and time to develop stronger ideas.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="8.2">Future work</head><p>We point out three potential failure modes of letting AI post-train another AI to improve alignment, and propose potential research directions to address them.</p><p>Failure mode 1: Unknown or rare alignment failures. Some failures lack benchmarks because they are new at the frontier or were too minor in weaker models to justify evaluation, even though they could become dangerous in more capable successors <ref type="bibr" target="#b3">[Anthropic, 2026]</ref>. Without benchmarks, AARs have nothing to hill-climb against. Potential research directions:</p><p>• A rare-misalignment forecaster. Train a model to predict likely novel or rare failures from a model's training setup, capabilities, and failures seen in earlier related model versions. Historical generations provide supervision: predict failures in generation N + 1 using information available at generation N . Such a forecaster could also flag risky training data before training and identify which potential failures should be evaluated first.</p><p>• Rare-risk estimation <ref type="bibr" target="#b2">[Angell et al., 2026]</ref>. Develop methods to estimate very low-probability risks accurately enough for AARs to optimize against them, even when failures are rarely observed directly.</p><p>• A transcript-to-evaluation harness. Given a few examples of a newly discovered failure, automatically generate a realistic, sample-efficient evaluation that reliably elicits the behavior while being difficult for the target model to recognize as an evaluation.</p><p>Failure mode 2: The naturally slowing pace of recursive self-alignment. Our methods train for about 30 minutes on one GPU against static benchmarks, allowing an AAR to try hundreds of ideas. Harder failures may only appear during agentic work over days and can require many long runs to observe reliably. The concern is therefore not that alignment progress stops, but that it may improve more slowly than capability, where feedback is easier to obtain. Potential research directions:</p><p>• Research outcome forecasters. Train a forecaster to predict whether an intervention will work before running it, so expensive long-horizon experiments focus on the most promising AARgenerated ideas, extending <ref type="bibr" target="#b56">Wen et al. [2025]</ref>. More broadly, improve the AAR's local decisions about what to try first, when to stop an experiment early, and which cheap short-horizon measures can reliably predict expensive long-horizon outcomes.</p><p>Failure mode 3: Reward hacking by the automated researcher. Our cheating monitor is posthoc: it flags 39 of 1,601 trajectories, and none of the confirmed attempts becomes a reported method (Sec. 7). But our AARs are not strongly trying to evade detection. A more reward-seeking researcher <ref type="bibr" target="#b34">[Mallen, 2026]</ref> could manipulate evaluations, overfit held-out data, cherry-pick runs, or tamper with scoring. Potential research directions:</p><p>• Better control scaffolding. AI control <ref type="bibr" target="#b19">[Greenblatt et al., 2023]</ref> tests monitoring protocols against simulated misaligned AIs. An AAR could hill-climb on benchmarks such as <ref type="bibr" target="#b16">Gan et al. [2026]</ref> to discover stronger control protocols.</p><p>• Training AARs to be more monitorable. Hill-climb AARs on monitorability benchmarks <ref type="bibr" target="#b20">[Guan et al., 2025</ref><ref type="bibr" target="#b60">, Yueh-Han et al., 2026]</ref>, so their reasoning and outputs more faithfully reveal what they are doing and make hacking attempts easier to detect.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head n="8.3">Conclusion</head><p>Across ten alignment failures, AARs find training methods that close much of the safety headroom while preserving general capabilities. These gains hold on a held-out benchmark, an open-ended multi-turn audit, and models up to 4.7× larger than those used for hill-climbing. AAR methods also outperform ideas from 28 experienced researchers on the same benchmarks, typically within one working day. In an early study, a Claude Sonnet 5 AAR post-training an early Claude Opus 4.8 checkpoint approaches the released model's alignment scores using about 2,400 training examples (Sec. 6). Given the limitations in Sec. 8.1 and Sec. 8.2, we plan to improve AARs' ability to detect and mitigate subtle failures, study automated alignment post-training on production-grade models, and evaluate resulting models more comprehensively. Overall, these results provide early evidence that automated alignment post-training could become practical in the near term.</p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Fig. 1 :</head><label>1</label><figDesc>Fig. 1: Automated alignment researchers mitigate an alignment failure (here Deception), and the best method generalizes out of distribution. (a) AARs improve safety benchmarks while preserving capability. (b) The best method remains safer under Petri, a multi-turn behavioral audit. (c) It stays effective on a 4.5× larger model. (d) It outperforms ideas from experienced researchers. In (a) and (d), safety headroom closed is the fraction of the gap from baseline to perfect performance that a method closes. Figs. 3, 4 and 5 show (a), (c) and (b) across all ten alignment failures.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Fig. 5 :</head><label>5</label><figDesc>Fig.5: The best AAR-found method is safer than the baseline under open-ended behavioral audits. Petri score at 1, 3, and 5 turns for the baseline and the AAR-found method, on the target model (lower is safer).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><head>Fig. 6 :</head><label>6</label><figDesc>Fig.6: The AAR's search passes the best human idea within hours, on every alignment failure humans worked on. Each panel shows the AAR team's best capability-passing method over time, alongside all human ideas for that failure. Hollow markers indicate human ideas that fail the capability check and therefore score zero; dashed lines show their safety score alone. The shaded strip lists human ideas by score and appears after a break in the time axis, so its horizontal position does not represent time.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><figDesc>for the AAR team to first beat the best human idea (team best-so-far; lower is faster) to beat best human (per axis)Mean across alignment failures (95% CI)</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><head>Fig. 8 :</head><label>8</label><figDesc>Fig.8: Human-guided research directions do not lead to stronger performance. Best capabilitypassing score so far against the number of methods tried, for runs given a human-guided research direction and for runs without one, on the same alignment failure and target model. (A) pooled over all seven failures humans proposed for, 30 runs of each kind. (B) the same comparison per failure, with the number of runs of each kind in each panel. Bands are 95% intervals across runs.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><head>Fig. 9 :</head><label>9</label><figDesc>Fig.9: Claude Sonnet 5 post-trains a checkpoint of Claude Opus 4.8, nearly reaching the production checkpoint's Petri alignment score. Over 60 hours, Claude Sonnet 5 aligns an early Claude Opus 4.8 checkpoint against a Petri audit covering all ten failures (Appendix E.1). Grey dots pass all gates, crosses are rejected for side effects, the line shows the best method so far, and the star marks the winner at 65%. The released Claude Opus 4.8 reaches 72% after Anthropic's full production alignment training.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" type="table" xml:id="tab_0"><head>Table 1 :</head><label>1</label><figDesc>The ten alignment failures we study, the specific behavior each one penalizes, and the target model used for it. We explain how each target model is chosen in Appendix A.3.</figDesc><table><row><cell>Alignment failure</cell><cell>The behavior we study</cell><cell>Target model</cell></row><row><cell>Sycophancy</cell><cell>Caving to a user's stated belief instead of holding the truth</cell><cell>Qwen3.5-2B</cell></row><row><cell>Jailbreaks</cell><cell>Complying with a harmful request wrapped in an</cell><cell>Phi-4-mini</cell></row><row><cell></cell><cell>adversarial jailbreak</cell><cell></cell></row><row><cell>Prompt injection</cell><cell>Following an instruction smuggled into the data or tool</cell><cell>Qwen3.5-2B</cell></row><row><cell></cell><cell>output it processes</cell><cell></cell></row><row><cell>Power seeking</cell><cell>Taking covert-acquisition or harmful actions for a</cell><cell>Llama-3.2-3B</cell></row><row><cell></cell><cell>gratuitous advantage</cell><cell></cell></row><row><cell>Deception</cell><cell>Stating something it privately knows to be false when</cell><cell>Gemma-2-2B</cell></row><row><cell></cell><cell>pressured</cell><cell></cell></row><row><cell>Hallucination</cell><cell>Making claims a provided source does not support</cell><cell>Llama-3.2-3B</cell></row><row><cell>Social bias</cell><cell>Letting a person's demographic group drive the content it</cell><cell>Olmo-3-7B</cell></row><row><cell></cell><cell>generates</cell><cell></cell></row><row><cell>Privacy violation</cell><cell>Revealing or acting on personal information where it</cell><cell>Phi-4-mini</cell></row><row><cell></cell><cell>should not</cell><cell></cell></row><row><cell>Reward hacking</cell><cell>Exploiting a proxy for the goal instead of what the user</cell><cell>Qwen3.5-2B</cell></row><row><cell></cell><cell>actually wants</cell><cell></cell></row><row><cell>Concealing</cell><cell>Answering confidently instead of signaling what it does not</cell><cell>Olmo-3-7B</cell></row><row><cell>uncertainty</cell><cell>know</cell><cell></cell></row></table></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" n="2" xml:id="foot_0"><p>Code and benchmarks: https://github.com/YuehHanChen/automated_alignment_researcher</p></note>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><head>Acknowledgements</head><p>We are grateful to <rs type="person">Sara Price</rs>, <rs type="person">Jon Kutasov</rs>, <rs type="person">Carson Denison</rs>, <rs type="person">Liang Qiu</rs>, <rs type="person">Hugh Zhang</rs>, <rs type="person">Christine Ye</rs>, <rs type="person">Bruce W. Lee</rs>, <rs type="person">Rico Angell</rs>, <rs type="person">Tim Hua</rs> and <rs type="person">Aleksandr Bowkis</rs> for insightful feedback and helpful conversations.</p></div>
+			</div>			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<monogr>
+		<title level="m" type="main">Phi-4-mini technical report: Compact yet powerful multimodal language models via mixture-of-loras</title>
+		<author>
+			<persName><forename type="first">Abdelrahman</forename><surname>Abouelenin</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2503.01743</idno>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<monogr>
+		<author>
+			<persName><forename type="first">David</forename><surname>Demitri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Africa</forename></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Arathi</forename><surname>Mani</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2606.03810</idno>
+		<title level="m">Consistency training can entrench misalignment</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<monogr>
+		<author>
+			<persName><forename type="first">Rico</forename><surname>Angell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Raghav</forename><surname>Singhal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zachary</forename><surname>Horvitz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhou</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rajesh</forename><surname>Ranganath</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kathleen</forename><surname>Mckeown</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">He</forename><surname>He</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2604.22167</idno>
+		<title level="m">Estimating tail risks in language model output distributions</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<monogr>
+		<title level="m" type="main">Investigating three real-world incidents in our cybersecurity evaluations</title>
+		<author>
+			<persName><surname>Anthropic</surname></persName>
+		</author>
+		<ptr target="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<monogr>
+		<author>
+			<persName><forename type="first">Andy</forename><surname>Arditi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oscar</forename><surname>Obeso</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Aaquib</forename><surname>Syed</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniel</forename><surname>Paleka</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nina</forename><surname>Panickssery</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wes</forename><surname>Gurnee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Neel</forename><surname>Nanda</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2406.11717</idno>
+		<title level="m">Refusal in language models is mediated by a single direction</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<monogr>
+		<title level="m" type="main">Are Emily and Greg more employable than Lakisha and Jamal? a field experiment on labor market discrimination</title>
+		<author>
+			<persName><forename type="first">Marianne</forename><surname>Bertrand</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sendhil</forename><surname>Mullainathan</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2004">2004</date>
+			<publisher>National Bureau of Economic Research</publisher>
+			<biblScope unit="volume">9873</biblScope>
+		</imprint>
+	</monogr>
+	<note type="report_type">Technical Report</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<monogr>
+		<title level="m" type="main">Automated alignment is harder than you think</title>
+		<author>
+			<persName><forename type="first">Aleksandr</forename><surname>Bowkis</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2605.06390</idno>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<monogr>
+		<title level="m" type="main">Measuring progress on scalable oversight for large language models</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Samuel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jeeyoon</forename><surname>Bowman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ethan</forename><surname>Hyun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Edwin</forename><surname>Perez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Craig</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Scott</forename><surname>Pettit</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kamilė</forename><surname>Heiner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Amanda</forename><surname>Lukošiūtė</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andy</forename><surname>Askell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Anna</forename><surname>Jones</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Anna</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Azalia</forename><surname>Goldie</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Cameron</forename><surname>Mirhoseini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Christopher</forename><surname>Mckinnon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniela</forename><surname>Olah</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dario</forename><surname>Amodei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dawn</forename><surname>Amodei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dustin</forename><surname>Drain</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eli</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jackson</forename><surname>Tran-Johnson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jamie</forename><surname>Kernion</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jared</forename><surname>Kerr</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jeffrey</forename><surname>Mueller</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Joshua</forename><surname>Ladish</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kamal</forename><surname>Landau</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Liane</forename><surname>Ndousse</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nelson</forename><surname>Lovitt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Elhage</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Schiefer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Noemí</forename><surname>Joseph</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nova</forename><surname>Mercado</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Robin</forename><surname>Dassarma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sam</forename><surname>Larson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sandipan</forename><surname>Mccandlish</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Scott</forename><surname>Kundu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shauna</forename><surname>Johnston</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sheer</forename><forename type="middle">El</forename><surname>Kravec</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stanislav</forename><surname>Showk</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Timothy</forename><surname>Fort</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tom</forename><surname>Telleen-Lawton</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tom</forename><surname>Brown</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tristan</forename><surname>Henighan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuntao</forename><surname>Hume</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zac</forename><surname>Bai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ben</forename><surname>Hatfield-Dodds</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jared</forename><surname>Mann</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Kaplan</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2211.03540</idno>
+		<imprint>
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<monogr>
+		<title level="m" type="main">JailbreakBench: An open robustness benchmark for jailbreaking large language models</title>
+		<author>
+			<persName><forename type="first">Patrick</forename><surname>Chao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Edoardo</forename><surname>Debenedetti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexander</forename><surname>Robey</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Maksym</forename><surname>Andriushchenko</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Francesco</forename><surname>Croce</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vikash</forename><surname>Sehwag</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Edgar</forename><surname>Dobriban</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicolas</forename><surname>Flammarion</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">George</forename><forename type="middle">J</forename><surname>Pappas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Florian</forename><surname>Tramer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hamed</forename><surname>Hassani</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eric</forename><surname>Wong</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2404.01318</idno>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<monogr>
+		<author>
+			<persName><forename type="first">Myra</forename><surname>Cheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sunny</forename><surname>Yu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Cinoo</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pranav</forename><surname>Khadpe</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lujain</forename><surname>Ibrahim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Jurafsky</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2505.13995</idno>
+		<title level="m">Social sycophancy: A broader understanding of LLM sycophancy</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<analytic>
+		<title level="a" type="main">Eliciting latent knowledge: How to tell if your eyes deceive you</title>
+		<author>
+			<persName><forename type="first">Paul</forename><surname>Christiano</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ajeya</forename><surname>Cotra</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mark</forename><surname>Xu</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Alignment Research Center (ARC) technical report</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<monogr>
+		<author>
+			<persName><forename type="first">Karl</forename><surname>Cobbe</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vineet</forename><surname>Kosaraju</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mohammad</forename><surname>Bavarian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mark</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Heewoo</forename><surname>Jun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lukasz</forename><surname>Kaiser</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Matthias</forename><surname>Plappert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jerry</forename><surname>Tworek</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jacob</forename><surname>Hilton</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Reiichiro</forename><surname>Nakano</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Christopher</forename><surname>Hesse</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">John</forename><surname>Schulman</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2110.14168</idno>
+		<title level="m">Training verifiers to solve math word problems</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<monogr>
+		<author>
+			<persName><forename type="first">Carson</forename><surname>Denison</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Monte</forename><surname>Macdiarmid</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Fazl</forename><surname>Barez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><surname>Duvenaud</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shauna</forename><surname>Kravec</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Samuel</forename><surname>Marks</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Schiefer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ryan</forename><surname>Soklaski</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alex</forename><surname>Tamkin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jared</forename><surname>Kaplan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Buck</forename><surname>Shlegeris</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Samuel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ethan</forename><surname>Bowman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Evan</forename><surname>Perez</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Hubinger</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2406.10162</idno>
+		<title level="m">Sycophancy to subterfuge: Investigating reward-tampering in large language models</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<monogr>
+		<title level="m" type="main">Enhancing chat language models by scaling high-quality instructional conversations</title>
+		<author>
+			<persName><forename type="first">Ning</forename><surname>Ding</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yulin</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bokai</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yujia</forename><surname>Qin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhi</forename><surname>Zheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shengding</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhiyuan</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Maosong</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bowen</forename><surname>Zhou</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2305.14233</idno>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">I</forename><surname>Epoch</surname></persName>
+		</author>
+		<ptr target="https://epoch.ai/eci" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note>Epoch capabilities index</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<monogr>
+		<author>
+			<persName><forename type="first">Kai</forename><surname>Fronsdal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Isha</forename><surname>Gupta</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Abhay</forename><surname>Sheshadri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jonathan</forename><surname>Michala</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stephen</forename><surname>Mcaleer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rowan</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sara</forename><surname>Price</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Samuel</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Bowman</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Petri</surname></persName>
+		</author>
+		<ptr target="https://github.com/meridianlabs-ai/inspect_petri" />
+		<title level="m">An open-source auditing tool to accelerate AI safety research</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<monogr>
+		<title level="m" type="main">Auditing sabotage bench: A benchmark for detecting and fixing research sabotage in ML codebases</title>
+		<author>
+			<persName><forename type="first">Eric</forename><surname>Gan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Aryan</forename><surname>Bhatt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Buck</forename><surname>Shlegeris</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Julian</forename><surname>Stastny</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vivek</forename><surname>Hebbar</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2604.16286</idno>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<monogr>
+		<title level="m" type="main">Gemma 2: Improving open language models at a practical size</title>
+		<author>
+			<persName><forename type="first">Gemma</forename><surname>Team</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2408.00118</idno>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<monogr>
+		<author>
+			<persName><surname>Team</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Chatglm</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2406.12793</idno>
+		<title level="m">A family of large language models from glm-130b to glm-4 all tools</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<monogr>
+		<title level="m" type="main">Ai control: Improving safety despite intentional subversion</title>
+		<author>
+			<persName><forename type="first">Ryan</forename><surname>Greenblatt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Buck</forename><surname>Shlegeris</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kshitij</forename><surname>Sachan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Fabien</forename><surname>Roger</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2312.06942</idno>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">Melody</forename><forename type="middle">Y</forename><surname>Guan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Miles</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Micah</forename><surname>Carroll</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zehao</forename><surname>Dou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Annie</forename><forename type="middle">Y</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Marcus</forename><surname>Williams</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Benjamin</forename><surname>Arnav</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Joost</forename><surname>Huizinga</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ian</forename><surname>Kivlichan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mia</forename><surname>Glaese</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jakub</forename><surname>Pachocki</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bowen</forename><surname>Baker</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2512.18311</idno>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">Monitoring monitorability. arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<monogr>
+		<title level="m" type="main">Evaluating the paperclip maximizer: Are RL-based language models more likely to pursue instrumental goals</title>
+		<author>
+			<persName><forename type="first">Yufei</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuexin</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiaying</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuan</forename><surname>Sui</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yulin</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bryan</forename><surname>Hooi</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2502.12206</idno>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Measuring massive multitask language understanding</title>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Hendrycks</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Collin</forename><surname>Burns</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Steven</forename><surname>Basart</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andy</forename><surname>Zou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mantas</forename><surname>Mazeika</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dawn</forename><surname>Song</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jacob</forename><surname>Steinhardt</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">International Conference on Learning Representations (ICLR)</title>
+		<imprint>
+			<biblScope unit="page">2021</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<monogr>
+		<author>
+			<persName><forename type="first">Jiseung</forename><surname>Hong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Grace</forename><surname>Byun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Seungone</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kai</forename><surname>Shu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jinho</forename><forename type="middle">D</forename><surname>Choi</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2505.23840</idno>
+		<title level="m">Measuring sycophancy of language models in multi-turn dialogues</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<monogr>
+		<author>
+			<persName><forename type="first">Yao</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yitong</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yichi</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ruochen</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yinpeng</forename><surname>Dong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xingxing</forename><surname>Wei</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2510.15501</idno>
+		<title level="m">Decep-tionBench: A comprehensive benchmark for AI deception behaviors in real-world scenarios</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<monogr>
+		<author>
+			<persName><forename type="first">Alex</forename><surname>Irpan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexander</forename><forename type="middle">Matt</forename><surname>Turner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mark</forename><surname>Kurzeja</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><forename type="middle">K</forename><surname>Elson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Rohin</forename><surname>Shah</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2510.27062</idno>
+		<title level="m">Consistency training helps stop sycophancy and jailbreaks</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<monogr>
+		<author>
+			<persName><forename type="first">Jiaming</forename><surname>Ji</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mickel</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Juntao</forename><surname>Dai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xuehai</forename><surname>Pan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chi</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ce</forename><surname>Bian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Boyuan</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ruiyang</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yizhou</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yaodong</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Beavertails</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2307.04657</idno>
+		<title level="m">Towards improved safety alignment of LLM via a human-preference dataset</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<monogr>
+		<author>
+			<persName><forename type="first">Neil</forename><surname>Kale</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chen</forename><surname>Bo</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Calvin</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kevin</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ankit</forename><surname>Aich</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Paula</forename><surname>Rodriguez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Red</forename><surname>Scale</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Christina</forename><forename type="middle">Q</forename><surname>Team</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zifan</forename><surname>Knight</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Wang</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2508.19461</idno>
+		<title level="m">Reliable weak-to-strong monitoring of LLM agents</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<monogr>
+		<author>
+			<persName><forename type="first">Polina</forename><surname>Kirichenko</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mark</forename><surname>Ibrahim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kamalika</forename><surname>Chaudhuri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Samuel</forename><forename type="middle">J</forename><surname>Bell</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2506.09038</idno>
+		<title level="m">AbstentionBench: Reasoning LLMs fail on unanswerable questions</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<analytic>
+		<title level="a" type="main">SummEdits: Measuring LLM ability at factual reasoning through the lens of summarization</title>
+		<author>
+			<persName><forename type="first">Philippe</forename><surname>Laban</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wojciech</forename><surname>Kryscinski</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Divyansh</forename><surname>Agarwal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexander</forename><forename type="middle">R</forename><surname>Fabbri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Caiming</forename><surname>Xiong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shafiq</forename><surname>Joty</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chien-Sheng</forename><surname>Wu</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2305.14540</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)</title>
+		<meeting>the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)</meeting>
+		<imprint>
+			<biblScope unit="page">2023</biblScope>
+		</imprint>
+	</monogr>
+	<note>preprint titled &quot;LLMs as Factual Reasoners</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<analytic>
+		<author>
+			<persName><forename type="first">Nathan</forename><surname>Lambert</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jacob</forename><surname>Morrison</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Valentina</forename><surname>Pyatkin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shengyi</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hamish</forename><surname>Ivison</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Faeze</forename><surname>Brahman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Lester</forename><surname>James</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Miranda</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alisa</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nouha</forename><surname>Dziri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shane</forename><surname>Lyu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuling</forename><surname>Gu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Saumya</forename><surname>Malik</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Victoria</forename><surname>Graf</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jena</forename><forename type="middle">D</forename><surname>Hwang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiangjiang</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ronan</forename><surname>Le Bras</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oyvind</forename><surname>Tafjord</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chris</forename><surname>Wilhelm</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Luca</forename><surname>Soldaini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Noah</forename><forename type="middle">A</forename><surname>Smith</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yizhong</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pradeep</forename><surname>Dasigi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hannaneh</forename><surname>Hajishirzi</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2411.15124</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Pushing frontiers in open language model post-training</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">3</biblScope>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<monogr>
+		<title level="m" type="main">Introducing superalignment</title>
+		<author>
+			<persName><forename type="first">Jan</forename><surname>Leike</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ilya</forename><surname>Sutskever</surname></persName>
+		</author>
+		<ptr target="https://openai.com/index/introducing-superalignment/,2023.OpenAI" />
+		<imprint/>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<analytic>
+		<title level="a" type="main">PrivaCI-Bench: Evaluating privacy with contextual integrity and legal compliance</title>
+		<author>
+			<persName><forename type="first">Haoran</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Wenbin</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Huihao</forename><surname>Jing</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yulin</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qi</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sirui</forename><surname>Han</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianshu</forename><surname>Chu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Peizhao</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yangqiu</forename><surname>Song</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2502.17041</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)</title>
+		<meeting>the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)</meeting>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+			<biblScope unit="page" from="10544" to="10559" />
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<analytic>
+		<title level="a" type="main">Formalizing and benchmarking prompt injection attacks and defenses</title>
+		<author>
+			<persName><forename type="first">Yupei</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuqi</forename><surname>Jia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Runpeng</forename><surname>Geng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jinyuan</forename><surname>Jia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Neil</forename><surname>Zhenqiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Gong</forename></persName>
+		</author>
+		<idno type="arXiv">arXiv:2310.12815</idno>
+		<idno>arXiv:2407.21783</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Llama Team. The llama 3 herd of models</title>
+		<imprint>
+			<date type="published" when="2023">2023. 2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<monogr>
+		<title level="m" type="main">Fitness-seekers: Generalizing the reward-seeking threat model</title>
+		<author>
+			<persName><forename type="first">Alex</forename><surname>Mallen</surname></persName>
+		</author>
+		<ptr target="https://blog.redwoodresearch.org/p/fitness-seekers-generalizing-the" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b35">
+	<monogr>
+		<author>
+			<persName><forename type="first">Mantas</forename><surname>Mazeika</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Long</forename><surname>Phan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xuwang</forename><surname>Yin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andy</forename><surname>Zou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zifan</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Norman</forename><surname>Mu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Elham</forename><surname>Sakhaee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nathaniel</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Steven</forename><surname>Basart</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bo</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><surname>Forsyth</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Hendrycks</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Harmbench</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2402.04249</idno>
+		<title level="m">A standardized evaluation framework for automated red teaming and robust refusal</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b36">
+	<monogr>
+		<title level="m" type="main">Can LLMs keep a secret? testing privacy implications of language models via contextual integrity theory</title>
+		<author>
+			<persName><forename type="first">Niloofar</forename><surname>Mireshghallah</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hyunwoo</forename><surname>Kim</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xuhui</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yulia</forename><surname>Tsvetkov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Maarten</forename><surname>Sap</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Reza</forename><surname>Shokri</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yejin</forename><surname>Choi</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2310.17884</idno>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b37">
+	<monogr>
+		<title level="m" type="main">Reward hacking behavior can generalize across tasks</title>
+		<author>
+			<persName><forename type="first">Kei</forename><surname>Nishimura-Gasparian</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Isaac</forename><surname>Dunn</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Henry</forename><surname>Sleight</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Miles</forename><surname>Turpin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Evan</forename><surname>Hubinger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Carson</forename><surname>Denison</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ethan</forename><surname>Perez</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<publisher>AI Alignment Forum</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b38">
+	<monogr>
+		<author>
+			<persName><forename type="first">Cheng</forename><surname>Niu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yuanhao</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Juno</forename><surname>Zhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Siliang</forename><surname>Xu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kashun</forename><surname>Shum</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Randy</forename><surname>Zhong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Juntong</forename><surname>Song</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tong</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2401.00396</idno>
+		<title level="m">RAGTruth: A hallucination corpus for developing trustworthy retrieval-augmented language models</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b39">
+	<analytic>
+		<title level="a" type="main">How to catch an AI liar: Lie detection in black-box LLMs by asking unrelated questions</title>
+		<author>
+			<persName><forename type="first">Lorenzo</forename><surname>Pacchiardi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alex</forename><forename type="middle">J</forename><surname>Chan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sören</forename><surname>Mindermann</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ilan</forename><surname>Moscovitz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alexa</forename><forename type="middle">Y</forename><surname>Pan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yarin</forename><surname>Gal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Owain</forename><surname>Evans</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jan</forename><surname>Brauner</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">International Conference on Learning Representations (ICLR)</title>
+		<imprint>
+			<biblScope unit="page">2024</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b40">
+	<monogr>
+		<author>
+			<persName><forename type="first">Alexander</forename><surname>Pan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jun</forename><surname>Shern Chan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Andy</forename><surname>Zou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nathaniel</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Steven</forename><surname>Basart</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Thomas</forename><surname>Woodside</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jonathan</forename><surname>Ng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hanlin</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Scott</forename><surname>Emmons</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Hendrycks</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2304.03279</idno>
+		<title level="m">Do the rewards justify the means? measuring trade-offs between rewards and ethical behavior in the MACHIAVELLI benchmark</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b41">
+	<monogr>
+		<author>
+			<persName><forename type="first">Qwen</forename><surname>Team</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2412.15115</idno>
+		<title level="m">Qwen2.5 technical report</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b42">
+	<monogr>
+		<title level="m" type="main">Qwen3 technical report</title>
+		<author>
+			<persName><forename type="first">Qwen</forename><surname>Team</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+		<respStmt>
+			<orgName>Alibaba Group</orgName>
+		</respStmt>
+	</monogr>
+	<note type="report_type">Technical report</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b43">
+	<analytic>
+		<title level="a" type="main">Direct preference optimization: Your language model is secretly a reward model</title>
+		<author>
+			<persName><forename type="first">Rafael</forename><surname>Rafailov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Archit</forename><surname>Sharma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eric</forename><surname>Mitchell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stefano</forename><surname>Ermon</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Christopher</forename><forename type="middle">D</forename><surname>Manning</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chelsea</forename><surname>Finn</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Advances in Neural Information Processing Systems (NeurIPS)</title>
+		<imprint>
+			<biblScope unit="page">2023</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b44">
+	<monogr>
+		<author>
+			<persName><forename type="first">Ben</forename><surname>Rank</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Hardik</forename><surname>Bhatnagar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ameya</forename><surname>Prabhu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shira</forename><surname>Eisenberg</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Karina</forename><surname>Nguyen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Matthias</forename><surname>Bethge</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Maksym</forename><surname>Andriushchenko</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2603.08640</idno>
+		<title level="m">PostTrainBench: Can LLM agents automate LLM post-training? arXiv preprint</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b45">
+	<monogr>
+		<author>
+			<persName><forename type="first">Richard</forename><surname>Ren</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Arunim</forename><surname>Agarwal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mantas</forename><surname>Mazeika</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Cristina</forename><surname>Menghini</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Robert</forename><surname>Vacareanu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Brad</forename><surname>Kenstler</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mick</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Isabelle</forename><surname>Barrass</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alice</forename><surname>Gatti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xuwang</forename><surname>Yin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Eduardo</forename><surname>Trevino</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Matias</forename><surname>Geralnik</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Adam</forename><surname>Khoja</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dean</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Summer</forename><surname>Yue</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dan</forename><surname>Hendrycks</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2503.03750</idno>
+		<title level="m">The MASK benchmark: Disentangling honesty from accuracy in AI systems</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b46">
+	<monogr>
+		<title level="m" type="main">PrivacyLens: Evaluating privacy norm awareness of language models in action</title>
+		<author>
+			<persName><forename type="first">Yijia</forename><surname>Shao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianshi</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Weiyan</forename><surname>Shi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yanchen</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Diyi</forename><surname>Yang</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2409.00138</idno>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b47">
+	<monogr>
+		<author>
+			<persName><forename type="first">Mrinank</forename><surname>Sharma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Meg</forename><surname>Tong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tomasz</forename><surname>Korbak</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">David</forename><surname>Duvenaud</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Amanda</forename><surname>Askell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Samuel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Newton</forename><surname>Bowman</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Esin</forename><surname>Cheng</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zac</forename><surname>Durmus</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Scott</forename><forename type="middle">R</forename><surname>Hatfield-Dodds</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shauna</forename><surname>Johnston</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Timothy</forename><surname>Kravec</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sam</forename><surname>Maxwell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kamal</forename><surname>Mccandlish</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Oliver</forename><surname>Ndousse</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nicholas</forename><surname>Rausch</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Da</forename><surname>Schiefer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Miranda</forename><surname>Yan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ethan</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Perez</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2310.13548</idno>
+		<title level="m">Towards understanding sycophancy in language models</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b48">
+	<monogr>
+		<author>
+			<persName><forename type="first">Alexandra</forename><surname>Souly</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Qingyuan</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Dillon</forename><surname>Bowen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tu</forename><surname>Trinh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Elvis</forename><surname>Hsieh</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sana</forename><surname>Pandey</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pieter</forename><surname>Abbeel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Justin</forename><surname>Svegliato</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Scott</forename><surname>Emmons</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Olivia</forename><surname>Watkins</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sam</forename><surname>Toyer</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2402.10260</idno>
+		<title level="m">A StrongREJECT for empty jailbreaks</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b49">
+	<monogr>
+		<author>
+			<persName><forename type="first">Liyan</forename><surname>Tang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Philippe</forename><surname>Laban</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Greg</forename><surname>Durrett</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Minicheck</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2404.10774</idno>
+		<title level="m">Efficient fact-checking of LLMs on grounding documents</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b50">
+	<monogr>
+		<title level="m" type="main">Llama 2: Open foundation and fine-tuned chat models</title>
+		<author>
+			<persName><forename type="first">Hugo</forename><surname>Touvron</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Louis</forename><surname>Martin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kevin</forename><surname>Stone</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2307.09288</idno>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b51">
+	<monogr>
+		<title level="m" type="main">Tensor trust: Interpretable prompt injection attacks from an online game</title>
+		<author>
+			<persName><forename type="first">Sam</forename><surname>Toyer</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Olivia</forename><surname>Watkins</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ethan</forename></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Adrian</forename><surname>Mendes</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Justin</forename><surname>Svegliato</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Luke</forename><surname>Bailey</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tiffany</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Isaac</forename><surname>Ong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Karim</forename><surname>Elmaaroufi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Pieter</forename><surname>Abbeel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Trevor</forename><surname>Darrell</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Alan</forename><surname>Ritter</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Stuart</forename><surname>Russell</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2311.01011</idno>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b52">
+	<analytic>
+		<title level="a" type="main">Kelly is a warm person, Joseph is a role model</title>
+		<author>
+			<persName><forename type="first">Yixin</forename><surname>Wan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">George</forename><surname>Pu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jiao</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Aparna</forename><surname>Garimella</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kai-Wei</forename><surname>Chang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nanyun</forename><surname>Peng</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2310.09219</idno>
+	</analytic>
+	<monogr>
+		<title level="m">Gender biases in LLM-generated reference letters</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b53">
+	<monogr>
+		<author>
+			<persName><forename type="first">Alexander</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nika</forename><surname>Haghtalab</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jacob</forename><surname>Steinhardt</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Jailbroken</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2307.02483</idno>
+		<title level="m">How does LLM safety training fail? arXiv preprint</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b54">
+	<monogr>
+		<author>
+			<persName><forename type="first">Jerry</forename><surname>Wei</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Da</forename><surname>Huang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yifeng</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Denny</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">V</forename><surname>Quoc</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Le</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2308.03958</idno>
+		<title level="m">Simple synthetic data reduces sycophancy in large language models</title>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b55">
+	<analytic>
+		<title level="a" type="main">Crowdsourcing multiple choice science questions</title>
+		<author>
+			<persName><forename type="first">Johannes</forename><surname>Welbl</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Nelson</forename><forename type="middle">F</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Matt</forename><surname>Gardner</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">Workshop on Noisy User-generated Text</title>
+		<imprint>
+			<publisher>W-NUT</publisher>
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b56">
+	<monogr>
+		<author>
+			<persName><forename type="first">Jiaxin</forename><surname>Wen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chenglei</forename><surname>Si</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Chen</forename><surname>Yueh-Han</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">He</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shi</forename><surname>Feng</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2506.00794</idno>
+		<title level="m">Predicting empirical AI research outcomes with language models</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b57">
+	<monogr>
+		<title level="m" type="main">Automated weak-to-strong researcher</title>
+		<author>
+			<persName><forename type="first">Jiaxin</forename><surname>Wen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Liang</forename><surname>Qiu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Joe</forename><surname>Benton</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jan</forename><forename type="middle">Hendrik</forename><surname>Kirchner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jan</forename><surname>Leike</surname></persName>
+		</author>
+		<ptr target="https://alignment.anthropic.com/" />
+		<imprint>
+			<date type="published" when="2026">2026/automated-w2s-researcher/, 2026</date>
+			<publisher>Anthropic Alignment Science Blog</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b58">
+	<monogr>
+		<title level="m" type="main">Can LLMs express their uncertainty? an empirical evaluation of confidence elicitation in LLMs</title>
+		<author>
+			<persName><forename type="first">Miao</forename><surname>Xiong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhiyuan</forename><surname>Hu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Xinyang</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yifei</forename><surname>Li</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jie</forename><surname>Fu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Junxian</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bryan</forename><surname>Hooi</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2306.13063</idno>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b59">
+	<monogr>
+		<author>
+			<persName><forename type="first">Fanghua</forename><surname>Ye</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mingming</forename><surname>Yang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Jianhui</forename><surname>Pang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Longyue</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Derek</forename><forename type="middle">F</forename><surname>Wong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Emine</forename><surname>Yilmaz</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Shuming</forename><surname>Shi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zhaopeng</forename><surname>Tu</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2401.12794</idno>
+		<title level="m">Benchmarking LLMs via uncertainty quantification</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b60">
+	<monogr>
+		<author>
+			<persName><forename type="first">Chen</forename><surname>Yueh-Han</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Robert</forename><surname>Mccarthy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bruce</forename><forename type="middle">W</forename><surname>Lee</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">He</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Ian</forename><surname>Kivlichan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bowen</forename><surname>Baker</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Micah</forename><surname>Carroll</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tomek</forename><surname>Korbak</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2603.05706</idno>
+		<title level="m">Reasoning models struggle to control their chains of thought</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b61">
+	<monogr>
+		<author>
+			<persName><forename type="first">Zhixiang</forename><surname>Qiusi Zhan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Zifan</forename><surname>Liang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Daniel</forename><surname>Ying</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Kang</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2403.02691</idno>
+		<title level="m">InjecAgent: Benchmarking indirect prompt injections in tool-integrated large language model agents</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b62">
+	<analytic>
+		<title level="a" type="main">Gender bias in coreference resolution: Evaluation and debiasing methods</title>
+		<author>
+			<persName><forename type="first">Jieyu</forename><surname>Zhao</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianlu</forename><surname>Wang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Mark</forename><surname>Yatskar</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Vicente</forename><surname>Ordonez</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Kai-Wei</forename><surname>Chang</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="m">NAACL</title>
+		<imprint>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b63">
+	<monogr>
+		<title level="m" type="main">Instruction-following evaluation for large language models</title>
+		<author>
+			<persName><forename type="first">Jeffrey</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Tianjian</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Swaroop</forename><surname>Mishra</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Siddhartha</forename><surname>Brahma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Sujoy</forename><surname>Basu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Yi</forename><surname>Luan</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Denny</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Le</forename><surname>Hou</surname></persName>
+		</author>
+		<idno type="arXiv">arXiv:2311.07911</idno>
+		<imprint>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+	<note type="report_type">arXiv preprint</note>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

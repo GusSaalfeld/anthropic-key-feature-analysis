@@ -1,0 +1,13 @@
+{'vb_comm': 307, 'nn_place': 175, 'jj_time': 10} | ours: 312 191 48
+
+vb_comm: chapter SPR vs students +0.76
+  (ours)               SPR vs students +1.08 | Anthropic vs SPR -0.32 | vs students +0.80   (rates per 1,000: SPR 12.11, students 6.80, Anthropic 10.38)
+  (MFTE, Biber 2006)   SPR vs students +0.82 | Anthropic vs SPR -0.06 | vs students +0.79   (rates per 1,000: SPR 10.52, students 6.51, Anthropic 10.18)
+
+nn_place: chapter SPR vs students -0.76
+  (ours)               SPR vs students -0.44 | Anthropic vs SPR -0.60 | vs students -1.04   (rates per 1,000: SPR 9.36, students 14.75, Anthropic 4.49)
+  (MFTE, Biber 2006)   SPR vs students -0.47 | Anthropic vs SPR -0.32 | vs students -0.85   (rates per 1,000: SPR 6.89, students 11.34, Anthropic 4.74)
+
+jj_time: chapter SPR vs students +0.52
+  (ours)               SPR vs students +0.52 | Anthropic vs SPR -0.43 | vs students +0.15   (rates per 1,000: SPR 7.45, students 5.04, Anthropic 5.52)
+  (MFTE, Biber 2006)   SPR vs students +0.59 | Anthropic vs SPR -0.47 | vs students +0.20   (rates per 1,000: SPR 3.86, students 2.01, Anthropic 2.45)

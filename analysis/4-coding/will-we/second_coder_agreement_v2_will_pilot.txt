@@ -1,0 +1,32 @@
+Will pilot, rows 1-74, against Claude's version 1 codes mapped to the short codes (run 2026-12-03, before codebook 2.1)
+Agreement with Claude's codes, mapped to the short codes (irr 0.85; R 4.6.2)
+
+will: 68 of 150 rows compared (6 unsure, 76 empty); agreement 65%; Cohen's kappa 0.46 [95% CI 0.28, 0.62]; Krippendorff's alpha 0.45; rule: lower end below 0.667 -> code on to row 100
+    id 112: second coder R, Claude S
+    id 137: second coder R, Claude S
+    id 136: second coder S, Claude R
+    id 42: second coder D, Claude S
+    id 2: second coder D, Claude S
+    id 73: second coder D, Claude S
+    id 21: second coder D, Claude S
+    id 48: second coder D, Claude S
+    id 141: second coder D, Claude S
+    id 4: second coder D, Claude S
+    id 28: second coder S, Claude D
+    id 94: second coder D, Claude S
+    id 124: second coder S, Claude R
+    id 80: second coder D, Claude S
+    id 83: second coder D, Claude S
+    id 34: second coder S, Claude D
+    id 35: second coder D, Claude S
+    id 37: second coder S, Claude R
+    id 39: second coder D, Claude S
+    id 106: second coder S, Claude R
+    id 52: second coder D, Claude R
+    id 7: second coder D, Claude S
+    id 74: second coder D, Claude S
+    id 95: second coder D, Claude S
+we: not coded yet (150 rows)
+imperatives: not coded yet (100 rows)
+links: not coded yet (100 rows)
+communication verbs: not coded yet (100 rows)

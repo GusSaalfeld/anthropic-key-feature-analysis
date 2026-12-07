@@ -1,0 +1,79 @@
+Variation within the register: Anthropic's 7 research teams (team_variation.R).
+Articles per team: alignment 14, economics 20, engineering 14, frontier red team 28, interpretability 5, science 20, societal impacts 9.
+ICC(1) = share of a feature's variance that lies between teams (0 = teams alike); eta2 = share explained by team.
+
+1. HOW MUCH THE TEAMS DIFFER, tagger features (ICC(1))
+   median 0.08; 11 of 76 features above 0.20, 1 above 0.40
+   most team-dependent: NN 0.41, PIN 0.38, PIT 0.34, nn_all_st 0.26, TO 0.26, EMPH 0.26, [THATD] 0.24, [WHCL] 0.22, [PASTP] 0.21, TTR 0.21
+
+2. EACH TEAM AGAINST THE REST OF ANTHROPIC (key = |d| > 0.5; descriptive, small teams)
+   alignment          (14) 13 key features; strongest: CONJ +1.08, NN -1.06, NOMZ +0.84, [PROD] -0.70, SYNE -0.69, [SMP] +0.65
+   economics          (20) 31 key features; strongest: PIT -1.47, NN +1.46, TO -1.46, PIN +1.45, nn_all_st +1.33, XX0 -1.08
+   engineering        (14) 23 key features; strongest: PIN -1.59, [CONT] +0.99, nn_proper -0.91, EMPH -0.77, NEMD +0.76, all_def_art +0.75
+   frontier red team  (28)  9 key features; strongest: [SMP] -0.80, [SPIN] +0.71, [BYPA] +0.70, INPR +0.63, EMPH -0.62, SYNE +0.57
+   interpretability   ( 5) 44 key features; strongest: VPRT +1.93, NN -1.75, [THATD] +1.60, [PRIV] +1.57, GER +1.48, [CONT] +1.17
+   science            (20) 11 key features; strongest: NOMZ -1.07, TTR +0.83, [PEAS] +0.73, VPRT -0.69, [PRESP] +0.66, GER -0.61
+   societal impacts   ( 9) 26 key features; strongest: all_def_art -1.40, [WHCL] +1.23, vb_comm +1.20, [SUAV] +1.04, FPP1 +0.98, nn_place -0.94
+
+3. ONE VOICE? Theme features key against a reference corpus, recomputed for each team
+   (teams key in the same direction | teams in the opposite direction | range of the teams' d)
+   1  first-person pronouns          vs SPR    d +1.79: 7 of 7 teams key, 0 opposite  [+1.28 .. +3.02]
+   1  first-person pronouns          vs MICUSP d +1.48: 7 of 7 teams key, 0 opposite  [+1.07 .. +2.44]
+   1  proper nouns                   vs SPR    d -0.86: 6 of 7 teams key, 0 opposite  [-1.44 .. -0.36]
+   1  public verbs                   vs SPR    d -0.84: 6 of 7 teams key, 0 opposite  [-1.07 .. -0.48]
+   1  public verbs                   vs MICUSP d +0.78: 6 of 7 teams key, 0 opposite  [+0.35 .. +1.11]
+   2  contractions                   vs SPR    d +0.99: 6 of 7 teams key, 0 opposite  [+0.40 .. +2.45]
+   2  contractions                   vs MICUSP d +1.66: 7 of 7 teams key, 0 opposite  [+1.02 .. +4.43]
+   2  adverbs                        vs SPR    d +1.20: 7 of 7 teams key, 0 opposite  [+0.63 .. +1.70]
+   2  adverbs                        vs MICUSP d +1.28: 7 of 7 teams key, 0 opposite  [+0.64 .. +1.84]
+   2  clausal and                    vs SPR    d +1.11: 6 of 7 teams key, 0 opposite  [+0.27 .. +1.53]
+   2  clausal and                    vs MICUSP d +0.77: 6 of 7 teams key, 1 opposite  [-0.08 .. +1.17]
+   2  pro-verb do                    vs SPR    d +0.80: 5 of 7 teams key, 0 opposite  [+0.33 .. +1.34]
+   2  pro-verb do                    vs MICUSP d +0.73: 5 of 7 teams key, 0 opposite  [+0.19 .. +1.34]
+   2  pronoun it                     vs SPR    d +1.13: 6 of 7 teams key, 0 opposite  [+0.13 .. +1.73]
+   2  pronoun it                     vs MICUSP d +0.94: 5 of 7 teams key, 1 opposite  [-0.21 .. +1.60]
+   2  stranded prepositions          vs SPR    d +0.67: 6 of 7 teams key, 0 opposite  [+0.41 .. +1.42]
+   2  stranded prepositions          vs MICUSP d +0.84: 7 of 7 teams key, 0 opposite  [+0.55 .. +1.77]
+   2  indefinite pronouns            vs SPR    d +0.66: 5 of 7 teams key, 0 opposite  [+0.24 .. +0.97]
+   2  indefinite pronouns            vs MICUSP d +0.52: 2 of 7 teams key, 0 opposite  [+0.01 .. +0.87]
+   2  wh-clauses                     vs MICUSP d +0.99: 7 of 7 teams key, 0 opposite  [+0.66 .. +2.61]
+   2  omitted that                   vs MICUSP d +0.90: 6 of 7 teams key, 0 opposite  [+0.49 .. +2.37]
+   2  private verbs                  vs MICUSP d +0.71: 5 of 7 teams key, 0 opposite  [+0.32 .. +2.16]
+   2  demonstrative pronouns         vs MICUSP d +0.59: 4 of 7 teams key, 0 opposite  [+0.21 .. +0.89]
+   3  all nouns                      vs SPR    d -1.26: 6 of 7 teams key, 0 opposite  [-2.39 .. -0.36]
+   3  all nouns                      vs MICUSP d -0.53: 6 of 7 teams key, 1 opposite  [-1.72 .. +0.46]
+   3  prepositions                   vs SPR    d -1.29: 6 of 7 teams key, 0 opposite  [-2.79 .. -0.31]
+   3  prepositions                   vs MICUSP d -1.04: 6 of 7 teams key, 1 opposite  [-2.86 .. +0.08]
+   3  attributive adjectives         vs SPR    d -0.86: 7 of 7 teams key, 0 opposite  [-1.43 .. -0.69]
+   3  phrasal coordination           vs SPR    d -1.08: 7 of 7 teams key, 0 opposite  [-1.50 .. -0.80]
+   3  phrasal coordination           vs MICUSP d -1.11: 7 of 7 teams key, 0 opposite  [-1.65 .. -0.76]
+   3  nominalisations                vs MICUSP d -0.67: 5 of 7 teams key, 1 opposite  [-1.48 .. +0.07]
+   4  lexical diversity (TTR)        vs SPR    d +0.57: 3 of 7 teams key, 2 opposite  [-0.09 .. +1.23]
+   4  lexical diversity (TTR)        vs MICUSP d +0.71: 4 of 7 teams key, 0 opposite  [+0.15 .. +1.29]
+   4  word length                    vs SPR    d -1.04: 7 of 7 teams key, 0 opposite  [-1.41 .. -0.60]
+   5  all passives                   vs SPR    d -0.82: 6 of 7 teams key, 0 opposite  [-1.29 .. -0.31]
+   5  all passives                   vs MICUSP d -1.52: 7 of 7 teams key, 0 opposite  [-1.91 .. -1.14]
+   5  agentless passives             vs SPR    d -0.76: 6 of 7 teams key, 0 opposite  [-1.18 .. -0.22]
+   5  agentless passives             vs MICUSP d -1.44: 7 of 7 teams key, 0 opposite  [-1.78 .. -1.02]
+   5  definite article the           vs SPR    d -0.82: 6 of 7 teams key, 0 opposite  [-1.88 .. -0.27]
+   5  definite article the           vs MICUSP d -1.23: 7 of 7 teams key, 0 opposite  [-2.21 .. -0.73]
+   5  by-passives                    vs MICUSP d -0.79: 6 of 7 teams key, 0 opposite  [-1.11 .. -0.41]
+   6  prediction modals              vs SPR    d +0.80: 6 of 7 teams key, 0 opposite  [+0.23 .. +1.02]
+   6  negation                       vs SPR    d +0.63: 5 of 7 teams key, 1 opposite  [-0.11 .. +1.30]
+   6  suasive verbs                  vs SPR    d +0.65: 6 of 7 teams key, 0 opposite  [+0.36 .. +1.39]
+   6  present tense                  vs SPR    d +0.55: 3 of 7 teams key, 0 opposite  [+0.10 .. +2.40]
+   6  necessity modals               vs MICUSP d -0.81: 5 of 7 teams key, 0 opposite  [-1.11 .. -0.32]
+   6  be as main verb                vs MICUSP d -0.60: 4 of 7 teams key, 0 opposite  [-0.86 .. -0.32]
+   7  linking adverbials             vs MICUSP d -0.59: 5 of 7 teams key, 1 opposite  [-0.92 .. +0.18]
+   7  concessive subordinators       vs MICUSP d -0.55: 3 of 7 teams key, 0 opposite  [-1.00 .. -0.30]
+   7  existential there              vs MICUSP d -0.68: 5 of 7 teams key, 0 opposite  [-0.92 .. -0.40]
+   Summary: 43 of 50 theme-feature comparisons are key in at least 5 of the 7 teams; 1 are key in 2 teams or fewer;
+   8 have at least one team in the opposite direction.
+
+4. BIBER'S DIMENSIONS BY TEAM (means; ICC(1), eta2)
+   Dimension1  Involved vs informational  ICC 0.14 eta2 0.17 | alignment -7.4, economics -11.7, engineering -7.3, frontier red -10.2, interpretabi -3.3, science -9.8, societal imp -6.2
+   Dimension2  Narrative                  ICC 0.12 eta2 0.15 | alignment -2.5, economics -3.0, engineering -1.8, frontier red -1.8, interpretabi -1.8, science -1.2, societal imp -2.4
+   Dimension3  Explicit reference         ICC 0.20 eta2 0.21 | alignment +3.0, economics +3.7, engineering +1.6, frontier red +2.8, interpretabi +2.6, science +1.5, societal imp +3.0
+   Dimension4  Overt persuasion           ICC 0.09 eta2 0.13 | alignment -0.3, economics -2.1, engineering +0.2, frontier red -0.3, interpretabi +0.6, science -0.2, societal imp +0.7
+   Dimension5  Abstract information       ICC 0.16 eta2 0.18 | alignment +3.7, economics +1.9, engineering +1.9, frontier red +1.5, interpretabi +3.6, science +1.1, societal imp +1.9
+   Dimension6  On-line elaboration        ICC 0.16 eta2 0.19 | alignment +0.7, economics +0.1, engineering -0.6, frontier red +0.6, interpretabi +1.4, science -0.1, societal imp +0.2

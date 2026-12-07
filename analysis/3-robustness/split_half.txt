@@ -1,0 +1,74 @@
+Split-half check of the themes (split_half.R; 1,000 random team-stratified halves; set.seed(2022)).
+
+SELECT IN ONE HALF, TEST IN THE OTHER: of the features key in half A, the share also key, in the same direction, in half B.
+  vs SPR   : all 76 tagger features 87% (on average 32.4 key in half A); theme features 97% (not independent: see below)
+  vs MICUSP: all 76 tagger features 90% (on average 36.9 key in half A); theme features 93% (not independent: see below)
+  The figure for all features is the fair one. The theme features were chosen from all 110 articles, so
+  restricting the test to them brings back the selection it is meant to remove.
+
+Date split: first half 2025-12-01 to 2026-06-12, second half 2026-06-16 to 2026-11-25. The halves differ in team mix, so a change between them
+mixes time and team and cannot be read as change over the year:
+  alignment 8/6; economics 9/11; engineering 10/4; frontier red team 12/16; interpretability 4/1; science 6/14; societal impacts 6/3
+
+Theme 1: 5 key feature-comparisons; key in both random halves in 80%+ of splits: 5; both date halves key: 5
+  first-person pronouns          vs SPR    d +1.79   date halves +1.94 / +1.65   both halves key in 100% of random splits
+  first-person pronouns          vs MICUSP d +1.48   date halves +1.60 / +1.37   both halves key in 100% of random splits
+  proper nouns                   vs SPR    d -0.86   date halves -0.78 / -0.94   both halves key in 100% of random splits
+  public verbs                   vs SPR    d -0.84   date halves -0.91 / -0.77   both halves key in 100% of random splits
+  public verbs                   vs MICUSP d +0.78   date halves +0.65 / +0.91   both halves key in 100% of random splits
+Theme 2: 18 key feature-comparisons; key in both random halves in 80%+ of splits: 16; both date halves key: 16
+  contractions                   vs SPR    d +0.99   date halves +1.23 / +0.78   both halves key in 100% of random splits
+  contractions                   vs MICUSP d +1.66   date halves +1.93 / +1.43   both halves key in 100% of random splits
+  adverbs                        vs SPR    d +1.20   date halves +1.22 / +1.19   both halves key in 100% of random splits
+  adverbs                        vs MICUSP d +1.28   date halves +1.29 / +1.26   both halves key in 100% of random splits
+  clausal and                    vs SPR    d +1.11   date halves +0.97 / +1.26   both halves key in 100% of random splits
+  clausal and                    vs MICUSP d +0.77   date halves +0.65 / +0.90   both halves key in 100% of random splits
+  pro-verb do                    vs SPR    d +0.80   date halves +0.75 / +0.86   both halves key in 100% of random splits
+  pro-verb do                    vs MICUSP d +0.73   date halves +0.68 / +0.80   both halves key in 100% of random splits
+  pronoun it                     vs SPR    d +1.13   date halves +1.07 / +1.18   both halves key in 100% of random splits
+  pronoun it                     vs MICUSP d +0.94   date halves +0.88 / +1.00   both halves key in 100% of random splits
+  stranded prepositions          vs SPR    d +0.67   date halves +0.70 / +0.65   both halves key in  98% of random splits
+  stranded prepositions          vs MICUSP d +0.84   date halves +0.83 / +0.86   both halves key in 100% of random splits
+  indefinite pronouns            vs SPR    d +0.66   date halves +0.52 / +0.79   both halves key in  97% of random splits
+  indefinite pronouns            vs MICUSP d +0.52   date halves +0.34 / +0.67   both halves key in  18% of random splits
+  wh-clauses                     vs MICUSP d +0.99   date halves +0.87 / +1.10   both halves key in 100% of random splits
+  omitted that                   vs MICUSP d +0.90   date halves +1.08 / +0.73   both halves key in 100% of random splits
+  private verbs                  vs MICUSP d +0.71   date halves +0.66 / +0.75   both halves key in  99% of random splits
+  demonstrative pronouns         vs MICUSP d +0.59   date halves +0.76 / +0.41   both halves key in  71% of random splits
+Theme 3: 8 key feature-comparisons; key in both random halves in 80%+ of splits: 7; both date halves key: 6
+  all nouns                      vs SPR    d -1.26   date halves -1.17 / -1.35   both halves key in 100% of random splits
+  all nouns                      vs MICUSP d -0.53   date halves -0.40 / -0.64   both halves key in  22% of random splits
+  prepositions                   vs SPR    d -1.29   date halves -1.39 / -1.19   both halves key in 100% of random splits
+  prepositions                   vs MICUSP d -1.04   date halves -1.16 / -0.92   both halves key in 100% of random splits
+  attributive adjectives         vs SPR    d -0.86   date halves -0.78 / -0.94   both halves key in 100% of random splits
+  phrasal coordination           vs SPR    d -1.08   date halves -1.05 / -1.11   both halves key in 100% of random splits
+  phrasal coordination           vs MICUSP d -1.11   date halves -1.07 / -1.14   both halves key in 100% of random splits
+  nominalisations                vs MICUSP d -0.67   date halves -0.43 / -0.94   both halves key in  95% of random splits
+Theme 4: 3 key feature-comparisons; key in both random halves in 80%+ of splits: 2; both date halves key: 2
+  lexical diversity (TTR)        vs SPR    d +0.57   date halves +0.80 / +0.33   both halves key in  50% of random splits
+  lexical diversity (TTR)        vs MICUSP d +0.71   date halves +0.91 / +0.51   both halves key in  99% of random splits
+  word length                    vs SPR    d -1.04   date halves -0.82 / -1.29   both halves key in 100% of random splits
+Theme 5: 7 key feature-comparisons; key in both random halves in 80%+ of splits: 7; both date halves key: 7
+  all passives                   vs SPR    d -0.82   date halves -0.87 / -0.77   both halves key in 100% of random splits
+  all passives                   vs MICUSP d -1.52   date halves -1.56 / -1.49   both halves key in 100% of random splits
+  agentless passives             vs SPR    d -0.76   date halves -0.79 / -0.72   both halves key in 100% of random splits
+  agentless passives             vs MICUSP d -1.44   date halves -1.46 / -1.42   both halves key in 100% of random splits
+  definite article the           vs SPR    d -0.82   date halves -0.90 / -0.73   both halves key in 100% of random splits
+  definite article the           vs MICUSP d -1.23   date halves -1.31 / -1.15   both halves key in 100% of random splits
+  by-passives                    vs MICUSP d -0.79   date halves -0.90 / -0.68   both halves key in 100% of random splits
+Theme 6: 7 key feature-comparisons; key in both random halves in 80%+ of splits: 5; both date halves key: 6
+  prediction modals              vs SPR    d +0.80   date halves +0.72 / +0.90   both halves key in 100% of random splits
+  negation                       vs SPR    d +0.63   date halves +0.69 / +0.58   both halves key in  91% of random splits
+  suasive verbs                  vs SPR    d +0.65   date halves +0.65 / +0.64   both halves key in  96% of random splits
+  present tense                  vs SPR    d +0.55   date halves +0.72 / +0.38   both halves key in  45% of random splits
+  necessity modals               vs MICUSP d -0.81   date halves -0.71 / -0.92   both halves key in 100% of random splits
+  be as main verb                vs MICUSP d -0.60   date halves -0.56 / -0.63   both halves key in  77% of random splits
+  private verbs                  vs MICUSP d +0.71   date halves +0.66 / +0.75   both halves key in  99% of random splits
+Theme 7: 7 key feature-comparisons; key in both random halves in 80%+ of splits: 4; both date halves key: 6
+  necessity modals               vs MICUSP d -0.81   date halves -0.71 / -0.92   both halves key in 100% of random splits
+  linking adverbials             vs MICUSP d -0.59   date halves -0.51 / -0.66   both halves key in  76% of random splits
+  concessive subordinators       vs MICUSP d -0.55   date halves -0.53 / -0.57   both halves key in  42% of random splits
+  existential there              vs MICUSP d -0.68   date halves -0.76 / -0.60   both halves key in  99% of random splits
+  nominalisations                vs MICUSP d -0.67   date halves -0.43 / -0.94   both halves key in  95% of random splits
+  be as main verb                vs MICUSP d -0.60   date halves -0.56 / -0.63   both halves key in  77% of random splits
+  by-passives                    vs MICUSP d -0.79   date halves -0.90 / -0.68   both halves key in 100% of random splits

@@ -1,0 +1,197 @@
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 1 of 5
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-17 claude-black-hole-physics__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-05 how-researchers-use-claude__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-23 alignment-assessment-ukaisi__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-05 how-researchers-use-claude__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-23 working-with-ai__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-06 teaching-ai-to-build-scientific-models__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-06 components-of-agent-memory__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-23 alignment-assessment-ukaisi__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-06 project-eve-claude-plays-mmorpgs__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-16 ecdsa-curve-origins.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 2 of 5
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-27 agents-judgment-calls__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-06 components-of-agent-memory__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-27 discovering-vulnerabilities-with-claude.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-06 project-eve-claude-plays-mmorpgs__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-25 migrating-api-to-rust__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-23 working-with-ai__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-16 employment-at-anthropic__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-09 claude-electronics-design.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-02 provable-inference__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-27 agents-judgment-calls__part02.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 3 of 5
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-16 expectations-for-the-future.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-25 migrating-api-to-rust__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-27 early-progress-drug-development.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-20 attack-surface-reduction__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-16 coordinated-vulnerability-disclosure-timelines.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-05 how-researchers-use-claude__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-20 attack-surface-reduction__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-17 claude-black-hole-physics__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-05 how-researchers-use-claude__part03.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-06 teaching-ai-to-build-scientific-models__part01.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 4 of 5
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-13 building-strong-safety-evaluations__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-23 alignment-assessment-ukaisi__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-23 working-with-ai__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-22 formal-verification__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-23 alignment-assessment-ukaisi__part04.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-02 provable-inference__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-23 working-with-ai__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-16 employment-at-anthropic__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-13 building-strong-safety-evaluations__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-20 claude-scorpion-toxin-binder-design.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 5 of 5
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-10-22 formal-verification__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/traf_anthropic_batches/b02/2026-11-04 investigating-vault-particles-with-claude.txt
+Time spent on tagging process (micro seconds): 646910121.115
+  0%|          | 0/42 [00:00<?, ?it/s]100%|██████████| 42/42 [00:00<00:00, 184654.89it/s]
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-16 coordinated-vulnerability-disclosure-timelines.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-17 claude-black-hole-physics__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 components-of-agent-memory__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-13 building-strong-safety-evaluations__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-17 claude-black-hole-physics__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-16 employment-at-anthropic__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-23 working-with-ai__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-16 employment-at-anthropic__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-13 building-strong-safety-evaluations__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-23 working-with-ai__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-20 attack-surface-reduction__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-05 how-researchers-use-claude__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-23 alignment-assessment-ukaisi__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 teaching-ai-to-build-scientific-models__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-23 alignment-assessment-ukaisi__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-25 migrating-api-to-rust__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-23 alignment-assessment-ukaisi__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-16 expectations-for-the-future.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-27 discovering-vulnerabilities-with-claude.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-16 ecdsa-curve-origins.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-05 how-researchers-use-claude__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-22 formal-verification__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 components-of-agent-memory__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-02 provable-inference__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-23 working-with-ai__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 project-eve-claude-plays-mmorpgs__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-05 how-researchers-use-claude__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-23 alignment-assessment-ukaisi__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-04 investigating-vault-particles-with-claude.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 teaching-ai-to-build-scientific-models__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-22 formal-verification__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-02 provable-inference__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 project-eve-claude-plays-mmorpgs__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-23 working-with-ai__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-09 claude-electronics-design.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-05 how-researchers-use-claude__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-20 attack-surface-reduction__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-25 migrating-api-to-rust__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-05 how-researchers-use-claude__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-23 alignment-assessment-ukaisi__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-04 investigating-vault-particles-with-claude.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-23 alignment-assessment-ukaisi__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-20 claude-scorpion-toxin-binder-design.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-16 expectations-for-the-future.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-16 coordinated-vulnerability-disclosure-timelines.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-17 claude-black-hole-physics__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 components-of-agent-memory__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-23 working-with-ai__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-20 attack-surface-reduction__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-13 building-strong-safety-evaluations__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-17 claude-black-hole-physics__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-16 employment-at-anthropic__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-27 discovering-vulnerabilities-with-claude.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-16 ecdsa-curve-origins.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-05 how-researchers-use-claude__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 teaching-ai-to-build-scientific-models__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-22 formal-verification__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-02 provable-inference__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-05 how-researchers-use-claude__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-23 alignment-assessment-ukaisi__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 teaching-ai-to-build-scientific-models__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-22 formal-verification__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-27 agents-judgment-calls__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 components-of-agent-memory__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-23 working-with-ai__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-16 employment-at-anthropic__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-13 building-strong-safety-evaluations__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 project-eve-claude-plays-mmorpgs__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-23 working-with-ai__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-09 claude-electronics-design.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-23 alignment-assessment-ukaisi__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-27 early-progress-drug-development.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-25 migrating-api-to-rust__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-02 provable-inference__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-23 working-with-ai__part04.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-06 project-eve-claude-plays-mmorpgs__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-05 how-researchers-use-claude__part03.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-10-20 attack-surface-reduction__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/POS_Tagged/2026-11-25 migrating-api-to-rust__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-17 claude-black-hole-physics__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-05 how-researchers-use-claude__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-23 alignment-assessment-ukaisi__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-05 how-researchers-use-claude__part04.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-23 working-with-ai__part04.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-06 teaching-ai-to-build-scientific-models__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-06 components-of-agent-memory__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-23 alignment-assessment-ukaisi__part03.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-06 project-eve-claude-plays-mmorpgs__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-16 ecdsa-curve-origins.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-27 agents-judgment-calls__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-06 components-of-agent-memory__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-27 discovering-vulnerabilities-with-claude.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-06 project-eve-claude-plays-mmorpgs__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-25 migrating-api-to-rust__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-23 working-with-ai__part03.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-16 employment-at-anthropic__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-09 claude-electronics-design.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-02 provable-inference__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-27 agents-judgment-calls__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-16 expectations-for-the-future.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-25 migrating-api-to-rust__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-27 early-progress-drug-development.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-20 attack-surface-reduction__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-16 coordinated-vulnerability-disclosure-timelines.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-05 how-researchers-use-claude__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-20 attack-surface-reduction__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-17 claude-black-hole-physics__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-05 how-researchers-use-claude__part03.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-06 teaching-ai-to-build-scientific-models__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-13 building-strong-safety-evaluations__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-23 alignment-assessment-ukaisi__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-23 working-with-ai__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-22 formal-verification__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-23 alignment-assessment-ukaisi__part04.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-02 provable-inference__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-23 working-with-ai__part02.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-16 employment-at-anthropic__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-13 building-strong-safety-evaluations__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-20 claude-scorpion-toxin-binder-design.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-10-22 formal-verification__part01.txt
+Tag counting file: /home/saalf/mfte_run/traf_anthropic_batches/b02_MFTE/MFTE_Tagged/2026-11-04 investigating-vault-particles-with-claude.txt
+writing statistics...
+finished!

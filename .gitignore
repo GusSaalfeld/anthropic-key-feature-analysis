@@ -1,0 +1,45 @@
+# Code, documents and derived results (feature rates, statistics, tables) are tracked. The texts themselves are not:
+# they are large, and the press releases (EurekAlert, from an unlicensed dataset), the student reports and other
+# sites' pages must never be redistributed. Every excluded file is rebuilt or re-collected by the scripts listed in
+# REPRODUCING.md.
+
+__pycache__/
+*.pyc
+.Rhistory
+# office lock files (they record the user's name and computer name)
+.~lock.*#
+~$*
+# targets' store: keep only its record of what ran (meta), not the rebuildable rest
+/_targets/*
+!/_targets/meta/
+
+# archived web pages and PDFs: the pages are not shared, but their manifests (URL, retrieval time, SHA-256) are
+/corpus/anthropic-2025-26/reference-html/*
+!/corpus/anthropic-2025-26/reference-html/manifest.csv
+!/corpus/anthropic-2025-26/reference-html/README.txt
+/corpus/anthropic-2024-25/reference-html/*
+!/corpus/anthropic-2024-25/reference-html/manifest.csv
+/corpus/*/html/
+/corpus/peer-labs/*/raw/*
+!/corpus/peer-labs/*/raw/manifest.csv
+/corpus/research-papers/raw/*
+!/corpus/research-papers/raw/manifest.csv
+*.pdf
+
+# texts and tagged texts (MAT's *_MAT.txt, MAT's Stanford output ST_*, MFTE's tagged files); MAT's tables are tracked
+/corpus/**/*.txt
+!/corpus/README.txt
+!/corpus/anthropic-2024-25/README.txt
+!/corpus/anthropic-2025-26/reference-html/README.txt
+**/ST_*/
+/corpus/tagger-output/mfte/**/MFTE_Tagged/
+/corpus/tagger-output/mfte/**/POS_Tagged/
+
+# downloads for get_corpora.py (the press-release dataset and DocuScope's MICUSP file; not redistributed)
+/corpus/downloads/
+
+# the results document, rebuilt by the pipeline from misc/writing/results.qmd
+/misc/writing/results.docx
+/misc/writing/results.html
+/misc/writing/results.md
+/misc/writing/results_files/

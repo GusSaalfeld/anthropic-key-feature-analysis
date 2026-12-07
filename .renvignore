@@ -1,0 +1,9 @@
+# renv looks for package use in the code only: skip data, texts, outputs and archives
+/corpus/
+/analysis/
+/_targets/
+/scripts/frozen/
+/misc/literature/
+/misc/peer-reviews/
+/misc/hacker-news-engagement/
+/misc/genre-checks/

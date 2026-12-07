@@ -1,0 +1,49 @@
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 1 of 1
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974946.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974851.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974196.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974983.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974888.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974924.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974610.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974433.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974645.txt
+Stanza tagger processed: /home/saalf/mfte_run/spr_ai_batches/b04/974224.txt
+Time spent on tagging process (micro seconds): 56694928.007
+  0%|          | 0/10 [00:00<?, ?it/s]100%|██████████| 10/10 [00:00<00:00, 58826.14it/s]
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974924.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974946.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974888.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974224.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974851.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974196.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974433.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974645.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974610.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974983.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974851.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974645.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974924.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974888.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974610.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974196.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974224.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974946.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974433.txt
+MD tagger tagged: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/POS_Tagged/974983.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974946.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974851.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974196.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974983.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974888.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974924.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974610.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974433.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974645.txt
+Tag counting file: /home/saalf/mfte_run/spr_ai_batches/b04_MFTE/MFTE_Tagged/974224.txt
+writing statistics...
+finished!

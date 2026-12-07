@@ -1,0 +1,51 @@
+1. SOURCE OF EVERY FEATURE IN all_features.csv
+   67  MAT feature
+    3  POS tags in MAT's Stanford-tagged output (Penn NN/NNS, NNP/NNPS), counted:  nn_proper, nn_common, nn_all_st
+    3  computed from the text (lexical-diversity check; not tagger output, not a key feature):  MATTR400, MATTR100, MTLD
+    2  sum of MAT features:  [PASS]+[BYPA], POMD+NEMD+PRMD
+    1  the word 'the' in MAT's Stanford-tagged output, counted:  all_def_art
+    1  MFTE feature (Biber 2006 class: COMM):  vb_comm
+    1  MFTE feature (Biber 2006 class: NNPLACE):  nn_place
+    1  MFTE feature (Biber 2006 class: JJTIME):  jj_time
+  No feature is counted with a word list built for this study, and every key feature is tagger output. The only
+  measures not produced by a tagger are the lexical-diversity check (MATTR, MTLD), which is not a key feature;
+  lexical diversity is MAT's own TTR, compared over texts of 400+ words (it depends on length; validation T4).
+
+2. ALTERNATIVES (d; the chapter: vb_comm +0.76, nn_place -0.76, jj_time +0.52, vb_be -0.59, passive_all -0.75)
+  vb_comm                                          SPR vs students +0.80 | Anthropic vs SPR -0.09 | vs students +0.74
+  vb_comm without ambiguous                        SPR vs students +0.84 | Anthropic vs SPR -0.63 | vs students +0.30
+  nn_place                                         SPR vs students -0.45 | Anthropic vs SPR -0.35 | vs students -0.87
+  nn_place without ambiguous                       SPR vs students -0.37 | Anthropic vs SPR -0.38 | vs students -0.82
+  jj_time                                          SPR vs students +0.72 | Anthropic vs SPR -0.47 | vs students +0.37
+  jj_time without ambiguous                        SPR vs students +0.29 | Anthropic vs SPR -0.13 | vs students +0.27
+  be as main verb (MAT, used)                      SPR vs students -0.63 | Anthropic vs SPR +0.11 | vs students -0.60
+  all forms of be                                  SPR vs students -1.13 | Anthropic vs SPR -0.18 | vs students -1.47
+  passives: short + by (MAT, used)                 SPR vs students -0.74 | Anthropic vs SPR -0.82 | vs students -1.52
+  passives: all (MFTE PASSall)                     SPR vs students -0.75 | Anthropic vs SPR -0.79 | vs students -1.50
+  passives: + postnominal (Table 8.6 total)        SPR vs students -0.55 | Anthropic vs SPR -0.99 | vs students -1.48
+  "ambiguous" = words that may carry a non-place, non-time or non-speech sense in these texts: vb_comm: add, call, maintain, express, state, report, note, point, reveal, stress, write, ask, answer, respond, predict, conclude, mean; nn_place: environment, state, field, space, world, area, ground, place, community, site, home, office, school, room, landscape, nation, market, property, bottom; jj_time: new, present, current, rare, regular, constant, frequent, increasing
+
+vb_comm (MFTE): most frequent words per 1,000 (share of the feature)
+  Anthropic asked 0.55 (5%), write 0.43 (4%), described 0.39 (4%), ask 0.36 (3%), means 0.33 (3%), reported 0.32 (3%), said 0.31 (3%), called 0.28 (3%), written 0.24 (2%)
+  SPR       said 2.73 (25%), says 1.52 (14%), called 0.69 (6%), reported 0.38 (4%), explains 0.38 (4%), suggests 0.31 (3%), suggest 0.30 (3%), say 0.28 (3%), means 0.19 (2%)
+  MICUSP    proposed 0.29 (4%), discussed 0.27 (4%), stated 0.24 (3%), called 0.19 (3%), reported 0.17 (2%), described 0.17 (2%), address 0.16 (2%), suggests 0.16 (2%), said 0.16 (2%)
+
+nn_place (MFTE): most frequent words per 1,000 (share of the feature)
+  Anthropic environment 0.40 (9%), field 0.26 (6%), environments 0.23 (5%), fields 0.23 (5%), place 0.18 (4%), countries 0.17 (4%), market 0.17 (4%), country 0.13 (3%), property 0.11 (3%)
+  SPR       areas 0.40 (6%), field 0.33 (5%), environment 0.32 (5%), properties 0.29 (5%), countries 0.25 (4%), area 0.23 (4%), regions 0.22 (4%), ocean 0.19 (3%), place 0.19 (3%)
+  MICUSP    environment 0.60 (6%), land 0.59 (6%), areas 0.55 (6%), organization 0.53 (5%), area 0.45 (5%), countries 0.43 (4%), forest 0.38 (4%), field 0.38 (4%), property 0.27 (3%)
+
+jj_time (MFTE): most frequent words per 1,000 (share of the feature)
+  Anthropic new 1.37 (60%), early 0.44 (19%), recent 0.22 (10%), old 0.12 (5%), late 0.06 (2%), young 0.04 (2%), annual 0.02 (1%)
+  SPR       new 2.63 (68%), early 0.38 (10%), recent 0.32 (8%), young 0.22 (6%), old 0.18 (5%), late 0.08 (2%), annual 0.07 (2%), -annual 0.00 (0%), mid-late 0.00 (0%)
+  MICUSP    new 1.09 (57%), recent 0.23 (12%), early 0.18 (10%), old 0.18 (10%), young 0.10 (5%), annual 0.07 (4%), late 0.06 (3%), semi-annual 0.00 (0%)
+
+3. Lexical diversity: MAT's TTR (the feature) and MATTR400 (check) both leave out texts under 400 words
+  Anthropic 1 of 110 excluded (1%); median length 2611
+  SPR       346 of 2943 excluded (12%); median length 594
+  MICUSP    1 of 153 excluded (1%); median length 1970
+  lexical diversity by measure:
+  MATTR400  SPR vs students +0.67 | Anthropic vs SPR +0.57 | vs students +1.24
+  MATTR100  SPR vs students +1.00 | Anthropic vs SPR +0.62 | vs students +1.69
+  MTLD      SPR vs students +0.91 | Anthropic vs SPR +0.54 | vs students +1.46
+  TTR       SPR vs students +0.23 | Anthropic vs SPR +0.57 | vs students +0.71

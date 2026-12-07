@@ -1,0 +1,25 @@
+The chapter's descriptive figures, recomputed with MAT for all three corpora (per 1,000 words)
+
+                                      chapter MICUSP   chapter SPR     Anthropic           SPR        MICUSP
+Word length, letters (mean)                     5.19          5.41          5.11          5.40          5.19
+Necessity + prediction modals                   8.30          3.09          5.33          2.72          8.00
+Table 8.6  long passive                         1.99          1.95          0.83          1.25          1.50
+Table 8.6  short passive                       14.10          8.91          6.43          9.72         13.87
+Table 8.6  postnominal passive                  3.43          3.87          2.26          3.54          2.68
+Table 8.6  total                               19.50         14.70          9.52         14.51         18.05
+Texts containing "new"                             -   71% (2,098)     91% (100)   73% (2,134)      63% (97)
+
+Table 8.5: top ten predicative adjectives (chapter, MICUSP): important .35, likely .20, difficult .18,
+necessary .15, possible .13, present .10, available .10, able .09, responsible .07, similar .07
+  Anthropic able 0.49, likely 0.29, possible 0.16, important 0.13, real 0.12, capable 0.12, available 0.12, consistent 0.11, difficult 0.11, hard 0.10
+  SPR       able 0.64, important 0.36, likely 0.31, possible 0.18, difficult 0.12, available 0.11, effective 0.10, present 0.09, critical 0.09, useful 0.09
+  MICUSP    able 0.55, important 0.40, likely 0.23, difficult 0.21, necessary 0.17, possible 0.14, present 0.13, due 0.12, available 0.11, similar 0.09
+
+Most frequent passive verbs (chapter: MICUSP "be used", SPR "be published"):
+  Anthropic be used 0.36, be done 0.15, be given 0.13, be built 0.13, be designed 0.11, be based 0.09, be asked 0.09, be made 0.08
+  SPR       be used 0.64, be published 0.46, be associated 0.29, be found 0.29, be known 0.24, be needed 0.19, be made 0.17, be considered 0.12
+  MICUSP    be used 0.93, be found 0.38, be considered 0.29, be made 0.27, be shown 0.27, be done 0.24, be seen 0.20, be given 0.20
+
+Type-token ratio: the chapter reports SPR 32.2 (SD 2.16), MICUSP 31 (SD 2.42), a measure that could not be
+identified. The main analysis uses MAT's TTR, the types in the first 400 tokens (texts of 400+ tokens: Anthropic 54.7%, SPR 52.5%, MICUSP 51.5%); press releases vs student reports d = +0.23 (chapter +0.53).
+Check, not tagger output: the length-independent moving-average TTR (MATTR, 400-word window) gives Anthropic 54.8%, SPR 52.8%, MICUSP 50.2%; press releases vs student reports d = +0.67.

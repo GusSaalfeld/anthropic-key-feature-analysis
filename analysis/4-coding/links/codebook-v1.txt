@@ -1,0 +1,44 @@
+CODEBOOK: what a hyperlinked word or phrase does in its sentence (fixed before reading, 2026-11-29)
+Code the function of the link in its sentence, not its destination: a link to an Anthropic page can be S, X or D.
+
+S  Supports a claim. The link is the evidence or source for a fact, finding, number, event or claim stated in
+   the sentence - the proof is behind the link instead of in the text. Includes attributing a claim to a study,
+   report, earlier post or source ("as we've written about before", "studies have shown", "29,000 candidates").
+X  Simplifies by explaining. The sentence names a term, method, concept, tool, model, dataset, benchmark,
+   project, programme or organisation, and its explanation sits behind the link (the text stays short).
+D  Detail of this work. Points to the fuller version or materials of the work the article itself describes:
+   its paper, appendix, technical report, system card, code, data, prompts, transcripts or interactive tool.
+P  Promotes or navigates. Sends the reader to Anthropic's products, features, sign-up or access pages,
+   announcements, careers, programmes, events or team pages, where the link is not evidence or explanation.
+O  Other: credits to people, contact or feedback links, social media, external coverage, unclear.
+
+Decision rules
+- S vs X: if the linked words state something presented as true (a finding, a number, an event, "has been
+  shown"), S; if they are a name or term, X.
+- X vs D: the article's own paper, appendix, code or data = D; something else being named = X.
+- X vs P: a product or product feature mentioned in passing and linked to its product page (Claude Code,
+  claude.ai, the API) = P; a research project, method or result linked to its write-up = X.
+- Generic link text ("here", "this post", "the full paper") takes the code of what it does in the sentence.
+- Titles in a "related" or "read more" list: their earlier work = X unless it is the article's own materials (D).
+
+Added after reading the first 264 links (before coding the rest):
+B  Banner: a standalone title link that opens every article (the site's featured-post banner, e.g. "Introducing
+   Claude Sonnet 5"). Page furniture, not part of the article: excluded from all shares.
+- A cross-reference to another section of the same article ("see X, below") = D.
+- Anthropic's own programmes and bodies (Anthropic Fellows, Economic Advisory Council, hiring) = P; external
+  organisations, programmes and partners named in the text (MATS, METR, Tate) = X.
+- Refined at link 742 (and applied back to links 150 and 469): function comes first. When the sentence frames
+  the link as evidence ("consistent with our previous findings on [[Mozilla Firefox]]", "audits of [[Claude
+  Mythos Preview]]" linked to the system card that documents them), code S even if the linked words are a name.
+  The name/claim test is only for links whose function is otherwise unclear.
+- Clarified at link 1194 (and applied back to link 729): an Anthropic model name linked to its announcement or
+  model page = P; linked to a report or system card that documents the claim in the sentence = S.
+- Clarified at link 1526 (and applied back to link 548): a CVE record or patch commit linked to a vulnerability
+  claim = S (the public record is the evidence).
+- Related-work passages that state other systems' results with a link on each system's name (e.g. "zkCNN
+  (2021) reached VGG-16 at 88.3 s per proof") = S, by the function-first rule.
+- Added in the second pass (full reread, applied to every link): provenance statements ("derived from",
+  "sourced from", "came from", "as reported by", "the data source is") = S, because the link is the source of the
+  numbers; naming a tool, dataset or benchmark that the work used ("we used X", "we ran it on X") = X.
+  "Read more" / "for more details" about someone else's work = X; about this work = D. Credit lines for partner
+  organisations and affiliations = O, like credits to people.

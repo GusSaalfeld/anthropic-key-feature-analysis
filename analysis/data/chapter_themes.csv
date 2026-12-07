@@ -1,0 +1,23 @@
+their feature,label,chapter theme,more frequent in
+tt_ratio,type-token ratio,Information density,press releases
+word_length,word length,Information density,press releases
+vb_public,public verbs,Informational reports of past events,press releases
+vb_comm,communication verbs,Informational reports of past events,press releases
+vb_past,past tense,Informational reports of past events,press releases
+nn_all,all nouns,Informational reports of past events,press releases
+nn_proper,proper nouns,Informational reports of past events,press releases
+nn_common,common nouns,Informational reports of past events,press releases
+jj_time,time adjectives,Timeliness,press releases
+mod_pred,prediction modals,Expression of stance,student reports
+mod_necess,necessity modals,Expression of stance,student reports
+mod_all,all modals,Expression of stance,student reports
+vb_be,be as main verb,Expression of stance (multi-functional),student reports
+jj_pred,predicative adjectives,Expression of stance (multi-functional),student reports
+vb_present,present tense,Expression of stance (multi-functional),student reports
+passive_short,short passives,Scientific style,student reports
+passive_all,all passives,Scientific style,student reports
+all_def_art,definite article,Scientific style,student reports
+conj_advl,linking adverbials,Coherence and development of arguments,student reports
+sub_conj_cond,conditional clauses,Coherence and development of arguments,student reports
+sub_conj_othr,other subordinators,Coherence and development of arguments,student reports
+nn_place,place nouns,Writing prompt,student reports

@@ -1,0 +1,112 @@
+Filename,Dimension1,Dimension2,Dimension3,Dimension4,Dimension5,Dimension6,Closest Text Type
+2025-12-01 smart-contracts,-18.24,-2.76,3.3,-2.92,3.55,-0.66,Learned exposition
+2025-12-02 how-ai-is-transforming-work-at-anthropic,-3.5,-0.65,1.24,0.66,2.27,0.99,General narrative exposition
+2025-12-04 anthropic-interviewer,-11.03,-2.15,4.17,-0.91,0.86,-0.26,General narrative exposition
+2025-12-18 project-vend-2,-3.71,0.75,1.11,0.0399999999999999,-1.06,-0.17,General narrative exposition
+2025-12-19 bloom,-18.26,-4.41,5.56,-1.36,3.29,-0.31,Learned exposition
+2026-01-08 critical-infrastructure-defense,-20.2,-1.51,10.93,0.48,-0.32,3.53,Learned exposition
+2026-01-09 demystifying-evals-for-ai-agents,-10.71,-3.44,3.53,0.16,1.65,-1.16,General narrative exposition
+2026-01-09 next-generation-constitutional-classifiers,-11.15,-1.13,3.47,-0.39,3.88,-0.85,General narrative exposition
+2026-01-14 property-based-testing,-8.74,-2.35,2.9,2.07,2.3,1.55,General narrative exposition
+2026-01-15 anthropic-economic-index-january-2026-report,-13.11,-4.21,3.51,-2.1,5.81,0.74,Scientific exposition
+2026-01-15 economic-index-primitives,-5.88,-4.09,-0.0700000000000002,1.14,1.15,1.91,General narrative exposition
+2026-01-16 cyber-toolkits-update,-14.02,-3.66,5.04,-3.87,-0.72,2.05,Learned exposition
+2026-01-19 assistant-axis,-8.19,-3.25,0.65,-0.13,2.05,1.95,General narrative exposition
+2026-01-21 AI-resistant-technical-evaluations,-6.13,-1.58,-0.2,1.11,0.5,-1.64,General narrative exposition
+2026-01-28 disempowerment-patterns,-5.87,-2.02,4.51,0.13,2.58,1.19,General narrative exposition
+2026-01-29 AI-assistance-coding-skills,-12.68,-2.34,2.22,0.85,2.67,0.69,General narrative exposition
+2026-02-05 building-c-compiler,-4.14,-2.65,0.82,3.27,2.62,-0.9,General narrative exposition
+2026-02-05 infrastructure-noise,-11.32,-2.35,1.56,0.0400000000000001,5.53,-0.38,Scientific exposition
+2026-02-05 zero-days,-5.08,-1.01,1.36,1.85,1.2,1.36,General narrative exposition
+2026-02-16 india-brief-economic-index,-16.13,-1.61,4.38,-1.4,-1.16,1.36,Learned exposition
+2026-02-18 measuring-agent-autonomy,-5.7,-3.13,3.19,1.38,3.52,1.05,General narrative exposition
+2026-02-23 persona-selection-model,-5.73,-3.34,1.91,0.93,6.45,2.66,General narrative exposition
+2026-02-25 deprecation-updates-opus-3,-3.57,-4.11,4.83,2.27,2.13,-0.31,Involved persuasion
+2026-03-05 labor-market-impacts,-14.54,-3.88,5.05,-3.32,3.32,-0.39,Learned exposition
+2026-03-06 eval-awareness-browsecomp,-8.84,-1.85,2.79,-3.27,0.12,-0.07,General narrative exposition
+2026-03-06 exploit,-7.63,-3.19,2.24,-0.11,-1.17,1,General narrative exposition
+2026-03-13 diff-tool,-2.93,0.0500000000000003,2.7,1.24,5.06,0.88,General narrative exposition
+2026-03-23 introducing-anthropic-science,-15.94,-3.55,0.58,3.8,-1.05,0.12,General narrative exposition
+2026-03-23 long-running-claude,-9.74,-2.48,-0.44,0.79,5.69,-0.95,General narrative exposition
+2026-03-23 vibe-physics,0.29,0.0599999999999998,1.88,0.18,0.52,-0.36,Involved persuasion
+2026-03-24 economic-index-march-2026-report,-12.53,-3.37,2.34,-3.72,6.15,1.19,Scientific exposition
+2026-03-24 harness-design-long-running-apps,-9.06,-0.73,1.82,-1.15,0.19,-0.47,General narrative exposition
+2026-03-25 claude-code-auto-mode,-7.18,-2.45,2.68,1.1,3.13,-1.72,General narrative exposition
+2026-03-31 how-australia-uses-claude,-16.5,-5.84,2.18,-6.1,1.96,-1.14,Learned exposition
+2026-04-02 emotion-concepts-function,-8.68,-2.79,3.3,0.94,3.79,2.61,General narrative exposition
+2026-04-07 mythos-preview,-7.03,-1.84,1.28,-0.0900000000000001,0.97,1,General narrative exposition
+2026-04-08 managed-agents,-6.67,-0.600000000000001,1.17,0.11,1.79,1.22,General narrative exposition
+2026-04-09 trustworthy-agents,0.36,-3.35,3.43,2.6,1.52,-0.34,Involved persuasion
+2026-04-14 automated-alignment-researchers,1.94,-2.31,1.93,1.25,1.82,1.55,Involved persuasion
+2026-04-22 81k-economics,-9.28,-0.53,4.43,-2.61,0.77,1.65,General narrative exposition
+2026-04-22 economic-index-survey-announcement,-5.22,-3.02,2.03,9.96,2.2,-0.15,Involved persuasion
+2026-04-23 april-23-postmortem,-8.36,-1.42,0.72,1.19,0.86,0.97,General narrative exposition
+2026-04-29 Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench,-9.44,-1.01,2.92,-0.24,4.18,-0.12,General narrative exposition
+2026-04-30 claude-personal-guidance,-10.38,-1.3,2.18,0.36,2.83,0.71,General narrative exposition
+2026-05-07 donating-open-source-petri,-8.18,-4.88,2.99,0.34,7.92,-1.29,Scientific exposition
+2026-05-07 natural-language-autoencoders,-2.07,-2.87,3.1,1.14,4.23,2.19,Involved persuasion
+2026-05-08 teaching-claude-why,-3.43,-3.78,3.92,-1.42,3.3,1.6,General narrative exposition
+2026-05-22 exploit-evals,-15.45,-1.04,5.69,-0.21,2.56,0.16,Learned exposition
+2026-05-25 how-we-contain-claude,-5.56,-2.54,1.6,0.47,1.66,-0.83,General narrative exposition
+2026-05-27 coding-agents-social-sciences,-8.86,-2.64,3.52,-4.83,-0.61,0.48,General narrative exposition
+2026-06-03 attack-navigator,-13.78,-3.39,3.09,-2.41,0.78,0.28,Learned exposition
+2026-06-05 making-claude-a-chemist,-11.8,-0.98,2.33,-1.26,0.97,-0.67,General narrative exposition
+2026-06-08 agents-in-biology,-14.24,-2.59,-0.16,0.57,3.8,-0.3,Scientific exposition
+2026-06-08 n-days,-8.25,-1.57,1.02,-2.51,0.65,0.12,General narrative exposition
+2026-06-12 anthropic-public-record,-11.96,-3.83,5.01,-0.91,-0.33,-1.76,General narrative exposition
+2026-06-16 claude-code-expertise,-10.18,-2.81,2.66,-1.51,2.66,0.26,General narrative exposition
+2026-06-18 project-fetch-phase-two,-7.14,-2.52,0.0799999999999998,1,0.39,-0.07,General narrative exposition
+2026-06-26 economic-index-june-2026-report,-7.79,-4.38,4.05,-2.79,3.29,-0.32,General narrative exposition
+2026-07-06 global-workspace,0.820000000000001,-1.03,0.78,1.11,4.41,0.48,Involved persuasion
+2026-07-08 off-switch-dual-use,-7,-3.01,1.08,-0.79,3.88,0.4,General narrative exposition
+2026-07-09 claude-plays-robotics,-10.24,-3,1.28,-1.58,2,-0.49,General narrative exposition
+2026-07-13 claude-values-models-languages,-7.23,-2.74,3.69,-1.01,2.43,1.58,General narrative exposition
+2026-07-14 how-canada-uses-claude,-21.65,-6.57,5.8,-7.75,-0.7,-2.27,Learned exposition
+2026-07-24 project-pilot,-11.05,-0.33,5.17,-0.72,1.49,-0.3,General narrative exposition
+2026-07-28 discovering-cryptographic-weaknesses,-10.75,-3.09,1.56,1.36,0.84,1.81,General narrative exposition
+2026-08-10 riemann-zeta,-11.4,0.73,1.75,-3.36,-0.97,1.5,General narrative exposition
+2026-08-12 reviewing-the-evidence-on-worker-retraining-programs,-18.92,-1.98,2.26,-0.61,-2.53,1.98,Learned exposition
+2026-08-13 multiagent-systems,-9.39,-2.07,2.02,1.51,6.09,-0.34,Scientific exposition
+2026-08-18 Claude-accelerates-protein-design,-14.45,-1.04,2.89,-1.39,0.19,0.2,General narrative exposition
+2026-08-26 enabling-independent-research,-3.69,-0.75,0.53,-0.75,2.1,-0.41,General narrative exposition
+2026-08-28 automated-researchers-mitigate-alignment-failures,-10.23,-2.46,2.49,-3.41,6.71,0.21,Scientific exposition
+2026-09-04 formalizing-fermats-last-theorem,-15.99,1.16,1.88,-0.82,1.24,-1.34,Learned exposition
+2026-09-09 alignment-assessment-cybersecurity-incidents,-5.91,-0.55,2.08,-0.65,4.05,3.52,General narrative exposition
+2026-09-10 intelligence-targeting-conventional-weapons-capabilities,-10.89,-2.15,3.34,-1.27,1.25,-0.17,General narrative exposition
+2026-09-17 claude-uplifts-biomolecular-modeling,-16.76,0.78,2.96,-0.43,1.66,0.55,Learned exposition
+2026-09-24 project-swap,-6.93,0.57,1.65,-0.0199999999999999,0.41,-0.46,General narrative exposition
+2026-09-25 yes-claude-can-do-nine-loops,4.83,-2.17,1.29,2.52,-1.12,0.78,Involved persuasion
+2026-09-29 glm-5-3-and-the-spread-of-advanced-cyber-capabilities,-12.9,-1.35,0.72,0.72,2.57,1.85,General narrative exposition
+2026-09-29 your-thoughts-on-ai,10.57,-2.78,3.98,8.28,0.9,-0.26,Involved persuasion
+2026-09-30 what-work-can-robots-do,-17.15,-5.43,6.99,-3.24,1.22,-1,Learned exposition
+2026-10-01 claude-shaped-science,-2.41,-1.84,0.52,0.95,1.77,0.14,Involved persuasion
+2026-10-08 launching-opt-in-vuln-finding-service-for-open-source,-12.71,-0.9,4.32,2.05,4.45,0.02,Scientific exposition
+2026-10-08 the-missing-map-of-the-sky,-13.71,1.27,0.26,-1.97,1.46,-0.0699999999999998,General narrative exposition
+2026-10-09 investigating-unintended-model-actions,-7.28,-0.52,1.77,1.51,5.42,1.35,General narrative exposition
+2026-10-12 self-replicating-ai,-12.02,-3.15,0.92,-1.5,1.49,-0.39,General narrative exposition
+2026-10-13 redesigning-source-control,-3.53,-2.08,1.33,0.42,1.71,-0.61,General narrative exposition
+2026-10-16 ai-expectations-gap,-7.3,-4.04,3.64,-0.289999999999999,0.86,-0.88,General narrative exposition
+2026-10-16 designing-efficient-quantum-circuits,-9.81,-1.63,1.16,0.68,1.89,0.57,General narrative exposition
+2026-10-16 ecdsa-curve-origins,-7.21,0.24,2.26,-2.8,-0.05,0.54,General narrative exposition
+2026-10-16 employment-at-anthropic,-16.89,-1.18,4.91,-2.63,1.41,-0.13,Learned exposition
+2026-10-16 expectations-for-the-future,-5.04,-4.88,2.85,-3.2,1.37,-0.76,General narrative exposition
+2026-10-20 attack-surface-reduction,-8.53,-1.49,2.95,1.64,3.01,1.14,General narrative exposition
+2026-10-20 claude-scorpion-toxin-binder-design,-15.71,-1.64,1.65,-0.13,-0.75,-1.53,Learned exposition
+2026-10-22 formal-verification,-7.79,-2.22,0.25,1.02,2.64,2.76,General narrative exposition
+2026-10-23 alignment-assessment-ukaisi,-7.93,-2.19,0.25,-1.05,5.1,3.12,General narrative exposition
+2026-10-27 agents-judgment-calls,-2.7,-0.58,3.53,1.46,-1.19,-1.35,Involved persuasion
+2026-10-27 discovering-vulnerabilities-with-claude,-15.17,-1.07,2.96,-1.39,-0.71,0.55,Learned exposition
+2026-10-27 early-progress-drug-development,-8.28,-3.58,2.57,2.1,0.4,0.0800000000000001,General narrative exposition
+2026-11-02 provable-inference,-10.38,-2.24,2.61,-2.28,2.86,0.79,General narrative exposition
+2026-11-04 investigating-vault-particles-with-claude,-7.82,0.88,-0.56,-0.85,0.78,1.47,General narrative exposition
+2026-11-05 how-researchers-use-claude,-11.84,-4.16,4.8,-2.6,2,-0.2,Scientific exposition
+2026-11-06 components-of-agent-memory,-3.47,-0.65,0.00999999999999979,-1.36,1.87,-0.2,General narrative exposition
+2026-11-06 project-eve-claude-plays-mmorpgs,-9.88,-0.42,0.84,-1.83,-0.08,-1.04,General narrative exposition
+2026-11-06 teaching-ai-to-build-scientific-models,1.25,1.13,1.04,3.6,1.85,-0.12,Involved persuasion
+2026-11-09 claude-electronics-design,-9.94,-2.56,0.0599999999999998,-0.0799999999999998,2.33,0.29,General narrative exposition
+2026-11-13 building-strong-safety-evaluations,-7.06,-2.84,2.08,2.1,3.48,-1.14,General narrative exposition
+2026-11-16 coordinated-vulnerability-disclosure-timelines,-8.99,0.0299999999999998,2.75,2.82,2.23,2.33,General narrative exposition
+2026-11-17 claude-black-hole-physics,-3.66,-1.39,1.91,-1.95,0.14,0.84,General narrative exposition
+2026-11-23 working-with-ai,-9.57,-0.6,3.21,-0.3,0.97,0.22,General narrative exposition
+2026-11-25 migrating-api-to-rust,-6.53,-1.58,0.69,0.47,2.07,0.35,General narrative exposition
+anthropic,-8.89,-2.07,2.45,-0.23,1.96,0.34,General narrative exposition

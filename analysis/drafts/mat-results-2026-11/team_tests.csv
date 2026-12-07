@@ -1,0 +1,13 @@
+﻿texts,dimension,name,teams,n,H,p,epsilon_sq
+all texts,1,Involved vs. informational production,3,58,7.8,0.0203,0.137
+all texts,2,Narrative vs. non-narrative concerns,3,58,5.29,0.0709,0.093
+all texts,3,Explicit vs. situation-dependent reference (treat with caution in MAT),3,58,6.58,0.0372,0.116
+all texts,4,Overt expression of persuasion,3,58,11.59,0.003,0.203
+all texts,5,Abstract vs. non-abstract information,3,58,9.66,0.008,0.169
+all texts,6,On-line informational elaboration,3,58,2.08,0.3542,0.036
+texts with 1000+ tokens,1,Involved vs. informational production,3,52,9.16,0.0102,0.18
+texts with 1000+ tokens,2,Narrative vs. non-narrative concerns,3,52,6.52,0.0384,0.128
+texts with 1000+ tokens,3,Explicit vs. situation-dependent reference (treat with caution in MAT),3,52,9.17,0.0102,0.18
+texts with 1000+ tokens,4,Overt expression of persuasion,3,52,13.67,0.0011,0.268
+texts with 1000+ tokens,5,Abstract vs. non-abstract information,3,52,7.41,0.0246,0.145
+texts with 1000+ tokens,6,On-line informational elaboration,3,52,2.55,0.2801,0.05

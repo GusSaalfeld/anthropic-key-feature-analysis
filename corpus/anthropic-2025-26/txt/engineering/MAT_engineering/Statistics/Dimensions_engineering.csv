@@ -1,0 +1,16 @@
+Filename,Dimension1,Dimension2,Dimension3,Dimension4,Dimension5,Dimension6,Closest Text Type
+2026-01-09 demystifying-evals-for-ai-agents,-11.2,-3.29,3.73,0.0699999999999998,1.33,-1.36,General narrative exposition
+2026-01-21 AI-resistant-technical-evaluations,-6.32,-1.5,-0.14,1.01,0.59,-1.66,General narrative exposition
+2026-02-05 building-c-compiler,-4.35,-2.41,0.79,3.17,2.67,-0.9,General narrative exposition
+2026-02-05 infrastructure-noise,-11.37,-2.35,1.58,-0.02,5.38,-0.38,Scientific exposition
+2026-03-06 eval-awareness-browsecomp,-8.81,-1.86,2.81,-3.28,0.1,-0.09,General narrative exposition
+2026-03-24 harness-design-long-running-apps,-9.55,-0.67,2.31,-1.03,0.48,-0.62,General narrative exposition
+2026-03-25 claude-code-auto-mode,-8.18,-2.59,3.01,0.71,2.82,-1.84,General narrative exposition
+2026-04-08 managed-agents,-6.86,-0.38,1.16,0.0900000000000001,1.68,1.19,General narrative exposition
+2026-04-23 april-23-postmortem,-8.46,-1.44,0.79,1.09,0.86,0.95,General narrative exposition
+2026-05-25 how-we-contain-claude,-6.21,-2.56,1.62,0.53,1.68,-0.97,General narrative exposition
+2026-10-13 redesigning-source-control,-4.09,-2.22,1.45,0.13,1.72,-0.61,General narrative exposition
+2026-11-06 components-of-agent-memory,-3.39,-0.48,-0.0500000000000003,-1.62,1.74,-0.52,General narrative exposition
+2026-11-13 building-strong-safety-evaluations,-7.3,-2.62,2.16,2.02,3.68,-1.14,General narrative exposition
+2026-11-25 migrating-api-to-rust,-6.79,-1.5,1.14,0.0199999999999999,1.85,0.03,General narrative exposition
+engineering,-7.35,-1.85,1.60,0.21,1.90,-0.57,General narrative exposition

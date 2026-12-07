@@ -1,0 +1,37 @@
+Hyperlinked words or phrases in the 110 articles: 1805; banners excluded: 108; analysed: 1697
+Rate: 4.5 per 1,000 words overall; per article median 4.6
+
+What the links do (share of the analysed links)
+  S    43%  (723)  supports a claim
+  X    28%  (482)  simplifies: explains a term or named thing
+  D    15%  (262)  detail of this work (paper, appendix, code, data)
+  P    11%  (193)  promotes or navigates (Anthropic's products, programmes, pages)
+  O     2%  (37)  other (credits, contact, policies)
+  S + X + D (the sourcing and simplifying functions together): 86%
+
+By team (share of each team's links; n)
+  team                    S     X     D     P     O      n
+  alignment             41%   32%   19%    6%    1%    157
+  economics             50%   18%   21%   10%    1%    282
+  frontier red team     43%   34%   11%   10%    3%    470
+  interpretability      36%   32%   26%    5%    0%     74
+  societal impacts      39%   19%   16%   21%    4%    170
+  science               45%   25%   19%    8%    3%    373
+  engineering           33%   43%    3%   21%    0%    171
+
+By destination (share of each destination's links; n)
+  Anthropic page/product   S  38%  X  26%  D   8%  P  26%  O   2%   n 635
+  paper/report/PDF         S  60%  X  13%  D  27%  P   0%  O   0%   n 452
+  other site               S  42%  X  42%  D   6%  P   5%  O   4%   n 457
+  code/data                S  16%  X  30%  D  51%  P   3%  O   1%   n 114
+  Wikipedia                S   8%  X  90%  D   0%  P   0%  O   3%   n 39
+
+Claim support (S, 723 links): where the evidence sits
+    37%  paper/report/PDF
+    33%  Anthropic page/product
+    27%  other site
+     2%  code/data
+     0%  Wikipedia
+  -> 33% of claim-supporting links point to Anthropic's own pages (earlier posts, reports, system cards on the site)
+
+Analyst coding sheet: links_coding_sheet.csv, 100 random analysed links (banners excluded), without Claude's codes.

@@ -1,0 +1,14 @@
+NLTK feature,MAT feature,SPR vs MICUSP MAT,SPR vs MICUSP NLTK,Anthropic vs SPR MAT,Anthropic vs SPR NLTK,Anthropic vs MICUSP MAT,Anthropic vs MICUSP NLTK,Anthropic vs Papers MAT,Anthropic vs Papers NLTK
+nouns,NN,1.11,0.71,-1.33,-1.2,-0.22,-0.54,-0.59,-1.46
+adjectives,JJ,0.54,0.31,-0.89,-0.7,-0.34,-0.42,-0.81,-0.77
+adverbs,RB,-0.04,-0.33,1.18,0.88,1.3,0.52,1.54,1.24
+past tense,VBD,0.55,0.54,0.18,0.18,0.67,0.66,0.67,0.56
+modals,POMD+NEMD+PRMD,-0.71,-0.75,0.56,0.58,-0.2,-0.23,1.31,1.25
+prediction modals,PRMD,-0.94,-0.96,0.79,0.81,-0.3,-0.31,1.41,1.41
+necessity modals,NEMD,-0.87,-0.88,0.19,0.2,-0.8,-0.81,-0.06,-0.09
+first person,FPP1,0.06,0.04,1.73,1.75,1.46,1.46,0.81,0.77
+it,PIT,-0.26,-0.28,1.11,1.12,0.94,0.93,1.12,1.08
+contractions,[CONT],0.65,0.64,0.98,1.0,1.65,1.65,1.72,1.73
+prepositions,PIN,0.48,0.33,-1.33,-0.9,-0.98,-0.67,0.05,-0.02
+conditionals,COND,-0.54,-0.56,0.5,0.5,-0.07,-0.08,0.84,0.82
+passives,[PASS]+[BYPA],-0.71,-0.74,-0.83,-0.8,-1.5,-1.51,-0.6,-0.68

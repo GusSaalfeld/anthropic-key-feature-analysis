@@ -1,0 +1,340 @@
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 1 of 8
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2025-12-08 the-state-of-enterprise-ai-2025-report.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-02-13 scaling-social-science-research.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-15 step-toward-defining-the-standard-model__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-02-05 gpt-5-lowers-protein-synthesis-cost.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-05-12 what-parameter-golf-taught-us.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-03-25 our-approach-to-the-model-spec__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-21 scaling-ai-research-for-complex-biological-data.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-08-26 hugging-face-incident-and-the-road-ahead__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-18 advancing-chip-design-with-our-models.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2025-12-03 how-confessions-can-keep-language-models-honest.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 2 of 8
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2025-12-11 gpt-5-2-for-science-and-math.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-02-23 why-we-no-longer-evaluate-swe-bench-verified.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-15 introducing-the-rosalind-academic-plan.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-20 introducing-medchembench.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-15 step-toward-defining-the-standard-model__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-02-18 introducing-evmbench.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-06-16 deployment-simulation__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-09-06 research-acceleration-view-inside-openai.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-09-23 introducing-mentalhealthbench.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-06 advancing-computer-use-with-ironclad.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 3 of 8
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-06-16 deployment-simulation__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-03-10 instruction-hierarchy-challenge.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-08-18 pacing-model-development-cyber-capabilities.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-19 low-resource-programming-languages.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-06-30 introducing-genebench-pro.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-07-28 scientific-computing-agentic-ai.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-16 science-at-the-frontier.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-02-20 first-proof-submissions.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2025-12-18 evaluating-chain-of-thought-monitorability__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-09-08 navier-stokes-solution.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 4 of 8
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-09-16 model-misalignment-reporting-framework.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2025-12-16 frontierscience.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-02 lifeval.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-23 securing-our-frontier-model-training-environment__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-05-20 model-disproves-discrete-geometry-conjecture.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-29 how-we-detect-frontier-model-misalignment__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-07-08 separating-signal-from-noise-coding-evaluations.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-04-29 where-the-goblins-came-from.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-26 building-scientific-understanding-with-academic-communities.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-18 research-acceleration-jagged-frontier__part02.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 5 of 8
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-03-05 reasoning-models-chain-of-thought-controllability.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-04 a-thousand-fewer-paths-to-root__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-23 securing-our-frontier-model-training-environment__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-24 searching-for-distant-planets-with-astra.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-08-26 hugging-face-incident-and-the-road-ahead__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2025-12-18 evaluating-chain-of-thought-monitorability__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-03 accelerating-engineering-for-the-physical-world.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-26 chatgpt-expanding-world-of-work.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-07-29 how-two-settings-tripled-our-arc-agi-3-scores.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-22 perplexity-and-intelligence.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 6 of 8
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-07-15 unlocking-self-improvement-gpt-red.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-03-19 how-we-monitor-internal-coding-agents-misalignment.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-03-04 extending-single-minus-amplitudes-to-gravitons.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-06-04 chatgpt-memory-dreaming.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-05-29 strengthening-societal-resilience-with-rosalind-biodefense.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-18 research-acceleration-jagged-frontier__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-08-01 ten-advances-in-mathematics.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-29 how-we-detect-frontier-model-misalignment__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-04-22 introducing-openai-privacy-filter.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-02-19 advancing-independent-research-ai-alignment.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 7 of 8
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-09-06 an-alien-mind__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-06-17 introducing-life-sci-bench.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-10-06 sharing-ai-progress-in-mathematics.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-15 our-new-blog-for-science.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-04 a-thousand-fewer-paths-to-root__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2025-12-16 accelerating-biological-research-in-the-wet-lab__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-03-25 our-approach-to-the-model-spec__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-07-29 chatgpt-for-academic-researchers.txt
+The corpus contains more than 10 files and will therefore be divided into chunks of 10 files to speed up the tagging process.
+Processing file chunk number 8 of 8
+Stanza tagger reading files
+Stanza tagger pre processing files
+Stanza tagger tagging files
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-09-06 an-alien-mind__part01.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2025-12-16 accelerating-biological-research-in-the-wet-lab__part02.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-11-06 measuring-how-ai-agents-handle-wet-lab-science.txt
+Stanza tagger processed: /home/saalf/mfte_run/openai_batches/b01/2026-02-13 new-result-theoretical-physics.txt
+Time spent on tagging process (micro seconds): 295204533.757
+  0%|          | 0/74 [00:00<?, ?it/s]100%|██████████| 74/74 [00:00<00:00, 834350.80it/s]
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-18 introducing-evmbench.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-17 introducing-life-sci-bench.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-08 the-state-of-enterprise-ai-2025-report.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-15 our-new-blog-for-science.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-16 model-misalignment-reporting-framework.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-28 scientific-computing-agentic-ai.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-08-26 hugging-face-incident-and-the-road-ahead__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-03 accelerating-engineering-for-the-physical-world.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-23 securing-our-frontier-model-training-environment__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-13 new-result-theoretical-physics.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-25 our-approach-to-the-model-spec__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-15 introducing-the-rosalind-academic-plan.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-18 research-acceleration-jagged-frontier__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-22 perplexity-and-intelligence.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-23 introducing-mentalhealthbench.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-16 science-at-the-frontier.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-08 separating-signal-from-noise-coding-evaluations.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-19 advancing-independent-research-ai-alignment.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-04-29 where-the-goblins-came-from.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-11 gpt-5-2-for-science-and-math.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-03 how-confessions-can-keep-language-models-honest.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-08-26 hugging-face-incident-and-the-road-ahead__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-19 low-resource-programming-languages.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-16 deployment-simulation__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-08-01 ten-advances-in-mathematics.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-06 research-acceleration-view-inside-openai.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-10 instruction-hierarchy-challenge.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-06 advancing-computer-use-with-ironclad.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-05 reasoning-models-chain-of-thought-controllability.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-19 how-we-monitor-internal-coding-agents-misalignment.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-05-20 model-disproves-discrete-geometry-conjecture.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-18 evaluating-chain-of-thought-monitorability__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-20 introducing-medchembench.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-18 research-acceleration-jagged-frontier__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-08-18 pacing-model-development-cyber-capabilities.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-05-29 strengthening-societal-resilience-with-rosalind-biodefense.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-16 deployment-simulation__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-15 step-toward-defining-the-standard-model__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-04 a-thousand-fewer-paths-to-root__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-04 extending-single-minus-amplitudes-to-gravitons.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-02 lifeval.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-18 evaluating-chain-of-thought-monitorability__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-04 chatgpt-memory-dreaming.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-04 a-thousand-fewer-paths-to-root__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-05 gpt-5-lowers-protein-synthesis-cost.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-29 how-two-settings-tripled-our-arc-agi-3-scores.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-24 searching-for-distant-planets-with-astra.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-08 navier-stokes-solution.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-26 building-scientific-understanding-with-academic-communities.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-06 measuring-how-ai-agents-handle-wet-lab-science.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-05-12 what-parameter-golf-taught-us.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-13 scaling-social-science-research.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-18 advancing-chip-design-with-our-models.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-29 chatgpt-for-academic-researchers.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-06 sharing-ai-progress-in-mathematics.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-21 scaling-ai-research-for-complex-biological-data.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-23 why-we-no-longer-evaluate-swe-bench-verified.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-20 first-proof-submissions.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-23 securing-our-frontier-model-training-environment__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-16 frontierscience.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-15 unlocking-self-improvement-gpt-red.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-29 how-we-detect-frontier-model-misalignment__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-04-22 introducing-openai-privacy-filter.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-25 our-approach-to-the-model-spec__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-06 an-alien-mind__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-16 accelerating-biological-research-in-the-wet-lab__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-06 an-alien-mind__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-30 introducing-genebench-pro.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-26 chatgpt-expanding-world-of-work.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-15 step-toward-defining-the-standard-model__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-29 how-we-detect-frontier-model-misalignment__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-16 accelerating-biological-research-in-the-wet-lab__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-18 introducing-evmbench.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-17 introducing-life-sci-bench.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-08 the-state-of-enterprise-ai-2025-report.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-15 our-new-blog-for-science.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-16 model-misalignment-reporting-framework.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-18 research-acceleration-jagged-frontier__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-08-18 pacing-model-development-cyber-capabilities.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-05-29 strengthening-societal-resilience-with-rosalind-biodefense.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-16 deployment-simulation__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-15 step-toward-defining-the-standard-model__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-16 science-at-the-frontier.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-08 separating-signal-from-noise-coding-evaluations.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-19 advancing-independent-research-ai-alignment.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-04-29 where-the-goblins-came-from.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-11 gpt-5-2-for-science-and-math.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-18 advancing-chip-design-with-our-models.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-29 chatgpt-for-academic-researchers.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-06 sharing-ai-progress-in-mathematics.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-21 scaling-ai-research-for-complex-biological-data.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-23 why-we-no-longer-evaluate-swe-bench-verified.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-03 how-confessions-can-keep-language-models-honest.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-08-26 hugging-face-incident-and-the-road-ahead__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-19 low-resource-programming-languages.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-16 deployment-simulation__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-04 a-thousand-fewer-paths-to-root__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-04 extending-single-minus-amplitudes-to-gravitons.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-02 lifeval.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-18 evaluating-chain-of-thought-monitorability__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-04 chatgpt-memory-dreaming.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-20 first-proof-submissions.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-23 securing-our-frontier-model-training-environment__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-16 frontierscience.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-15 unlocking-self-improvement-gpt-red.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-29 how-we-detect-frontier-model-misalignment__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-28 scientific-computing-agentic-ai.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-08-26 hugging-face-incident-and-the-road-ahead__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-03 accelerating-engineering-for-the-physical-world.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-23 securing-our-frontier-model-training-environment__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-13 new-result-theoretical-physics.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-04 a-thousand-fewer-paths-to-root__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-05 gpt-5-lowers-protein-synthesis-cost.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-07-29 how-two-settings-tripled-our-arc-agi-3-scores.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-24 searching-for-distant-planets-with-astra.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-08 navier-stokes-solution.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-04-22 introducing-openai-privacy-filter.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-25 our-approach-to-the-model-spec__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-06 an-alien-mind__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-16 accelerating-biological-research-in-the-wet-lab__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-06 an-alien-mind__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-08-01 ten-advances-in-mathematics.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-06 research-acceleration-view-inside-openai.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-10 instruction-hierarchy-challenge.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-06 advancing-computer-use-with-ironclad.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-05 reasoning-models-chain-of-thought-controllability.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-25 our-approach-to-the-model-spec__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-15 introducing-the-rosalind-academic-plan.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-18 research-acceleration-jagged-frontier__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-22 perplexity-and-intelligence.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-09-23 introducing-mentalhealthbench.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-26 building-scientific-understanding-with-academic-communities.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-06 measuring-how-ai-agents-handle-wet-lab-science.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-05-12 what-parameter-golf-taught-us.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-02-13 scaling-social-science-research.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-06-30 introducing-genebench-pro.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-26 chatgpt-expanding-world-of-work.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-15 step-toward-defining-the-standard-model__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-10-29 how-we-detect-frontier-model-misalignment__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-16 accelerating-biological-research-in-the-wet-lab__part01.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-03-19 how-we-monitor-internal-coding-agents-misalignment.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-05-20 model-disproves-discrete-geometry-conjecture.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2025-12-18 evaluating-chain-of-thought-monitorability__part02.txt
+MD tagger tagged: /home/saalf/mfte_run/openai_batches/b01_MFTE/POS_Tagged/2026-11-20 introducing-medchembench.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2025-12-08 the-state-of-enterprise-ai-2025-report.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-02-13 scaling-social-science-research.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-15 step-toward-defining-the-standard-model__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-02-05 gpt-5-lowers-protein-synthesis-cost.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-05-12 what-parameter-golf-taught-us.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-03-25 our-approach-to-the-model-spec__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-21 scaling-ai-research-for-complex-biological-data.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-08-26 hugging-face-incident-and-the-road-ahead__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-18 advancing-chip-design-with-our-models.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2025-12-03 how-confessions-can-keep-language-models-honest.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2025-12-11 gpt-5-2-for-science-and-math.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-02-23 why-we-no-longer-evaluate-swe-bench-verified.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-15 introducing-the-rosalind-academic-plan.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-20 introducing-medchembench.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-15 step-toward-defining-the-standard-model__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-02-18 introducing-evmbench.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-06-16 deployment-simulation__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-09-06 research-acceleration-view-inside-openai.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-09-23 introducing-mentalhealthbench.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-06 advancing-computer-use-with-ironclad.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-06-16 deployment-simulation__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-03-10 instruction-hierarchy-challenge.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-08-18 pacing-model-development-cyber-capabilities.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-19 low-resource-programming-languages.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-06-30 introducing-genebench-pro.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-07-28 scientific-computing-agentic-ai.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-16 science-at-the-frontier.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-02-20 first-proof-submissions.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2025-12-18 evaluating-chain-of-thought-monitorability__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-09-08 navier-stokes-solution.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-09-16 model-misalignment-reporting-framework.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2025-12-16 frontierscience.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-02 lifeval.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-23 securing-our-frontier-model-training-environment__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-05-20 model-disproves-discrete-geometry-conjecture.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-29 how-we-detect-frontier-model-misalignment__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-07-08 separating-signal-from-noise-coding-evaluations.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-04-29 where-the-goblins-came-from.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-26 building-scientific-understanding-with-academic-communities.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-18 research-acceleration-jagged-frontier__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-03-05 reasoning-models-chain-of-thought-controllability.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-04 a-thousand-fewer-paths-to-root__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-23 securing-our-frontier-model-training-environment__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-24 searching-for-distant-planets-with-astra.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-08-26 hugging-face-incident-and-the-road-ahead__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2025-12-18 evaluating-chain-of-thought-monitorability__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-03 accelerating-engineering-for-the-physical-world.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-26 chatgpt-expanding-world-of-work.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-07-29 how-two-settings-tripled-our-arc-agi-3-scores.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-22 perplexity-and-intelligence.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-07-15 unlocking-self-improvement-gpt-red.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-03-19 how-we-monitor-internal-coding-agents-misalignment.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-03-04 extending-single-minus-amplitudes-to-gravitons.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-06-04 chatgpt-memory-dreaming.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-05-29 strengthening-societal-resilience-with-rosalind-biodefense.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-18 research-acceleration-jagged-frontier__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-08-01 ten-advances-in-mathematics.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-29 how-we-detect-frontier-model-misalignment__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-04-22 introducing-openai-privacy-filter.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-02-19 advancing-independent-research-ai-alignment.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-09-06 an-alien-mind__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-06-17 introducing-life-sci-bench.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-10-06 sharing-ai-progress-in-mathematics.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-15 our-new-blog-for-science.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-04 a-thousand-fewer-paths-to-root__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2025-12-16 accelerating-biological-research-in-the-wet-lab__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-03-25 our-approach-to-the-model-spec__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-07-29 chatgpt-for-academic-researchers.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-09-06 an-alien-mind__part01.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2025-12-16 accelerating-biological-research-in-the-wet-lab__part02.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-11-06 measuring-how-ai-agents-handle-wet-lab-science.txt
+Tag counting file: /home/saalf/mfte_run/openai_batches/b01_MFTE/MFTE_Tagged/2026-02-13 new-result-theoretical-physics.txt
+writing statistics...
+finished!

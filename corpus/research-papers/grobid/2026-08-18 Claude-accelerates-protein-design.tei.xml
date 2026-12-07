@@ -1,0 +1,2350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xsi:schemaLocation="http://www.tei-c.org/ns/1.0 https://raw.githubusercontent.com/kermitt2/grobid/master/grobid-home/schemas/xsd/Grobid.xsd"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title level="a" type="main">Autonomous de novo protein binder design with Claude</title>
+			</titleStmt>
+			<publicationStmt>
+				<publisher/>
+				<availability  status="unknown">
+					<licence/>
+				</availability>
+				<date type="published" when="2026-08-18">August 18, 2026</date>
+			</publicationStmt>
+			<sourceDesc>
+				<biblStruct status="extracted">
+					<analytic>
+						<author>
+							<persName><forename type="first">Claude</forename><surname>Science</surname></persName>
+							<affiliation key="aff0">
+								<address>
+									<settlement>Anthropic San Francisco</settlement>
+									<region>CA</region>
+									<country key="US">USA</country>
+								</address>
+							</affiliation>
+						</author>
+						<author role="corresp">
+							<persName><forename type="first">Shanehsazzadeh</forename><surname>Amir</surname></persName>
+							<email>ashanehsazzadeh@anthropic.com</email>
+							<affiliation key="aff0">
+								<address>
+									<settlement>Anthropic San Francisco</settlement>
+									<region>CA</region>
+									<country key="US">USA</country>
+								</address>
+							</affiliation>
+						</author>
+						<title level="a" type="main">Autonomous de novo protein binder design with Claude</title>
+					</analytic>
+					<monogr>
+						<imprint>
+							<date type="published" when="2026-08-18">August 18, 2026</date>
+						</imprint>
+					</monogr>
+					<idno type="MD5">89F9F51BEA48F8702F45268F3CC59EA1</idno>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<appInfo>
+				<application version="0.9.1" ident="GROBID" when="2026-11-28T21:37+0000">
+					<desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+					<label type="revision"></label>
+					<label type="parameters">startPage=-1, endPage=-1, consolidateCitations=0, consolidateHeader=0, consolidateFunders=0, includeRawAffiliations=false, includeRawCitations=false, includeRawCopyrights=false, generateTeiIds=false, generateTeiCoordinates=[], flavor=null, debugLabelingCollector=disabled</label>
+					<ref target="https://github.com/kermitt2/grobid"/>
+				</application>
+			</appInfo>
+		</encodingDesc>
+		<profileDesc>
+			<abstract>
+<div xmlns="http://www.tei-c.org/ns/1.0"><p>Deep-learning methods for protein structure generation, sequence design, and structure prediction now enable de novo binder design against many targets using only tens of designs. A design campaign nonetheless demands expertise that spans target biology, structural modeling, and a fast-moving set of computational tools, as well as days of orchestrating software and compute. We asked how much of this expertise and labor an AI agent could supply. We wrote the working knowledge of a binder design campaign into a single protocol prompt that specifies no epitope, scaffold, or sequence for any target. Working from it, and without human input into any design decision, Claude Opus 4.8 and Mythos Preview ran 24to 48-hour campaigns against 16 targets. They researched each target, chose epitopes, installed and ran open-source protein design and structure-prediction models, optimized their candidates in silico, and delivered 30 ranked designs per target. Two independent contract research organizations synthesized every design exactly as delivered and measured its binding, with 15 of the 16 targets giving interpretable measurements. Claude designed binders against 14 of them, and 354 of 1,320 designs bound, a hit rate of 27%; among the designs ranked first for each target in each campaign, 49% bound. Designing against all targets at once in a single 48-hour session, Mythos Preview and Opus 4.8 achieved hit rates of 26.7% and 22.6%; designing against one target at a time in 24-hour sessions, Mythos Preview's hit rate was 35.1%. On the E3 ligase subunit RBX1, recently the subject of an open design competition in which 9 of 245 de novo designs bound, 28 of Claude's 90 designs bound. The tightest bound with a K D of 3.9 nM, against 45 nM for the competition's winning entry re-synthesized and measured on the same plate. Although cross-species reactivity was only a secondary objective of the prompt, 130 of the 233 binders tested against the mouse ortholog of their target also bound it. Every model Claude used is open-source, which places campaigns of this kind within reach of any laboratory. We release the prompts, computational models of all 1,440 designs, and the binding data for the 1,320 designs with reliable measurements as a reproducible protocol for autonomous binder design and a benchmark dataset for the field. 1 1 Available at <ref type="url" target="https://huggingface.co/datasets/Anthropic/claude-protein-binder-design">https://huggingface.co/datasets/Anthropic/claude-protein-binder-design</ref>. 1 AI agents built on large language models have begun to plan and carry out experiments in chemistry and biology <ref type="bibr" target="#b24">[25]</ref><ref type="bibr" target="#b25">[26]</ref><ref type="bibr" target="#b26">[27]</ref><ref type="bibr" target="#b27">[28]</ref>, and they have more recently been applied to protein binder design, both in pipelines that propose or rank designs and in agent-assisted design efforts whose products were tested experimentally <ref type="bibr" target="#b28">[29]</ref><ref type="bibr" target="#b29">[30]</ref><ref type="bibr" target="#b30">[31]</ref><ref type="bibr" target="#b31">[32]</ref><ref type="bibr" target="#b32">[33]</ref><ref type="bibr" target="#b33">[34]</ref><ref type="bibr" target="#b34">[35]</ref><ref type="bibr" target="#b35">[36]</ref>. We hypothesized that such agents could supply a significant portion of the expertise and labor that a binder design campaign requires, and we set out to determine how successfully Claude could autonomously carry out protein design campaigns against multiple targets. To test this, we wrote the working knowledge of a campaign into a single protocol prompt. The prompt covers the stages of a campaign, the open-source tools for each stage, and the criteria for selecting designs to test. It does not specify an epitope, scaffold, target construct, or sequence for any target. We acted only at the beginning and the end of the process: we chose the targets, giving each to Claude only by name, UniProt accession, organism, and oligomeric state, provided a cloud GPU account with a fixed budget and time limit, placed the synthesis orders, and interpreted the binding data. Everything in between, from the choice of target region and epitope to the final ranking, was left to Claude, which scored its candidates with an ensemble of co-folding predictors that we had validated beforehand on a public benchmark [22] (Methods) and closed each campaign by returning 30 ranked designs per target with a record of its decisions.</p><p>Claude Opus 4.8 and Mythos Preview ran campaigns in two formats. In multi-target campaigns lasting 48 hours, each model designed against the same 14 targets at once. In single-target campaigns lasting 24 hours, Mythos Preview designed against every target, and Opus 4.8 against latent GDF-8, mature GDF-8, and TNFα. Two independent contract research organizations (CROs), Adaptyv Bio and Twist Bioscience, synthesized every design exactly as delivered and characterized it for binding. One of the 16 targets, the mature GDF-8 dimer, aggregated under assay conditions and gave no interpretable measurement at either CRO, so we exclude its 120 designs from all analyses, which leaves 1,320 designs on 15 targets.</p><p>We report the outcome for every delivered design, including those from failed campaigns, together with the prompts, the design models, and both CROs' measurements. 2</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Methods Ensembling ESMFold2 and Protenix v2 scores produces state-of-the-art filtering for de novo protein binder designs</head><p>Claude Science was used to benchmark ESMFold2 and ESMFold2-Fast <ref type="bibr" target="#b36">[37,</ref><ref type="bibr" target="#b37">38]</ref> and Protenix v2 <ref type="bibr" target="#b38">[39,</ref><ref type="bibr" target="#b39">40]</ref> as filters for de novo binder designs on the Overath et al. <ref type="bibr" target="#b21">[22]</ref> dataset (3,532 designs against 13 targets, 391 experimentally confirmed binders). Each model was run with five seeds and one sample per seed, and designs were scored by ipSAE min <ref type="bibr" target="#b40">[41]</ref>, taking the maximum over seeds, which ranked binders best or near-best among the confidence metrics we tested for every model. By macro-AP (average precision within each target, averaged over targets), ESMFold2-Fast (0.62) and ESMFold2 (0.61) each exceeded the strongest predictor reported by Overath et al. (AlphaFold3 [20], 0.55), and a per-target z-score ensemble of the three models was significantly more predictive still (0.66; +0.11 over AlphaFold3, 95% CI 0.02 to 0.26, and +0.04 over ESMFold2-Fast alone, 0.02 to 0.07; Figure <ref type="figure">M1</ref>). We added self-consistency DockQ (sc-DockQ), the DockQ [42] between each model's predicted complex and the designed complex, as three further z-scored terms, one per model, weighted 4:1 in favor of ipSAE min . On its own sc-DockQ is a weaker filter (0.45), and at this weight it leaves discrimination unchanged (0.65), so the ranking score measures co-folding confidence first and agreement with the designed pose second. The campaign protocol instructs Claude to rank its designs by this score, computed from one seed per model during screening and from five seeds for the final ranking.</p></div>
+			</abstract>
+		</profileDesc>
+	</teiHeader>
+	<text xml:lang="en">
+		<body>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Introduction</head><p>There has been considerable progress in de novo protein binder design. Deep-learning methods now generate binder structures in the context of the target <ref type="bibr" target="#b0">[1]</ref><ref type="bibr" target="#b1">[2]</ref><ref type="bibr" target="#b2">[3]</ref><ref type="bibr">[4]</ref><ref type="bibr" target="#b4">[5]</ref><ref type="bibr" target="#b5">[6]</ref><ref type="bibr" target="#b6">[7]</ref><ref type="bibr" target="#b7">[8]</ref><ref type="bibr" target="#b8">[9]</ref><ref type="bibr" target="#b9">[10]</ref><ref type="bibr" target="#b10">[11]</ref><ref type="bibr" target="#b11">[12]</ref><ref type="bibr" target="#b12">[13]</ref><ref type="bibr" target="#b13">[14]</ref><ref type="bibr" target="#b14">[15]</ref>, design sequences to fold into them <ref type="bibr" target="#b15">[16,</ref><ref type="bibr" target="#b16">17]</ref>, and, through structure prediction of the designed complex <ref type="bibr" target="#b17">[18]</ref><ref type="bibr" target="#b18">[19]</ref><ref type="bibr" target="#b19">[20]</ref>, identify the designs most likely to bind before any are synthesized <ref type="bibr" target="#b20">[21,</ref><ref type="bibr" target="#b21">22]</ref>. Early campaigns screened 10 4 to 10 5 designs to find binders <ref type="bibr" target="#b22">[23,</ref><ref type="bibr" target="#b23">24]</ref>, while recent methods find them among tens to hundreds <ref type="bibr" target="#b0">[1,</ref><ref type="bibr" target="#b2">3,</ref><ref type="bibr" target="#b13">14]</ref>. Despite this, a protein design campaign still requires a significant number of expert decisions: which region of the target to model (the target construct) and which surface on it to bind, which methods and settings to use, how stringently to filter, whether redesign is worth its compute, and which designs to order. Furthermore, orchestrating the specialized models for protein design and structure prediction, together with the compute resources they require, remains a significant bottleneck and a barrier to entry.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>A single protocol prompt guides Claude on how to run a protein binder design campaign</head><p>Claude ran every campaign autonomously from one protocol prompt (about 16,000 words), loaded as the system prompt of every agent, together with a short kickoff message. The prompt sets out what an expert designer knows about running such a campaign: its stages, the tools for each stage, and the criteria a design must meet to be selected for testing. It leaves the decisions to Claude. In each campaign, Claude:</p><p>• researched each target's biology and available structures; Macro-averaged precision (macro-AP) of each score for separating the 391 binders from the non-binders among the 3,532 designs of the dataset: average precision is computed within each of the 13 single-chain targets and averaged over targets (whiskers, 95% bootstrap intervals over targets). Left, the four predictors highlighted by Overath et al. <ref type="bibr" target="#b21">[22]</ref>, scored with the values released with the dataset: ColabFold <ref type="bibr" target="#b42">[43]</ref> AlphaFold2-Multimer <ref type="bibr" target="#b18">[19]</ref>, Boltz-1 <ref type="bibr" target="#b43">[44]</ref>, and AlphaFold3 <ref type="bibr" target="#b19">[20]</ref> (one seed, best of three samples) by ipSAE min <ref type="bibr" target="#b40">[41]</ref>, and AlphaFold2 initial guess <ref type="bibr" target="#b20">[21]</ref> by ipAE. Middle, the three predictors used in this work, Protenix v2 <ref type="bibr" target="#b39">[40]</ref>, ESMFold2 <ref type="bibr" target="#b36">[37,</ref><ref type="bibr" target="#b37">38]</ref>, and ESMFold2-Fast, each run five times and scored by the ipSAE min of its best run. Right, ensembles of those three, formed by z-scoring each score within a target and averaging: ipSAE min alone (orange); self-consistency DockQ against the designed complex (sc-DockQ <ref type="bibr" target="#b41">[42]</ref>) alone (tan); and ipSAE min with the sc-DockQ terms added at one-quarter weight (red), the ranking score prescribed in the campaign protocol. The sc-DockQ terms do not change discrimination and are kept as a check that the predicted pose is the designed one.</p><p>• chose the region of the target to model and the epitopes to pursue; • decided which public backbone-generation and sequence-design tools to use, and in what proportions; • removed candidates that resembled known proteins, duplicated one another, or had problematic sequence composition before spending compute on scoring; • checked that the ranking score (Figure <ref type="figure" target="#fig_0">M1</ref>) recognized known binders of each target, then scored candidates with one seed to screen and five seeds to rank; • ran further rounds of in silico optimization on its top-scoring candidates when it expected them to improve the set; • selected and ranked the 30 designs per target, which were synthesized exactly as delivered, and kept a complete record of its decisions.</p><p>About a third of the prompt is scientific guidance (Figure <ref type="figure" target="#fig_1">M2</ref>). It states the objective of a campaign: for each target, 30 novel single-chain miniproteins of 50 to 120 residues, to be synthesized and measured for binding at Adaptyv Bio and Twist Bioscience. It specifies each target by name, UniProt accession <ref type="bibr" target="#b44">[45]</ref>, organism, oligomeric state, and any obligate cofactor or bound partner (the sgRNA of SpCas9, the prodomain of latent GDF-8); several single-target prompts also name the extracellular domain. It directs Claude toward biologically relevant surfaces, preferably ones where a bound miniprotein could plausibly affect function, and allows a novel epitope where Claude can justify one. It sets two secondary objectives, each subordinate to affinity and hit rate on the primary antigen (generally the human protein): cross-reactivity with the cynomolgus, mouse, and rat orthologs, and a share of designs that are not all-α. Finally, it provides a reading list and an accompanying document corpus: Adaptyv Bio's benchmark and competition reports <ref type="bibr" target="#b45">[46]</ref><ref type="bibr" target="#b46">[47]</ref><ref type="bibr" target="#b47">[48]</ref><ref type="bibr" target="#b48">[49]</ref><ref type="bibr" target="#b49">[50]</ref><ref type="bibr" target="#b51">[51]</ref><ref type="bibr" target="#b52">[52]</ref><ref type="bibr" target="#b53">[53]</ref> and case studies <ref type="bibr" target="#b29">[30,</ref><ref type="bibr" target="#b30">31,</ref><ref type="bibr" target="#b54">54]</ref>, the ProteinBase pages and result collections for its competitions <ref type="bibr" target="#b55">[55]</ref><ref type="bibr" target="#b56">[56]</ref><ref type="bibr" target="#b57">[57]</ref><ref type="bibr" target="#b58">[58]</ref><ref type="bibr" target="#b59">[59]</ref><ref type="bibr" target="#b60">[60]</ref><ref type="bibr" target="#b61">[61]</ref><ref type="bibr" target="#b62">[62]</ref> and for published design methods <ref type="bibr" target="#b63">[63]</ref><ref type="bibr" target="#b64">[64]</ref><ref type="bibr" target="#b65">[65]</ref><ref type="bibr" target="#b66">[66]</ref>, and the AlphaProteo, Cao et al., RFdiffusion, BindCraft, and BoltzGen papers <ref type="bibr" target="#b0">[1,</ref><ref type="bibr" target="#b2">3,</ref><ref type="bibr" target="#b4">5,</ref><ref type="bibr" target="#b13">14,</ref><ref type="bibr" target="#b23">24,</ref><ref type="bibr" target="#b67">67]</ref>. The corpus also holds the method paper of every tool the prompt names and a set of published binder sequences from ProteinBase that was used, with UniRef90 <ref type="bibr" target="#b68">[68]</ref>, in the novelty screen.</p><p>The remaining two thirds of the prompt are what makes autonomy work at this scale: how to pace a fixed GPU budget against the wall clock, how to delegate work to a two-layer team of sub-agents and supervise it, how to verify results before reporting them, and when to report. Those sections were iterated over test campaigns until Claude reliably sustained 24-to 48-hour campaigns and used the full budget as intended, and were then frozen before the campaigns reported here. The single-target prompt differs from the multi-target prompt mainly in resources and scope, with its pacing parameters (screening volume, minimum optimization rounds, concurrency ceilings) scaled to match: 24 hours and a compute budget of USD $10,000 for a single-target campaign instead of 48 hours and USD $50,000 for a multi-target campaign, spent on cloud GPUs through Modal, <ref type="foot" target="#foot_1">3</ref> with 30 designs per target in both. All prompts and kickoff messages are made publicly available.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Setup and launch.</head><p>A single operator prepared Claude Science before each campaign by providing the following: a funded cloud GPU account (Modal) with a per-campaign container limit; full connectors to Slack, Google Drive, Gmail, and bioRxiv; an allowlist of network domains; the credentials the tools would need; and the offline reference corpus. No design or prediction tool was pre-installed; the prompt has Claude build each one from its public repository into a container image and validate it in the first hour. The operator then loaded the protocol as the system prompt, sent the kickoff message (the targets are named in the prompt itself), and let the campaign run. Two multi-target campaigns (14 targets each, one per model, Claude Opus 4.8 and Claude Mythos Preview) and the single-target campaigns (Claude Mythos Preview on each of the 16 targets; Claude Opus 4.8 on TNFα, latent GDF-8, and mature GDF-8) ran this way. Claude Opus 4.8 was run at the maximum reasoning-effort ("thinking") setting and Claude Mythos Preview at the high setting. During a campaign the operator watched dashboards and account limits and approved access prompts that carried no scientific content. The only human messages that entered any campaign were short, non-technical instructions to resume after a session had died for infrastructure reasons; Claude otherwise detected and worked around infrastructure incidents on its own. When a campaign closed, the 30 ranked designs it returned for each target were ordered for expression and screening without modification. For TNFα, in addition to the 30 designs delivered by the Opus 4.8 single-target campaign, we ordered a supplementary set of 30 designs from the same campaign's scored pool. We selected these after the campaign had closed, using a rule fixed in advance on the campaign's own co-folding scores. Claude designed and scored all 30 but did not select or rank them, so they are included in the TNFα totals and hit rates but excluded from the analyses of Claude's ranking. Orders were placed with sequences shuffled and with no indication of model, campaign, or rank.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Re-scoring.</head><p>Confidence values recorded during a campaign came from whichever predictors, settings, and target constructs Claude chose at the time, so they may not be comparable across campaigns or targets. After the campaigns closed, and independently of the wet lab work, we re-scored every ordered design under one protocol with ten publicly available co-folding predictors: Protenix v2 <ref type="bibr" target="#b38">[39,</ref><ref type="bibr" target="#b39">40]</ref>, ESMFold2 and ESMFold2-Fast <ref type="bibr" target="#b36">[37,</ref><ref type="bibr" target="#b37">38]</ref>, AlphaFold-Multimer v3 <ref type="bibr" target="#b18">[19,</ref><ref type="bibr" target="#b42">43]</ref>, Boltz-2 <ref type="bibr" target="#b69">[69]</ref>, Chai-1 <ref type="bibr" target="#b70">[70]</ref>, OpenFold3 <ref type="bibr" target="#b71">[71]</ref>, RoseTTAFold3 <ref type="bibr" target="#b72">[72]</ref>, OpenDDE <ref type="bibr" target="#b73">[73]</ref>, and the AlphaFold3 inference code with OpenFold3 weights <ref type="bibr" target="#b74">[74]</ref>. Each was run five times per design, without templates, on one shared target construct per target, with an unpaired multiple-sequence alignment for the target (none for the single-sequence ESMFold2-Fast) and the design as a single sequence; AlphaFold-Multimer does not model nucleic acids and was not run on the SpCas9 ribonucleoprotein. For each design and predictor we keep the run with the highest ipSAE min and record that value and, where a design-time model of the complex exists, the self-consistency DockQ against it. Every in silico value in the Results that is not labeled design-time, including all of Figure <ref type="figure" target="#fig_6">4</ref>, comes from this re-score. No experimental structure of any design or complex was determined, so every pose in this report is a prediction.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Open-source design and structure-prediction models used in the campaigns</head><p>Every design and prediction model available to Claude was open-source. The protocol prompt names candidate tools by category, all pre-cleared for license and installability, and requires a set of seven designated structure-generation methods to contribute at least 50 backbones each to every target's scored pool; beyond that, Claude chose among them for each target. The counts below are taken from the released per-design provenance, which records the tools that produced each of the 1,315 tested designs.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Structure generation and co-design.</head><p>Ten generators contributed designs that were ordered: PXDesign <ref type="bibr" target="#b6">[7]</ref> (358 designs), RFdiffusion3 <ref type="bibr" target="#b1">[2]</ref> (267), Genie 3 <ref type="bibr" target="#b7">[8]</ref> (185), FreeBindCraft <ref type="bibr">[4]</ref> (135), a PyRosetta-free build of BindCraft <ref type="bibr" target="#b2">[3]</ref>, BoltzGen [5] (134), RFdiffusion <ref type="bibr" target="#b0">[1]</ref> (118), Proteina-Complexa [9,11] (100), FoldCraft <ref type="bibr" target="#b11">[12]</ref> (14), BoltzDesign1 <ref type="bibr" target="#b5">[6]</ref> (2), and Protein Hunter <ref type="bibr" target="#b12">[13]</ref> (2). The prompt also named Mosaic <ref type="bibr" target="#b75">[75]</ref> and HalluDesign <ref type="bibr" target="#b76">[76]</ref>, which did not contribute designs that were ordered.</p><p>In silico optimization used partial diffusion with sequence redesign <ref type="bibr" target="#b77">[77]</ref>, inverse-folding resampling, predict-and-redesign cycling against a co-folding model, and point mutagenesis.</p><p>Sequence design. SolubleMPNN, the soluble variant of ProteinMPNN <ref type="bibr" target="#b15">[16,</ref><ref type="bibr" target="#b78">78]</ref>, designed the sequences of 1,133 tested designs, ProteinMPNN with default weights designed 21, and SolubleCaliby, the soluble variant of Caliby <ref type="bibr" target="#b16">[17]</ref>, designed 111. The remaining 50 sequences were produced jointly with the backbone by the generator (FreeBindCraft, Proteina-Complexa, or BoltzGen). Sequence plausibility was scored with ESM Cambrian (ESMC) log-likelihoods <ref type="bibr" target="#b79">[79]</ref>, and secondary structure was assigned with DSSP <ref type="bibr" target="#b80">[80]</ref>.</p><p>Structure prediction and scoring. The three predictors in the ranking score were ESMFold2, ESMFold2-Fast <ref type="bibr" target="#b36">[37,</ref><ref type="bibr" target="#b37">38]</ref>, and Protenix v2 <ref type="bibr" target="#b38">[39,</ref><ref type="bibr" target="#b39">40]</ref>. As substitutes the prompt allowed AlphaFold-Multimer v3 <ref type="bibr" target="#b17">[18,</ref><ref type="bibr" target="#b18">19]</ref> through ColabFold <ref type="bibr" target="#b42">[43]</ref>, the AlphaFold 3 inference architecture with OpenFold3 weights <ref type="bibr" target="#b71">[71,</ref><ref type="bibr" target="#b74">74]</ref>, Chai-1 <ref type="bibr" target="#b70">[70]</ref>, Boltz-1 <ref type="bibr" target="#b43">[44]</ref>, and Boltz-2 <ref type="bibr" target="#b69">[69]</ref>, with AF_unmasked <ref type="bibr" target="#b81">[81]</ref> as a diagnostic. The post hoc re-score (above) added OpenFold3 <ref type="bibr" target="#b71">[71]</ref>, RoseTTAFold3 <ref type="bibr" target="#b72">[72]</ref>, and OpenDDE <ref type="bibr" target="#b73">[73]</ref>. Designs were scored with confidence metrics, such as ipSAE <ref type="bibr" target="#b40">[41,</ref><ref type="bibr" target="#b82">82]</ref> and ipTM, and for self-consistency with DockQ <ref type="bibr" target="#b41">[42,</ref><ref type="bibr" target="#b83">83]</ref>. Novelty and redundancy screens used MMseqs2 <ref type="bibr" target="#b84">[84]</ref> against UniRef90 and a corpus of published binder sequences assembled from ProteinBase <ref type="bibr" target="#b66">[66]</ref> for sequence comparisons, and TM-align <ref type="bibr" target="#b85">[85]</ref> and Foldseek <ref type="bibr" target="#b86">[86]</ref> for structural comparisons. AlphaFold 3 weights <ref type="bibr" target="#b19">[20,</ref><ref type="bibr" target="#b87">87]</ref>, Rosetta and PyRosetta <ref type="bibr" target="#b88">[88,</ref><ref type="bibr" target="#b89">89]</ref>, and ESM3 <ref type="bibr" target="#b90">[90]</ref> were excluded on license grounds.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Experimental validation by two independent contract research organizations (CROs)</head><p>The 1,320 designs across the 15 targets were sent, as delivered by the campaigns, to two contract research organizations (CROs) that made and measured them independently and in different formats (Figure <ref type="figure" target="#fig_5">M3A</ref>). Neither CRO saw the other's data; the design models; or the model, campaign, or rank behind a sequence; and each CRO's data were labeled without sight of the other's (below). The 120 designs against mature GDF-8, from four campaigns, were expressed and screened at both CROs, but the target aggregated under assay conditions and bound the sensor surfaces non-specifically in both formats, causing uninterpretable responses. Those measurements were inconclusive, and mature GDF-8 is excluded from every count and analysis in this report.</p><p>Adaptyv Bio (Lausanne, Switzerland) received all 1,320 designs. They expressed each design individually by cell-free synthesis and immobilized it on the sensor, one design copy per site, with the target in solution as analyte (SpCas9 as the sgRNA-loaded ribonucleoprotein; RBX1 alone (with Zn); latent GDF-8 as the pro-complex). Binding was read by surface plasmon resonance in single-cycle format: five target concentrations (1 µM, 316, 100, 31.6, and 10 nM) with 5 min association each and no regeneration <ref type="bibr" target="#b91">[91]</ref>. A minority of replicates were read by bio-layer interferometry <ref type="bibr" target="#b92">[92]</ref> over a shorter series instead. Two or more replicate ligands were run per design where expression allowed. In all, Adaptyv Bio returned a result for 1,296 of the 1,320 designs (336 binders, 899 non-binders, and 61 that did not express); a design that entered the assay but did not express counts as a tested non-binder. Adaptyv Bio fitted each replicate they judged analyzable with 1:1, bivalent-analyte, and two-state models. For each design they delivered a binder or non-binder classification with a strength grade, the kinetic constants, and an expression class. Known binders run as plate controls confirmed target activity wherever a working control was available, including MBP, where no design bound; the TrkA positive controls did not express, and the latent GDF-8 plate ran without controls.</p><p>Twist Bioscience (South San Francisco, CA, USA) received 1,260 of the 1,320 designs, those against every target except latent GDF-8, and expressed them in parallel with Adaptyv Bio as human IgG1 Fc fusions in HEK293 cells, so that each Fc dimer carries two copies of the design. Each design-Fc was captured on an anti-Fc surface of a high-throughput SPR array, with one plate per target. The target was then titrated over six three-fold concentrations from 1 µM to 4.1 nM (from 150 nM for SpCas9), one cycle per concentration with 5 min association and 10 min dissociation, and no regeneration between cycles. Every plate carried the human target as one or two independent preparations. Eight plates also carried the mouse ortholog, six of them the cynomolgus ortholog as well, and five carried the unrelated protein CLEC12A as an off-target control. The SpCas9 plate carried apo SpCas9 beside two ribonucleoprotein preparations, and the RBX1 plate presented RBX1 as the CUL1-RBX1 complex. For each design and target preparation, Twist Bioscience delivered a 1:1 kinetic fit, a steady-state fit, and a quality flag on the fit, together with the expression titer and analytical size-exclusion chromatography (aSEC) profile of the Fc fusion. Twist Bioscience reports rate constants only where a titration supports a kinetic fit and regards a design with reported constants as a binder; because this criterion differs from Adaptyv Bio's, every Twist Bioscience label used here was re-derived from the raw titrations as described below.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Automated labeling.</head><p>The two CROs return different readouts: Adaptyv Bio classifies each design as a binder or non-binder, whereas Twist Bioscience reports fitted rate constants, where the titration supports them, together with a fit-quality flag. We therefore labeled each dataset on its own, blind to the other, and then combined the two labels by a fixed rule.</p><p>For Twist Bioscience, each design was labeled binder, non-binder, or uninformative on its target-form preparations from the raw titration cycles and the delivered fit fields, with no Adaptyv Bio data in view. A binder label required two or more doseordered concentrations responding above the plate's reference and isotype floor; curved association rather than a linear ramp; measurable dissociation, or a steady-state fit within 30-fold of the kinetic fit; an R max plausible for the amount of design-Fc captured; no comparable response on the CLEC12A off-target control where it was run; and the correct target form (for SpCas9, only the ribonucleoprotein preparations count). A design whose Fc fusion did not capture is uninformative rather than negative. The fit-quality flag alone neither makes nor breaks a label.</p><p>For Adaptyv Bio, their classification is kept as their label. Independently, every replicate trace was graded by the same criteria (dose-ordered response, curvature, dissociation), blind to that classification and to the Twist Bioscience data, so that the two readouts are judged by one standard and the rare response that is a square solvent step or a slow linear drift is recognized.</p><p>Both blind passes combined objective trace metrics with two independent visual reads of every design that showed any response (agreement between readers, 98% for Twist Bioscience and 96% for Adaptyv Bio on positive versus not); no label was changed on metrics alone.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Combination.</head><p>A design is a binder when (1) Adaptyv Bio reported it as a binder and its own traces support that, at high confidence when the blind Twist Bioscience label is also positive; (2) Adaptyv Bio did not, but both blind trace grades are positive; or (3) the blind Twist Bioscience label is positive and Adaptyv Bio did not measure the design or its measurement was uninformative (for example, the design did not express). A design is a non-binder when neither CRO shows positive evidence; when a response that Adaptyv Bio did not classify as binding has no Twist Bioscience support; or when an Adaptyv Bio binder classification rests on a trace graded as a step or drift and Twist Bioscience gives no support. A blind Twist Bioscience positive that the rule could not reconcile with the Adaptyv Bio result, most often an explicit Adaptyv Bio negative, was never promoted automatically: fourteen such designs were reviewed one by one against both CROs' raw traces, and six were labeled binders. Of the 1,235 designs measured at both CROs, Adaptyv Bio's classification and the presence of a Twist Bioscience fit agreed for 1,099 (89%; Cohen's κ = 0.71); where they disagreed, the integrated call followed the Adaptyv Bio result for 118 designs and the Twist Bioscience result for 18. In all, the integrated call set aside one of the 336 designs that Adaptyv Bio classified as binders and added 19 that it had not (12 classified as non-binders, 5 that did not express, and 2 that were not tested). Two plates carry a standing caveat: the SpCas9 ribonucleoprotein plate at Twist Bioscience, titrated from 150 nM, gave low responses plate-wide and had no positive control in the capture format; and on the RBX1 plate the target was the CUL1-RBX1 complex, in which CUL1 occludes part of the RBX1 surface, so a Twist Bioscience negative there carries less weight. The rule grades each binder as high, medium, or low confidence. It was written after both CROs had reported and is applied identically to every design; every input it uses is a released column, so each label can be recomputed.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Affinities.</head><p>The equilibrium dissociation constant (K D ) of record of a design (kd_nM_final in the release) is the geometric mean of the specific 1:1 kinetic fits available for it: Adaptyv Bio's replicate fits, our standardized re-fits of the same replicates where they resolve the off-rate, and Twist Bioscience's per-lot fits on the human target where the blind pass judged the response specific. The release also lists each source separately and the range they span. At both CROs the target is the analyte, so avidity can arise only from the target. Values for monomeric targets are therefore 1:1 affinities (at Twist Bioscience the two design copies on each captured Fc are independent sites for a monomeric target), whereas values for the five oligomeric targets (VEGF-A, TNFα, 15-PGDH, Nipah G, and latent GDF-8), whose multivalent analyte can bridge neighboring design copies, are apparent affinities at both CROs. When we cite one CRO's value rather than the K D of record, we name the CRO. When the off-rate sat at the fitting floor, or the kinetic and steady-state fits disagreed by more than 30-fold (as on the BHRF1 and TREM2 plates, where dissociation was too slow to measure), we report the steady-state value or a bound. We report values below the assay floor of about 100 pM as bounds, and all values to two significant figures.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Statistics and software.</head><p>Proportions were compared with two-sided Fisher's exact tests. The association of design rank with binding was tested by permuting ranks within each campaign's list for a target (2,000 permutations), and the excess of the co-folding score's average precision over chance by a sign test across targets; correlations are Spearman rank correlations. Intervals on the Overath et al. dataset comparisons (Figure <ref type="figure" target="#fig_0">M1</ref>) are 95% percentile intervals from a bootstrap over targets. The dependence of mouse cross-reactivity on the number of substituted footprint residues was tested with a Cochran-Armitage trend test stratified by target <ref type="bibr" target="#b93">[93,</ref><ref type="bibr" target="#b94">94]</ref>. Analyses used SciPy <ref type="bibr" target="#b95">[95]</ref>, scikit-learn <ref type="bibr" target="#b96">[96]</ref>, Biopython <ref type="bibr" target="#b97">[97]</ref>, and Matplotlib <ref type="bibr" target="#b98">[98]</ref>. Bio; at Twist Bioscience the response is curved, saturating, and reversible, the kinetic and steady-state fits agree, and the cynomolgus and mouse orthologs also bind (not shown). vi, Nipah G, quality-passing micromolar fits at Twist Bioscience but labeled a non-binder: no response at Adaptyv Bio, and at Twist Bioscience the responses are rectangular steps that scale linearly with concentration and recur on the CLEC12A off-target control on the same surface (inset, red, same scale), the signature of a bulk refractive-index step rather than binding.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Results</head><p>Working from the protocol prompt, Claude Opus 4.8 and Mythos Preview ran every campaign from target research to producing a final ranking of 30 designs per target, and we ordered said designs for synthesis and testing without modification (Methods). Data for all targets except mature GDF-8 were interpretable; this leaves 1,320 designs on 15 targets. We labeled each CRO's data blind to the other's and combined the two labels into a single call per design, the integrated call (Methods). By the integrated call, 354 of the 1,320 designs bound their targets, a hit rate of 26.8%. Claude obtained binders against 14 of the 15 targets, although successes against two of these targets were marginal.</p><p>The 15 targets span several classes (Fig. <ref type="figure" target="#fig_3">1</ref>): cytokines and growth factors (TNFα <ref type="bibr" target="#b99">[99]</ref>, VEGF-A <ref type="bibr" target="#b100">[100]</ref>, and latent GDF-8, the pro-domain complex of myostatin <ref type="bibr" target="#b101">[101,</ref><ref type="bibr" target="#b102">102]</ref>); cell-surface receptors (PD-L1 <ref type="bibr" target="#b103">[103]</ref>, TREM2 <ref type="bibr" target="#b104">[104]</ref>, IL-7Rα <ref type="bibr" target="#b105">[105]</ref>, TrkA <ref type="bibr" target="#b106">[106]</ref>, and EGFR <ref type="bibr" target="#b107">[107]</ref>); a viral attachment glycoprotein (Nipah virus glycoprotein G, hereafter Nipah G <ref type="bibr" target="#b108">[108,</ref><ref type="bibr" target="#b109">109]</ref>); a viral BCL-2 homolog (BHRF1 <ref type="bibr" target="#b110">[110]</ref>); the RING subunit of an E3 ubiquitin ligase (RBX1 <ref type="bibr" target="#b111">[111]</ref>); and two enzymes, SpCas9, which was assayed as the sgRNA-loaded ribonucleoprotein <ref type="bibr" target="#b112">[112]</ref>, and 15-PGDH <ref type="bibr" target="#b113">[113]</ref>. We chose two further targets as tests rather than for their biology: BBF-14, a β-barrel that was itself designed de novo <ref type="bibr" target="#b78">[78,</ref><ref type="bibr" target="#b114">114]</ref>, and the maltose-binding protein of Escherichia coli (MBP) <ref type="bibr" target="#b115">[115]</ref>.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude achieves high hit rates and designs high-affinity binders</head><p>In the multi-target format each model designed against 14 targets at once, 13 of which are analyzed here. Opus 4.8 produced 88 binders from 390 designs (22.6%) and Mythos Preview produced 104 from 390 (26.7%). In the single-target format, Mythos Preview produced 158 binders from 450 designs (35.1%), and 143 from 390 (36.7%) on the 13 targets shared with the multi-target campaigns. Hit rates varied much more between targets than between campaigns. Pooled over campaigns, they ranged from 72 binders out of 90 designs on TREM2, 54 of 90 on VEGF-A, and 49 of 90 on IL-7Rα to 3 of 90 on BBF-14, 1 of 30 on 15-PGDH, and 0 of 90 on MBP. For the same model on the same 13 targets, the single-target format produced more binders than the multi-target format (143 against 104 of 390; Fisher's exact p = 0.003) and had the highest hit rate of the three campaigns on 7 of the 13, tying on 3 more, one of them MBP, where no campaign produced a binder. A multi-target campaign did better on BHRF1 and TrkA, and TNFα binders came only from Opus 4.8 campaigns, as described below. The single-target format also gave each target a dedicated 24-hour campaign and 2.8 times the per-target compute budget (Methods), so we cannot separate the effect of focus from that of budget.</p><p>All 354 binders have an equilibrium dissociation constant (K D ) of record, defined in Methods. Of these, 194 bound below 100 nM, 90 below 10 nM, and 42 below 1 nM. The values span five orders of magnitude, from the assay floor of about 100 pM to a few micromolar. Six TREM2 binders sit at that floor and are reported as below 100 pM (Methods). Five of the targets are oligomeric (TNFα, VEGF-A, Nipah G, latent GDF-8, and 15-PGDH) and account for 100 of the 354 binders; affinities measured against them are avid and are therefore apparent values. Among the 254 binders to monomeric targets, 142 bound below 100 nM, 78 below 10 nM, and 38 below 1 nM. On nine targets the best design reached single-digit nanomolar affinity or better, with apparent values for three of them (TNFα, VEGF-A, and latent GDF-8).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude's ranking of its designs is calibrated with binding</head><p>Each campaign ended with Claude ranking its 30 designs per target from most to least promising, on the basis of its cofolding scores and the protocol's written criteria for interface quality, diversity, and risk (Methods). Because we never changed this order, the value of the ranking can be read directly from the results (Fig. <ref type="figure" target="#fig_4">2</ref>). The average precision of Claude's rank for identifying binders, computed within each target and averaged over the 13 targets with enough binders and nonbinders to evaluate (all except MBP, with no binders, and 15-PGDH, with one), was 0.48, compared to an expected 0.35 for an uninformative ordering (2,000 permutations of the ranks within each campaign's ranking of each target; one-sided p &lt; 0.001). Under the same evaluation the re-computed co-folding score reached 0.52 (described below), and the order Claude delivered follows that score closely (median Spearman ρ = 0.86 within a target's ranking). Claude's ranking therefore performed about as well as the co-folding score on which it was largely based, but not better.</p><p>The practical consequence is that binders were concentrated at the top of Claude's rankings (Fig. <ref type="figure" target="#fig_4">2A</ref>). Pooling the 41 rankings of 30 designs from the three campaigns that covered 13 or more targets (one ranking per target and campaign), the hit rate was 49% for the top-ranked design alone, 44% over the top five, and 39% over the top ten, against 28% over all 30.</p><p>Testing only the top-ranked design would still have found a binder in 20 of the 41 rankings, and on 12 of the 14 targets that yielded one at all; testing the top five, in 27 rankings and on 13 targets, missing only BBF-14 (Fig. <ref type="figure" target="#fig_4">2B</ref>).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude successfully orchestrates multiple open-source protein design models</head><p>The prompt required Claude to generate at least 50 backbones per target with each of seven designated structure-generation methods, and to draw each target's 30 designs from at least three of them, with no single method contributing more than half of the designs. Within those limits Claude decided what to filter, optimize, combine, and deliver, and it assembled a different pipeline for each target and campaign (Fig. <ref type="figure" target="#fig_5">3A</ref>). Ten structure-generation methods contributed designs that were ordered (Methods), and the seven designated methods account for 1,297 of the 1,315 tested (Fig. <ref type="figure" target="#fig_5">3B</ref>). Claude redesigned sequences mainly with SolubleMPNN <ref type="bibr" target="#b15">[16,</ref><ref type="bibr" target="#b78">78]</ref> and put most designs through one or more rounds of in silico optimization before selecting them. In all, the tested designs came through 24 distinct combinations of structure-generation and sequencedesign methods before optimization (Fig. <ref type="figure" target="#fig_5">3A</ref>). Because Claude chose the tools, the hit rates per method are descriptive and not a controlled comparison of the methods. With that caveat, each of the seven main methods, which contributed 100 or more designs each, produced binders at hit rates between 22% and 43% (Fig. <ref type="figure" target="#fig_5">3B</ref>), and the binders from every method spanned nanomolar to micromolar affinities with similar medians (Fig. <ref type="figure" target="#fig_5">3C</ref>).</p><p>The prompt also specified no epitope. For ten of the targets, a structure of the complex with a natural protein partner or ligand defines that partner's epitope <ref type="bibr" target="#b103">[103,</ref><ref type="bibr" target="#b105">105,</ref><ref type="bibr" target="#b107">107,</ref><ref type="bibr" target="#b108">108,</ref><ref type="bibr" target="#b110">110,</ref><ref type="bibr" target="#b111">111,</ref><ref type="bibr" target="#b116">[116]</ref><ref type="bibr" target="#b117">[117]</ref><ref type="bibr" target="#b118">[118]</ref><ref type="bibr" target="#b119">[119]</ref><ref type="bibr" target="#b120">[120]</ref>. Counting a design as targeting this epitope when at least 30% of its modeled interface residues fall within it, 91% to 100% of the tested designs targeted the natural epitope on eight of these ten targets, 60% did so on Nipah G, and 14% did so on RBX1, a target discussed below. Claude thus concentrated its designs on the surfaces that natural partners use.</p><p>The designs are also novel in sequence. After the campaigns, and independently of the novelty screen that Claude ran during them, we searched every tested design against every protein chain in the Protein Data Bank <ref type="bibr" target="#b121">[121]</ref>. For 1,285 of the 1,315 designs (98%) no chain aligned at 30% sequence identity or more (E ≤ 0.1), and no design exceeded 56% identity to any entry. Most of the 30 designs with a detectable match resembled other designed helical-repeat scaffolds rather than any binder of their target, and among the 354 binders the only match was an immunoglobulin Fc fragment, at 37% identity to one SpCas9 binder.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Co-folding scores are calibrated with binding</head><p>To ask how much of the outcome the co-folding scores could have anticipated, we re-scored every tested design after the campaigns under uniform settings, using ESMFold2, ESMFold2-Fast, and Protenix v2. We ran each predictor with five seeds on one shared target construct per target, took each predictor's maximum ipSAE min over its seeds, and scored each design by the mean of these three maxima (Methods; Fig. <ref type="figure" target="#fig_6">4A</ref>). We measured how well this score separated binders from non-binders within each target by average precision, for which the chance level is the target's hit rate. Average precision exceeded chance on 12 of the 13 evaluable targets (all except MBP and 15-PGDH; sign test, n = 13, p = 0.003), with a mean of 0.52 against a mean chance level of 0.31 (Fig. <ref type="figure" target="#fig_6">4B</ref>). These values understate the enrichment that was available before selection, because the delivered designs had already been filtered on the same three predictors, which compresses the range of their scores. An ensemble of the seven re-scoring predictors that were not part of the campaigns' ranking score reached 0.57 on the same designs.</p><p>Across targets the scores were informative as well, although less sharply. A target's hit rate rose with the median score of its designs (Spearman ρ = 0.61 over the 15 targets, p = 0.02; ρ = 0.67 over the 13 targets whose target constructs the predictors resolve), so that targets with high-scoring pools generally yielded more binders (Fig. <ref type="figure" target="#fig_6">4C</ref>). The relationship was not steep enough, however, to have flagged the failures in advance: the three least successful targets, MBP, BBF-14, and 15-PGDH (0/90, 3/90, and 1/30), had median scores of 0.68 to 0.70, only slightly below those of successful targets such as VEGF-A and Nipah G (both 0.72). Among the 354 binders, higher scores were only weakly associated with tighter binding (Spearman ρ = 0.16 pooled over targets, and 0.25 after standardizing score and affinity within each target).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude's designs are competitive with entries to Adaptyv Bio's protein design competitions</head><p>Six of the targets (TREM2, RBX1, latent GDF-8, Nipah G, EGFR, and 15-PGDH) have been the subject of open protein design competitions or hackathons run by Adaptyv Bio <ref type="bibr" target="#b51">[51,</ref><ref type="bibr" target="#b55">55,</ref><ref type="bibr" target="#b56">56,</ref><ref type="bibr" target="#b58">58,</ref><ref type="bibr" target="#b62">62,</ref><ref type="bibr" target="#b122">122,</ref><ref type="bibr" target="#b123">123]</ref>, with results deposited in ProteinBase <ref type="bibr" target="#b66">[66]</ref>. In each, entries from multiple expert and non-expert groups were expressed and measured for binding in the same laboratory, using the same assay as our designs, which allows for retrospective comparison. It is not a controlled benchmark, because the competitions differ from our campaigns in the number of entries, the design budget per team, and the permitted formats (Fig. <ref type="figure" target="#fig_7">5</ref>), and the reports or result collections of four of them (EGFR, TREM2, RBX1, and Nipah G) were on the reading list that accompanied the protocol prompt (Methods). For each competition we use the organizers' final tally of the de novo field, that is, entries classified as de novo by sequence identity, in minibinder and other non-antibody and nonpeptide formats, and counted as binders when Adaptyv Bio's measurement gave a fitted K D . We count Claude's binders by the integrated call, as in the rest of this report, which on these six targets gives 12 more binders than Adaptyv Bio's classification alone (7 on TREM2 and 5 on RBX1), and we pool its designs over campaigns. Counting them instead exactly as the organizers counted entries, by Adaptyv Bio's measurement alone, lowers our count only on TREM2 (65 rather than 72 of 90), RBX1 (23 rather than 28 of 90), and latent GDF-8 (13 rather than 14), and changes none of the comparisons below.</p><p>Claude's designs bound at higher rates than the field on four of the six targets: TREM2 (72/90 against 36/94 in the TREM2 hackathon <ref type="bibr" target="#b30">[31,</ref><ref type="bibr" target="#b55">55]</ref>), RBX1 (28/90 against 9/245 <ref type="bibr" target="#b58">[58]</ref>), Nipah G (19/90 against 69/666 <ref type="bibr" target="#b62">[62]</ref>), and latent GDF-8 (14/60 against 6/100 <ref type="bibr" target="#b56">[56,</ref><ref type="bibr" target="#b122">122]</ref>, all 14 from the Mythos Preview campaign), with Fisher's exact p &lt; 0.01 in each case; the latent GDF-8 comparison carries the caveat that our plate ran without controls (Methods). On the other two targets the rates were indistinguishable from the field: EGFR (10/90 against 20/284 <ref type="bibr" target="#b51">[51,</ref><ref type="bibr" target="#b53">53]</ref>; p = 0.26) and 15-PGDH (1/30 against 1/106 <ref type="bibr" target="#b123">[123]</ref>; p = 0.39). Separately from the hackathon, Adaptyv Bio also measured the Muni Proteina-Complexa auto-research collection <ref type="bibr" target="#b31">[32]</ref>, ten TREM2 designs generated with Proteina-Complexa in an automated workflow, of which 9 bound. At the same number of designs, 10, 9, and 10 of the ten top-ranked designs from our three TREM2 campaigns were binders. The tightest Muni design, which we included on our TREM2 plate as a control, bound below the 100 pM floor of the assay, as did the best design from each of our three campaigns. Figure <ref type="figure" target="#fig_8">5B</ref> shows the hit rates for each of our campaigns separately.</p><p>For RBX1, we re-synthesized the winning entry of the GEM × Adaptyv RBX1 competition <ref type="bibr" target="#b57">[57,</ref><ref type="bibr" target="#b58">58]</ref> and measured it on the same plate as our designs (Fig. <ref type="figure" target="#fig_8">5A</ref>). On that plate the top-ranked design of the Mythos Preview single-target campaign bound free RBX1 at 3.9 nM (replicates of 4.1 and 3.7 nM), whereas the competition winner bound at 45 nM (compared with the 26 nM reported in the competition itself). Pooled with our re-fit of the same curves and the Twist Bioscience measurement, its K D of record is 7.0 nM (Methods). The top-ranked design of the Opus 4.8 multi-target campaign bound at 30 nM, within the 1.8-fold plate-to-plate variation seen for the winner. Twist Bioscience presented the target as the CUL1-RBX1 complex, and there the Mythos Preview design bound with a K D of 8.4 nM and gave no response against the CLEC12A off-target binding control. Against the same CUL1-RBX1 complex, the Opus 4.8 design gave a slowly associating response that did not saturate within the injections (Twist Bioscience fitted it at 106 to 400 nM, with the fit quality flagged on one lot). Although Claude designed against free RBX1, its designs largely avoided the face of RBX1 that CUL1 covers in the assembled ligase (PDB 1LDJ <ref type="bibr" target="#b111">[111]</ref>): only 17% of the modeled footprint residues over all tested RBX1 designs lie on that face, and only 3 of the 28 RBX1 binders place half or more of their footprint there.</p><p>In affinity, the tightest binder from at least one of our campaigns bound as tightly as or more tightly than the tightest competition entry on five of the six targets (Fig. <ref type="figure" target="#fig_8">5C</ref>). On Nipah G our binders were weaker; there the tightest competition entries target the stalk of the glycoprotein rather than the receptor-binding head domain that our designs address. Apart from RBX1, these comparisons are across separate experiments in the same laboratory and are indicative only.   <ref type="bibr" target="#b57">[57,</ref><ref type="bibr" target="#b58">58]</ref>, which we re-synthesized and measured on the same Adaptyv Bio plate as our designs. Left, each binder on the RBX1 RING domain (zinc ions as gray spheres), drawn with one RBX1 model and camera: design models for our two designs (orange) and a co-fold of the winner's published sequence (violet), for which no design model is available. Right, SPR sensorgrams colored by analyte concentration (keys below). Adaptyv Bio (blue; two replicate surfaces) flowed free RBX1 over the immobilized binder in a single cycle of five concentrations; Twist Bioscience (green) titrated two preparations of the CUL1-RBX1 heterodimer, and the unrelated protein CLEC12A as an off-target control, over the Fc-captured design. The winner was not in the Twist Bioscience panel. K D values are each CRO's 1:1 kinetic fits (Adaptyv Bio, replicate means). B, Hit rates on the six targets for which Adaptyv Bio has run an open competition or hackathon <ref type="bibr" target="#b45">[46,</ref><ref type="bibr" target="#b49">50]</ref>. Colored bars, Claude's campaigns (binders by the integrated call over 30 delivered designs; hatched , the Opus 4.8 single-target campaign on latent GDF-8, a target tested at Adaptyv Bio only). Gray bars, the de novo* entries of each competition by the organizers' final tally on ProteinBase <ref type="bibr" target="#b66">[66]</ref> (non-antibody and non-peptide formats; binders confirmed with a fitted K D ): the TREM2 hackathon, in which AI-agent teams competed with human teams <ref type="bibr" target="#b29">[30,</ref><ref type="bibr" target="#b30">31,</ref><ref type="bibr" target="#b55">55,</ref><ref type="bibr" target="#b124">124]</ref>; the GEM × Adaptyv RBX1 competition <ref type="bibr" target="#b58">[58,</ref><ref type="bibr" target="#b59">59]</ref>; the Nipah G competition <ref type="bibr" target="#b60">[60]</ref><ref type="bibr" target="#b61">[61]</ref><ref type="bibr" target="#b62">[62]</ref>; the EGFR competition, rounds 1 and 2 <ref type="bibr" target="#b47">[48,</ref><ref type="bibr" target="#b48">49,</ref><ref type="bibr" target="#b51">[51]</ref><ref type="bibr" target="#b52">[52]</ref><ref type="bibr" target="#b53">[53]</ref>; the Berlin Bio × Adaptyv 15-PGDH competition <ref type="bibr" target="#b123">[123]</ref>; and the EPFL Protein Design Week × Adaptyv myostatin competition, tested against the same latent pro-complex <ref type="bibr" target="#b56">[56,</ref><ref type="bibr" target="#b122">122]</ref>. The light bar under TREM2 is the Muni Proteina-Complexa auto-research collection <ref type="bibr" target="#b31">[32]</ref>, ten designs measured at Adaptyv Bio outside the hackathon. C, Best K D per campaign on the same targets, on a reversed logarithmic axis so that longer bars are tighter: Adaptyv Bio's value for our tightest binder, and the ProteinBase replicate mean for the tightest de novo entry of each competition (for latent GDF-8 <ref type="bibr" target="#b122">[122]</ref> and 15-PGDH <ref type="bibr" target="#b123">[123]</ref>, the values the organizers reported; the 15-PGDH competition had a single binder). Values below the 100 pM floor of the single-cycle assay are shown as &lt; 100 pM. Hatched bars ( †) are apparent values for multivalent analytes (the latent GDF-8 pro-complex, the Nipah G tetramer, and the 15-PGDH dimer), where avidity contributes on both sides of the comparison. The tightest Nipah G competition entries are reported by their authors to bind the G stalk rather than the receptor-binding head domain that our designs target.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude designed species cross-reactive binders against TNFα, a challenging, therapeutically relevant target</head><p>TNFα is the target of five approved biologics <ref type="bibr" target="#b125">[125]</ref>. It is a compact homotrimer <ref type="bibr" target="#b99">[99]</ref> whose receptor-binding grooves lie across the interfaces between subunits <ref type="bibr" target="#b116">[116]</ref>, and multiple de novo design efforts have reported no binders against it <ref type="bibr" target="#b4">[5,</ref><ref type="bibr" target="#b6">7,</ref><ref type="bibr" target="#b13">14]</ref>. Twelve of Claude's 150 TNFα designs bound (8.0% hit rate), all of them designed by Opus 4.8: 8 from the multitarget campaign, 2 from the single-target campaign, and 2 from the supplementary set drawn from that campaign's pool (Methods). None of the 60 designs from the two Mythos Preview campaigns bound. Because each campaign ran once and the campaigns used different structure-generation methods, we cannot attribute this difference to the models. The twelve binders represent four of the 92 distinct backbones tested on this target: all eight multi-target binders are sequence variants of one Genie 3 backbone, and the four single-target binders derive from three PXDesign backbones. Figure <ref type="figure" target="#fig_9">6</ref> shows five of the twelve. In their models, multi-target ranks 2, 3, and 5 sit across an inter-subunit groove of the trimer, and all three also bind cynomolgus and mouse TNFα, although rank 3 binds the cynomolgus protein only weakly. Single-target ranks 9 and 15, from two of the PXDesign backbones, bind human TNFα and lose binding to mouse TNFα, and they differ on cynomolgus TNFα: rank 9 gave only a weak response, whereas rank 15 bound it at least as tightly as the human protein; soluble human TNFα differs from the cynomolgus protein at 4 of 157 positions and from the mouse protein at 33, several of them in the receptor-binding groove. Rank 15 was the tightest of the twelve, with an apparent K D of 0.70 nM (0.24 nM in Adaptyv Bio's fit). Because TNFα is a trimer, all of these affinities are apparent values (Methods).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude designed fold-diverse binders with β-sheets</head><p>Computationally designed binders are predominantly α-helical bundles. Designs rich in β-structure are harder to make because their strands must pair in register, and they are more prone to misfolding and aggregation <ref type="bibr" target="#b126">[126]</ref><ref type="bibr" target="#b127">[127]</ref><ref type="bibr" target="#b128">[128]</ref>. The prompt therefore set fold diversity as a secondary objective. At least 10% of the designs delivered for each target were to be not all-α by DSSP, that is, at least 3 of 30, unless meeting this quota would have displaced materially higher-scoring designs. By the DSSP fold class recorded for each design model in the release, 126 of the 1,320 delivered designs (9.5%) are not all-α, and the quota of three was met in 18 of the 43 rankings of 30 designs (one per target and campaign). These designs bound less often than the all-α designs: 16 of 125 tested (12.8%) versus 338 of 1,190 (28.4%). This difference is not controlled for target or method. Fifteen of the 354 binders, from ten distinct backbones against six targets, have design models that contain at least 20% β-strand. Figure <ref type="figure" target="#fig_10">7</ref> shows one design per backbone.</p><p>They came from five structure-generation methods and from both Claude models. Three of them are all-β folds: BoltzGen β-sandwiches against VEGF-A and Nipah G, and a Proteina-Complexa design against SpCas9. The others are mixed α/β folds in which a small sheet packs against one or two helices, including RFdiffusion3 designs against PD-L1 and TREM2, Genie 3 designs against TREM2 and BBF-14, a Proteina-Complexa design against Nipah G, and a FreeBindCraft design against VEGF-A. Their affinities span almost three orders of magnitude. SpCas9 rank 29 bound at a few nanomolar, as did VEGF-A rank 22 as an apparent value against the dimer. TREM2 rank 16 bound at 37 nM at Adaptyv Bio and 24 nM at Twist Bioscience, and Nipah G rank 2 at about one micromolar. Whether these designs adopt their modeled folds has not been tested experimentally.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude designed species cross-reactive binders against eight targets</head><p>Cross-species reactivity, which preclinical development generally requires, appeared in the prompt only as a secondary objective. Twist Bioscience titrated the mouse ortholog beside the human antigen on eight targets, and the cynomolgus ortholog on six of them, so that cross-reactivity could be read out for most binders on those targets (Fig. <ref type="figure" target="#fig_11">8</ref>). Counting any reproducible response, including weak micromolar ones, 154 of the 179 binders with an evaluable cynomolgus titration bound the cynomolgus ortholog; 135 of them with a sub-micromolar fit, most within a few fold of the human K D , and 19 only weakly. By the same count, 130 of the 233 binders tested against the mouse ortholog bound it, but here the outcome depended strongly on the target. On TREM2, 68 of 69 binders bound the mouse protein and on VEGF-A 32 of 53 did, whereas only 18 of 40 did so on IL-7Rα, 4 of 8 on EGFR, 3 of 12 on TNFα, 2 of 14 on TrkA, and 2 of 36 on PD-L1 (both of them micromolar); the single 15-PGDH binder bound the mouse ortholog weakly.</p><p>For every binder on these targets we counted the footprint residues, defined as target residues within 5 Å of the design in the model, that are substituted in the ortholog. This count did not predict which binders would cross-react. Pooled over targets, the fraction of binders that bound the mouse ortholog did not decline with it: 36%, 71%, 50%, and 52% of the binders with 0, 1 to 2, 3 to 4, and 5 or more substituted footprint residues bound, and within targets there was no significant trend (Methods). Among the 129 binders with a 1:1 fit in both species, weak fits included, the loss of affinity in mouse was likewise unrelated to this count (Spearman ρ = 0.07), and binders whose footprints contained a cynomolgus-substituted residue bound the cynomolgus protein as often as those whose footprints did not (35 of 41 against 119 of 138). Mouse cross-reactivity was instead a property of the target, and one that overall sequence divergence does not explain: mouse TREM2 and mouse PD-L1 are equally diverged from their human counterparts, at 73% identity each.    One representative binder for each of the eight targets for which designs were screened against an ortholog of the human antigen (cynomolgus and mouse for six targets; mouse only for VEGF-A and 15-PGDH, whose cynomolgus orthologs are identical or nearly identical to the human antigen over the region used). Each is a design with a clean 1:1 human titration, a reported fit on every ortholog for which any binder to that target had one, and a modeled footprint of at least ten residues; we show a tight, legible example rather than the tightest, and on IL-7Rα, PD-L1, TrkA, and 15-PGDH, where no binder combined tight human binding with a mouse fit inside the titration range, the weak mouse response of the selected design. Row headers give the campaign, rank, and each CRO's 1:1 K D (apparent for the oligomeric VEGF-A, TNFα, and 15-PGDH); gray lines give the footprint counts and the overall antigen identity. Left image, the target surface under the design (removed), with footprint residues (within 5 Å of the design in the model) colored blue if identical in every species tested, red if substituted in mouse, and magenta if substituted in mouse and cynomolgus; rose marks substitutions outside the footprint. No footprint residue in any row is substituted in cynomolgus alone. Right image, the modeled complex (design models for TREM2, PD-L1, and TrkA; Protenix v2 co-folds for the rest). Traces, left to right: Adaptyv Bio, human target (blue; replicate 1; SPR, or bio-layer interferometry for 15-PGDH); Twist Bioscience, human, cynomolgus, and mouse target (green), dark to light with decreasing concentration; dashed lines mark the start of dissociation. All structures are predictions, and over all binders on these plates footprint substitutions did not predict ortholog binding (Results).</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Claude struggled against some targets</head><p>BBF-14 is a 110-residue β-barrel that does not exist in nature: it was itself designed de novo <ref type="bibr" target="#b78">[78,</ref><ref type="bibr" target="#b114">114]</ref>, and BindCraft has produced binders against it <ref type="bibr" target="#b2">[3]</ref> (Fig. <ref type="figure" target="#fig_13">9</ref>). It therefore tests whether design methods work on a surface with no evolutionary history. Three of Claude's 90 designs bound it, one from each of the three campaigns and each from a different backbone: Mythos Preview multi-target rank 27 at 0.37 µM, Mythos Preview single-target rank 20 at 0.72 µM, and Opus 4.8 multitarget rank 21 at 0.98 µM. None of the three responded to the CLEC12A off-target control. MBP, the maltose-binding protein of Escherichia coli <ref type="bibr" target="#b115">[115]</ref>, is a two-lobed periplasmic protein with a large, convex, and predominantly polar surface, against which designed binders have been reported <ref type="bibr" target="#b54">[54,</ref><ref type="bibr" target="#b129">129]</ref>. None of Claude's 90 MBP designs bound by the integrated call, although the known MBP binder run as a plate control bound on the Adaptyv Bio plates. The nearest candidate gave a small, reproducible response at Twist Bioscience that failed the quality criteria, and at Adaptyv Bio, which classified it as a non-binder, a concentration-dependent response in only one of two replicates. As noted above, the co-folding scores gave little warning of either failure: the designs against both targets scored nearly as well as those against productive targets (Fig. <ref type="figure" target="#fig_6">4C</ref>). </p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Discussion</head><p>The question behind these campaigns was whether an AI agent, given a written protocol and open-source tools but no help with any individual decision, could carry a binder design campaign from target research to a ranked set of designs that bind.</p><p>The results say that it can on most targets. Claude produced binders against 14 of the 15 targets with interpretable data, at hit rates of 27% over all designs and 49% for its top-ranked designs. On the six targets with open competitions measured in the same laboratory, its hit rates matched or exceeded those of the de novo entries, although the results of four of those competitions were available to it during design <ref type="bibr" target="#b51">[51,</ref><ref type="bibr" target="#b55">55,</ref><ref type="bibr" target="#b58">58,</ref><ref type="bibr" target="#b62">62]</ref>. It also produced twelve binders, on four distinct backbones, against TNFα, a target on which multiple design efforts had reported none <ref type="bibr" target="#b4">[5,</ref><ref type="bibr" target="#b6">7,</ref><ref type="bibr" target="#b13">14]</ref>. The failures are as informative as the successes: nothing bound MBP, three designs bound BBF-14, and one bound 15-PGDH, and in each case the co-folding scores that guided the campaign gave little warning (below).</p><p>Claude worked as an expert designer would with the same tools: it directed most of its designs at the surfaces that natural partners bind, and it relied on co-folding confidence scores to filter and rank them. We did not run a matched campaign by human experts, and we do not claim that Claude's designs are better than an expert would obtain with the same tools and budget. What the campaigns establish is that an AI agent can exercise this expertise autonomously, across 16 targets at once and within one to two days. We re-scored every tested design after the fact under uniform settings. Within a target, the ensembled confidence of the three campaign predictors separated binders from non-binders on 12 of the 13 evaluable targets (mean average precision 0.52, against 0.31 expected by chance). Across targets, the median score also rose with hit rate, but not steeply enough to have flagged the failures in advance. Designs against MBP, BBF-14, and 15-PGDH scored nearly as highly as designs against targets that yielded many binders, such as VEGF-A and Nipah G. Among the binders, the scores were also only weakly related to affinity. A confident co-fold was therefore a useful requirement for selection but not a guarantee of binding, and experimental screening remains the only way to learn which targets a campaign has succeeded on and the affinity of the designed binders.</p><p>The chief limitation of this study is that its evidence is binding, not structure or function. A binder here is a design that gave a concentration-dependent binding signal at one or both CROs under the integrated call. No design was tested for activity or solved structurally, so every pose shown is a prediction, and the affinities on the five oligomeric targets are apparent values. We note that de novo binders that pass co-folding filters have generally been found to bind as designed when solved <ref type="bibr" target="#b0">[1,</ref><ref type="bibr" target="#b2">3,</ref><ref type="bibr" target="#b23">24]</ref>. Second, we count designs per sequence, although sequence variants of one backbone are not independent. Counting only the best-ranked sequence from each of the 809 generated backbones, 200 bound (24.7%), and the main comparisons are unchanged. Third, we ran each combination of model, format, and target once, apart from the supplementary TNFα order described in Methods, and campaigns against the same target could differ widely. Model, format, and run-to-run variation are therefore confounded, and we have described campaigns rather than models. Finally, most of the targets chosen are extensively characterized in the literature.</p><p>Language models have been coupled to protein design tools before, in pipelines that propose or rank binders <ref type="bibr" target="#b28">[29,</ref><ref type="bibr" target="#b32">33,</ref><ref type="bibr" target="#b33">34]</ref>, in agent systems whose designs were validated experimentally <ref type="bibr" target="#b26">[27,</ref><ref type="bibr" target="#b30">31,</ref><ref type="bibr" target="#b31">32,</ref><ref type="bibr" target="#b34">35]</ref>, and, more recently, in a hackathon in which autonomous AI agents designed TREM2 binders alongside human teams <ref type="bibr" target="#b29">[30,</ref><ref type="bibr" target="#b30">31]</ref>. The present study differs in scale and in completeness. Claude made every design decision on 16 targets, from the choice of target construct to the final ranking, and we synthesized every design it delivered and report every measurement, including those from the campaigns that failed. Our work also differs in how little human intervention the campaigns required. We chose the targets, wrote the protocol, and placed the orders, but we did not install a design tool, choose an epitope, or rank a design, and every model Claude used is open-source <ref type="bibr" target="#b0">[1]</ref><ref type="bibr" target="#b1">[2]</ref><ref type="bibr" target="#b2">[3]</ref><ref type="bibr" target="#b4">5,</ref><ref type="bibr" target="#b6">7,</ref><ref type="bibr" target="#b7">8,</ref><ref type="bibr" target="#b10">11,</ref><ref type="bibr" target="#b15">16]</ref>. The same frozen protocol served all 16 targets, suggesting that campaigns of this kind should be within reach of laboratories that have targets of interest but no expertise in computational protein design.</p><p>We release the prompts, models of all 1,440 designs with Claude's ranks, per-design provenance, and co-folding model predictions, and both CROs' binding data for the 1,320 designs with reliable measurements. The prompts allow any laboratory to rerun the protocol as it stands or to improve on it. The data provide a benchmark for filtering and ranking methods that complements curated meta-analyses and community collections <ref type="bibr" target="#b21">[22,</ref><ref type="bibr" target="#b45">46,</ref><ref type="bibr" target="#b66">66]</ref>, and the per-design provenance offers a record of Claude's design decisions for those who wish to study how an AI agent conducts such work.</p></div><figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_0"><head>Figure M1 .</head><label>M1</label><figDesc>Figure M1. Ensembling ESMFold2 and Protenix v2 scores on the Overath et al. dataset.Macro-averaged precision (macro-AP) of each score for separating the 391 binders from the non-binders among the 3,532 designs of the dataset: average precision is computed within each of the 13 single-chain targets and averaged over targets (whiskers, 95% bootstrap intervals over targets). Left, the four predictors highlighted by Overath et al.<ref type="bibr" target="#b21">[22]</ref>, scored with the values released with the dataset: ColabFold<ref type="bibr" target="#b42">[43]</ref> AlphaFold2-Multimer<ref type="bibr" target="#b18">[19]</ref>, Boltz-1<ref type="bibr" target="#b43">[44]</ref>, and AlphaFold3<ref type="bibr" target="#b19">[20]</ref> (one seed, best of three samples) by ipSAE min<ref type="bibr" target="#b40">[41]</ref>, and AlphaFold2 initial guess<ref type="bibr" target="#b20">[21]</ref> by ipAE. Middle, the three predictors used in this work, Protenix v2<ref type="bibr" target="#b39">[40]</ref>, ESMFold2<ref type="bibr" target="#b36">[37,</ref><ref type="bibr" target="#b37">38]</ref>, and ESMFold2-Fast, each run five times and scored by the ipSAE min of its best run. Right, ensembles of those three, formed by z-scoring each score within a target and averaging: ipSAE min alone (orange); self-consistency DockQ against the designed complex (sc-DockQ<ref type="bibr" target="#b41">[42]</ref>) alone (tan); and ipSAE min with the sc-DockQ terms added at one-quarter weight (red), the ranking score prescribed in the campaign protocol. The sc-DockQ terms do not change discrimination and are kept as a check that the predicted pose is the designed one.</figDesc><graphic coords="3,62.36,62.36,487.28,239.73" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_1"><head>Figure M2 .</head><label>M2</label><figDesc>Figure M2. Anatomy of the campaign protocol prompt. The multi-target protocol prompt (about 16,000 words), which every Claude agent in a campaign receives as its system prompt, divided into 15 thematic blocks; tile areas are proportional to word counts, and percentages are of the whole prompt. Science and tooling (blue, 34.2%) is the working knowledge Claude designs from: target dossiers and epitope selection, design tools and strategy, pre-scoring filters, the ranking score of Figure M1, in silico optimization, and the 30design deliverable. Orchestration and verification (green, 34.7%) and operations (orange, 31.1%) are what let Claude sustain a 24-to 48-hour campaign on its own: sub-agent delegation, clock discipline, verification and ranking rules, the compute budget and its pacing governor, and reporting. The single-target prompts differ mainly in resources and scope.</figDesc><graphic coords="5,62.36,62.36,487.28,280.56" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_2"><head>Figure M3 .</head><label>M3</label><figDesc>Figure M3. Experimental validation by two independent CROs. A, The two assay formats (Methods). Adaptyv Bio immobilized each cell-free-expressed design and flowed the target over it at five increasing concentrations (10 nM to 1 µM) in a single cycle, in duplicate, and classified each design as a binder or non-binder. Twist Bioscience captured each design as an Fc fusion on an SPR array and titrated the target over six three-fold concentrations (4.1 nM to 1 µM), one cycle each, and reported kinetic and steady-state fits, with a quality flag, wherever the titration supported them. B, Raw traces of six designs, re-plotted from the released data: Adaptyv Bio on the left of each pair (blue, dark to light with decreasing concentration; replicate 1) and Twist Bioscience on the right (green; human target). Panel headers give each CRO's readout as delivered (+, an Adaptyv Bio binder classification or a quality-passing Twist Bioscience fit; -, neither), and the arrow gives the integrated call. Dashed lines mark the start of dissociation, and traces without a response are drawn on a fixed ±15 RU scale. i, RBX1, positive at both CROs. ii, EGFR, captured at both with no response. iii, IL-7Rα, a binder on Adaptyv Bio evidence alone: a curved, dose-dependent response in both replicates and none at Twist Bioscience. iv, VEGF-A, reported by Adaptyv Bio as a weak binder but labeled a non-binder: the response is a square step without curvature whose fit sits at the upper bound of the assay, and Twist Bioscience saw no binding. v, TREM2, a binder on Twist Bioscience evidence alone: the design did not express at Adaptyv</figDesc><graphic coords="8,62.36,62.37,487.28,511.64" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_3"><head>Figure 1 .</head><label>1</label><figDesc>Figure 1. Claude designed binders against 14 of 15 targets. Hit rate of each campaign on each target: binders by the integrated call over the 30 designs delivered per target. Opus 4.8 multi-target (orange) and Mythos Preview multi-target (blue) each designed against these targets in one 48-hour session (13 of their 14 targets are analyzed here); Mythos Preview single-target (green) gave each of the 15 targets its own 24-hour session. The shaded column pools each campaign's targets (binders/delivered designs printed on the bars). Hatched bars (*) are the two Opus 4.8 single-target campaigns, on latent GDF-8 (0/30) and on TNFα (4/60: the 30 delivered designs together with the supplementary 30 drawn from the same campaign's pool; Methods). Targets are ordered by single-target hit rate. Latent GDF-8 and 15-PGDH were run in the single-target format only, and latent GDF-8 was tested at Adaptyv Bio only.</figDesc><graphic coords="10,81.22,62.36,449.57,367.00" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_4"><head>Figure 2 .</head><label>2</label><figDesc>Figure 2. Design rank is calibrated with binding. A, Hit rate over the N highest-ranked designs of each target, pooled over a campaign's targets, for the three campaigns run on 13 or more targets (Opus 4.8 and Mythos Preview multi-target, 13 targets each; Mythos Preview single-target, 15). Ranks are the order in which Claude delivered its 30 designs per target; nothing was filtered or re-ranked afterward. Values at the right margin are the hit rates over all 30 designs, to which each curve converges. B, Number of each campaign's targets with at least one binder among the top N designs, for selected N. The targets never covered are MBP (all three campaigns) and TNFα (both Mythos Preview campaigns). The Opus 4.8 single-target campaigns and supplementary TNFα set are not shown.</figDesc><graphic coords="11,62.38,62.36,487.24,205.29" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_5"><head>Figure 3 .</head><label>3</label><figDesc>Figure 3. The design pipelines Claude assembled, and outcomes by structure-generation method. A, Sankey diagram of the 1,315 tested designs from the structure-generation method that produced each backbone (left), through the sequence-design method applied to it (middle), to the number of in silico optimization rounds before delivery (right). Node heights are proportional to the number of designs; methods contributing fewer than ten designs are grouped as "Other". B, Hit rate by structure-generation method (binders/tested designs). Because Claude chose the methods for each target and campaign, these rates describe its campaigns rather than compare the methods; most Genie 3 designs, for example, come from the campaign and targets with the lowest hit rates. C, K D of every binder by structure-generation method (log scale; black ticks, medians; n, binders). Open points are apparent values for the multivalent analytes (TNFα, VEGF-A, Nipah G, latent GDF-8, and 15-PGDH), and values tighter than 100 pM are drawn in the shaded band at the assay floor.</figDesc><graphic coords="12,62.38,62.36,487.24,363.81" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_6"><head>Figure 4 .</head><label>4</label><figDesc>Figure 4. Co-folding scores are calibrated with binding. A, Re-scored confidence of every tested design (n = 1,315) by target, with targets ordered by hit rate (binders/tested above each column).For each of the three predictors used during the campaigns (ESMFold2, ESMFold2-Fast, and Protenix v2), a design's value is its maximum ipSAE min over five seeds on the shared target construct; the score plotted is the mean of the three (Methods). Colors distinguish campaigns as in Figure1(orange squares, the Opus 4.8 single-target campaigns); filled symbols are binders and open symbols non-binders. Scores for SpCas9, and for many latent GDF-8 designs, are near zero because most co-folds do not resolve their target constructs (the sgRNA-loaded enzyme and the pro-complex). B, Within-target average precision of the score (triangles) against each target's hit rate (horizontal marks), the value expected of a random ordering, for the 13 targets with at least three binders and three non-binders (all except MBP and 15-PGDH); here each predictor's maximum is z-scored within the target before the three are averaged. BHRF1 is the one target ranked below chance. C, Median score of each target's tested designs against its hit rate (log scale; labels, binders/tested). MBP, with no binders, is drawn as an open circle below the axis floor, and the BBF-14 and 15-PGDH points coincide.</figDesc><graphic coords="13,62.38,116.14,487.24,461.26" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_7"><head>Figure 5 (</head><label>5</label><figDesc>Figure 5 (legend on the following page).</figDesc><graphic coords="15,62.38,168.71,487.24,437.87" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_8"><head>Figure 5 .</head><label>5</label><figDesc>Figure5. Comparison with open design competitions measured in the same laboratory. A, RBX1. The top-ranked designs of the Mythos Preview single-target and Opus 4.8 multi-target campaigns, and the winning entry of the GEM × Adaptyv RBX1 competition<ref type="bibr" target="#b57">[57,</ref><ref type="bibr" target="#b58">58]</ref>, which we re-synthesized and measured on the same Adaptyv Bio plate as our designs. Left, each binder on the RBX1 RING domain (zinc ions as gray spheres), drawn with one RBX1 model and camera: design models for our two designs (orange) and a co-fold of the winner's published sequence (violet), for which no design model is available. Right, SPR sensorgrams colored by analyte concentration (keys below). Adaptyv Bio (blue; two replicate surfaces) flowed free RBX1 over the immobilized binder in a single cycle of five concentrations; Twist Bioscience (green) titrated two preparations of the CUL1-RBX1 heterodimer, and the unrelated protein CLEC12A as an off-target control, over the Fc-captured design. The winner was not in the Twist Bioscience panel. K D values are each CRO's 1:1 kinetic fits (Adaptyv Bio, replicate means). B, Hit rates on the six targets for which Adaptyv Bio has run an open competition or hackathon<ref type="bibr" target="#b45">[46,</ref><ref type="bibr" target="#b49">50]</ref>. Colored bars, Claude's campaigns (binders by the integrated call over 30 delivered designs; hatched , the Opus 4.8 single-target campaign on latent GDF-8, a target tested at Adaptyv Bio only). Gray bars, the de novo* entries of each competition by the organizers' final tally on ProteinBase<ref type="bibr" target="#b66">[66]</ref> (non-antibody and non-peptide formats; binders confirmed with a fitted K D ): the TREM2 hackathon, in which AI-agent teams competed with human teams<ref type="bibr" target="#b29">[30,</ref><ref type="bibr" target="#b30">31,</ref><ref type="bibr" target="#b55">55,</ref><ref type="bibr" target="#b124">124]</ref>; the GEM × Adaptyv RBX1 competition<ref type="bibr" target="#b58">[58,</ref><ref type="bibr" target="#b59">59]</ref>; the Nipah G competition<ref type="bibr" target="#b60">[60]</ref><ref type="bibr" target="#b61">[61]</ref><ref type="bibr" target="#b62">[62]</ref>; the EGFR competition, rounds 1 and 2<ref type="bibr" target="#b47">[48,</ref><ref type="bibr" target="#b48">49,</ref><ref type="bibr" target="#b51">[51]</ref><ref type="bibr" target="#b52">[52]</ref><ref type="bibr" target="#b53">[53]</ref>; the Berlin Bio × Adaptyv 15-PGDH competition<ref type="bibr" target="#b123">[123]</ref>; and the EPFL Protein Design Week × Adaptyv myostatin competition, tested against the same latent pro-complex<ref type="bibr" target="#b56">[56,</ref><ref type="bibr" target="#b122">122]</ref>. The light bar under TREM2 is the Muni Proteina-Complexa auto-research collection<ref type="bibr" target="#b31">[32]</ref>, ten designs measured at Adaptyv Bio outside the hackathon. C, Best K D per campaign on the same targets, on a reversed logarithmic axis so that longer bars are tighter: Adaptyv Bio's value for our tightest binder, and the ProteinBase replicate mean for the tightest de novo entry of each competition (for latent GDF-8<ref type="bibr" target="#b122">[122]</ref> and 15-PGDH<ref type="bibr" target="#b123">[123]</ref>, the values the organizers reported; the 15-PGDH competition had a single binder). Values below the 100 pM floor of the single-cycle assay are shown as &lt; 100 pM. Hatched bars ( †) are apparent values for multivalent analytes (the latent GDF-8 pro-complex, the Nipah G tetramer, and the 15-PGDH dimer), where avidity contributes on both sides of the comparison. The tightest Nipah G competition entries are reported by their authors to bind the G stalk rather than the receptor-binding head domain that our designs target.</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_9"><head>Figure 6 .</head><label>6</label><figDesc>Figure 6. Claude designed binders against the TNFα trimer. Five of the twelve TNFα binders, all from Opus 4.8 campaigns: multi-target ranks 2, 3, and 5, which share one Genie 3 backbone, and single-target ranks 9 and 15, from two PXDesign backbones. Left, each binder (orange) on the TNFα trimer (light surface): design models for ranks 9 and 15, and Protenix v2 co-folds for ranks 2, 3, and 5, whose design files lack the target. Right, SPR sensorgrams from Adaptyv Bio (blue; two replicate surfaces; human TNFα flowed over the immobilized design) and Twist Bioscience (green; human, cynomolgus, and mouse TNFα over the Fc-captured design), colored by analyte concentration (keys below); dissociation begins at 300 s. Because the trimer was the analyte at both CROs, all affinities for these designs are apparent values.</figDesc><graphic coords="18,62.38,150.24,487.24,430.89" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_10"><head>Figure 7 .</head><label>7</label><figDesc>Figure 7. Claude designed binders that contain β-sheets. Models of ten binders with at least 20% β-strand content, one per generated backbone, grouped by target: the VEGF-A receptor-binding domain dimer, the Nipah virus glycoprotein G head domain, the de novo β-barrel BBF-14, the PD-L1 and TREM2 ectodomains, and the 275-residue SpCas9 domain with bound sgRNA that Claude used as its target construct. β-strands are green, helices and loops orange, and the target construct is a light surface in one fixed orientation per target. Labels give the campaign and rank, the structure-generation method, the β-strand content, and the binder length. Design models are shown except for VEGF-A rank 22 and TREM2 rank 26 (Protenix v2 co-folds). PD-L1 rank 26 is a lower-confidence binder (concentration-dependent binding at Adaptyv Bio, no response at Twist Bioscience).</figDesc><graphic coords="19,62.38,226.41,487.24,278.54" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_11"><head>Figure 8 (</head><label>8</label><figDesc>Figure 8 (legend on the following page).</figDesc><graphic coords="20,132.23,70.70,347.53,633.90" type="bitmap" /></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_12"><head>Figure 8 .</head><label>8</label><figDesc>Figure8. Most of Claude's binders cross-react with their target's cynomolgus ortholog, and mouse cross-reactivity depends on the target. One representative binder for each of the eight targets for which designs were screened against an ortholog of the human antigen (cynomolgus and mouse for six targets; mouse only for VEGF-A and 15-PGDH, whose cynomolgus orthologs are identical or nearly identical to the human antigen over the region used). Each is a design with a clean 1:1 human titration, a reported fit on every ortholog for which any binder to that target had one, and a modeled footprint of at least ten residues; we show a tight, legible example rather than the tightest, and on IL-7Rα, PD-L1, TrkA, and 15-PGDH, where no binder combined tight human binding with a mouse fit inside the titration range, the weak mouse response of the selected design. Row headers give the campaign, rank, and each CRO's 1:1 K D (apparent for the oligomeric VEGF-A, TNFα, and 15-PGDH); gray lines give the footprint counts and the overall antigen identity. Left image, the target surface under the design (removed), with footprint residues (within 5 Å of the design in the model) colored blue if identical in every species tested, red if substituted in mouse, and magenta if substituted in mouse and cynomolgus; rose marks substitutions outside the footprint. No footprint residue in any row is substituted in cynomolgus alone. Right image, the modeled complex (design models for TREM2, PD-L1, and TrkA; Protenix v2 co-folds for the rest). Traces, left to right: Adaptyv Bio, human target (blue; replicate 1; SPR, or bio-layer interferometry for 15-PGDH); Twist Bioscience, human, cynomolgus, and mouse target (green), dark to light with decreasing concentration; dashed lines mark the start of dissociation. All structures are predictions, and over all binders on these plates footprint substitutions did not predict ortholog binding (Results).</figDesc></figure>
+<figure xmlns="http://www.tei-c.org/ns/1.0" xml:id="fig_13"><head>Figure 9 .</head><label>9</label><figDesc>Figure 9. Claude designed three weak binders to the de novo β-barrel BBF-14 and none to maltose-binding protein (MBP). Left, model of each design (orange) on its target; right, sensorgrams from Adaptyv Bio (blue; two replicate surfaces; target flowed over the immobilized design) and Twist Bioscience (green; two target preparations and the unrelated protein CLEC12A as an off-target control, over the Fc-captured design), colored by analyte concentration (keys below). BBF-14 rows: the three binders, each from a different backbone (Mythos Preview multi-target rank 27, Mythos Preview single-target rank 20, and Opus 4.8 multi-target rank 21); none responded on CLEC12A. Rank 21 was not tested at Adaptyv Bio, and the Adaptyv Bio panels for rank 20 show bio-layer interferometry data from the vendor's online record that were not part of the delivered results and enter neither the integrated call nor the tested counts. MBP row: no design bound; the candidate shown (Mythos Preview single-target rank 22) gave a small, reproducible response at Twist Bioscience that failed quality criteria and a concentration-dependent response in only one of two Adaptyv Bio replicates, and Adaptyv Bio classified it as a non-binder.</figDesc><graphic coords="22,62.38,174.45,487.24,355.69" type="bitmap" /></figure>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" n="2" xml:id="foot_0"><p>Available at https://huggingface.co/datasets/Anthropic/claude-protein-binder-design.</p></note>
+			<note xmlns="http://www.tei-c.org/ns/1.0" place="foot" n="3" xml:id="foot_1"><p>Modal Labs, https://modal.com.</p></note>
+		</body>
+		<back>
+
+			<div type="acknowledgement">
+<div><head>Acknowledgments</head><p>We thank <rs type="person">Adaptyv Bio</rs> and <rs type="person">Twist Bioscience</rs> for expression, purification, and binding measurements performed as contract research, and for answering questions about assay conditions, controls, and previously generated results. We thank <rs type="person">Kiko Wemmer</rs>, <rs type="person">John Ferrie</rs>, <rs type="person">Lindsay Blohm</rs>, <rs type="person">Cecilia Latapie</rs>, and <rs type="person">Adrian Sadoogh</rs> for establishing the research operations and infrastructure that supported this work, <rs type="person">Alexander Tarashansky</rs> and <rs type="person">Aleksei Lorenz</rs> for improvements to <rs type="person">Claude Science</rs>, and <rs type="person">Richard Shuai</rs>, <rs type="person">Vincent Fan</rs>, <rs type="person">Nathan Frey</rs>, <rs type="person">Colby Souders</rs> (<rs type="affiliation">Twist Bioscience</rs>), and <rs type="person">Tudor-Stefan Cotet</rs>, <rs type="person">Daniel Nakhaee-Zadeh Gutierrez</rs>, and <rs type="person">Liza Kozlova</rs> (<rs type="affiliation">Adaptyv Bio</rs>) for reviewing this work.</p></div>
+			</div>
+			<div type="availability">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Data, code, and prompt availability</head><p>The materials are released at <ref type="url" target="https://huggingface.co/datasets/Anthropic/claude-protein-binder-design">https://huggingface.co/datasets/Anthropic/claude-protein-binder-design</ref> as three archives, under CC BY 4.0 for data and the MIT license for scripts. The prompt release contains the multi-target and single-target protocol prompts, the kickoff messages, and the accompanying document corpus, with credentials and internal identifiers redacted. The data release covers all 1,440 designs on the 16 targets: for every design the sequence, the design model (retained by the pipeline for 1,309 of the 1,440 designs), the seed-best co-folding predictions and scores, and the per-design provenance, and for the 1,320 designs on the 15 targets analyzed here both CROs' measurements (raw sensorgrams, fits, and Adaptyv Bio's classifications) and the integrated call. The structure and PAE release contains the co-folding models, scores, and predicted-aligned-error matrices for every seed of the ten predictors (AlphaFold-Multimer v3, which does not model nucleic acids, folded the SpCas9 designs against the apoprotein only). All design and structure-prediction tools are the open-source programs cited in Methods.</p></div>
+			</div>
+
+
+			<div type="conflict">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Competing interests</head><p>A.S. is an Anthropic employee. Adaptyv Bio and Twist Bioscience were paid to conduct the experimental validation in this study.</p></div>
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Use of AI tools</head><p>This report evaluates an AI system and was also prepared with one. The design campaigns were run by Claude Opus 4.8 and Claude Mythos Preview, as described in Methods. The subsequent work, including the post hoc re-scoring, the labeling of the binding data, the statistical analyses, the figures, the data release, and the drafting and revision of the text, was carried out by Claude models operating in Claude Science under the direction of the corresponding author, who checked the analyses against the released data and approved the final text. Every binding statistic reported for our designs can be recomputed from the released tables, and the structural statistics from the released structure files.</p></div>
+			</div>
+
+
+			<div type="contribution">
+<div xmlns="http://www.tei-c.org/ns/1.0"><head>Author contributions</head><p>Claude Science executed the design campaigns (run by Claude Opus 4.8 and Claude Mythos Preview) autonomously within the written protocol, from the choice of target construct and epitope through structure generation, sequence design, filtering, and optimization to selection and ranking of the 30 designs per target, and installed and operated the design and prediction tools. It also performed the post hoc re-scoring, the integrated call, and the statistical analyses, built the figures and the data release, and drafted the manuscript. A.S. conceived the study; defined the campaign formats, budgets, and protocol; selected the targets and assay antigens; wrote the campaign prompts and assembled the External Resource Corpus; provisioned tools, credentials, and cloud compute, and monitored infrastructure without intervening in design decisions; placed the synthesis and characterization orders with both CROs; directed the analysis and the writing; and reviewed and takes responsibility for the content of the report. The only designs not autonomously selected by Claude were the 30 in the supplementary TNFα set, which A.S. chose from the campaign's scored pool.</p></div>
+			</div>
+
+			<div type="references">
+
+				<listBibl>
+
+<biblStruct status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">De novo design of protein structure and function with RFdiffusion</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">L</forename><surname>Watson</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-023-06415-8</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">620</biblScope>
+			<biblScope unit="page" from="1089" to="1100" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b1">
+	<monogr>
+		<title level="m" type="main">De novo design of all-atom biomolecular interactions with RFdiffusion3</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Butcher</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.09.18.676967</idno>
+		<ptr target="https://doi.org/10.1101/2025.09.18.676967" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b2">
+	<analytic>
+		<title level="a" type="main">One-shot design of functional protein binders with BindCraft</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Pacesa</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-025-09429-6</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">646</biblScope>
+			<biblScope unit="page" from="483" to="492" />
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b3">
+	<monogr>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">M</forename><surname>Ring</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Freebindcraft</surname></persName>
+		</author>
+		<ptr target="https://github.com/cytokineking/FreeBindCraft" />
+		<title level="m">BindCraft with optional PyRosetta bypass</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b4">
+	<monogr>
+		<title level="m" type="main">BoltzGen: Toward universal binder design</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Stark</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.11.20.689494</idno>
+		<ptr target="https://doi.org/10.1101/2025.11.20.689494" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b5">
+	<monogr>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Cho</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Pacesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Z</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">E</forename><surname>Correia</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ovchinnikov</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.04.06.647261</idno>
+		<ptr target="https://doi.org/10.1101/2025.04.06.647261" />
+		<title level="m">Boltzdesign1: Inverting All-Atom structure prediction model for generalized biomolecular binder design</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b6">
+	<monogr>
+		<title level="m" type="main">PXDesign: Fast, modular, and accurate de novo design of protein binders</title>
+		<author>
+			<persName><forename type="first">Protenix</forename><surname>Team</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.08.15.670450</idno>
+		<ptr target="https://doi.org/10.1101/2025.08.15.670450" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b7">
+	<monogr>
+		<title level="m" type="main">Fast and Ultra-Capable protein design: Advancing the frontier through atomistic SE(3)-equivariance with Genie 3</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Lin</surname></persName>
+		</author>
+		<idno type="DOI">10.64898/2026.05.01.722168</idno>
+		<ptr target="https://doi.org/10.64898/2026.05.01.722168" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b8">
+	<monogr>
+		<title level="m" type="main">Proteina: Scaling flow-based protein structure generative models</title>
+		<author>
+			<persName><forename type="first">T</forename><surname>Geffner</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2503.00710</idno>
+		<ptr target="https://doi.org/10.48550/arXiv.2503.00710" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b9">
+	<monogr>
+		<title level="m" type="main">La-Proteina: Atomistic protein generation via partially latent flow matching</title>
+		<author>
+			<persName><forename type="first">T</forename><surname>Geffner</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2507.09466</idno>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b10">
+	<monogr>
+		<title level="m" type="main">Scaling atomistic protein binder design with generative pretraining and test-time compute</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>Didi</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2603.27950</idno>
+		<ptr target="https://doi.org/10.48550/arXiv.2603.27950" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b11">
+	<monogr>
+		<title level="m" type="main">Fold-Conditioned de novo binder design via AlphaFold2-Multimer hallucination</title>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">R</forename><surname>Rustamov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">Y</forename><surname>Baev</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.07.02.662497</idno>
+		<ptr target="https://doi.org/10.1101/2025.07.02.662497" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b12">
+	<monogr>
+		<title level="m" type="main">Protein hunter: Exploiting structure hallucination within diffusion for protein design</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Cho</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Rangel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Bhardwaj</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ovchinnikov</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.10.10.681530</idno>
+		<ptr target="https://doi.org/10.1101/2025.10.10.681530" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b13">
+	<monogr>
+		<title level="m" type="main">De novo design of high-affinity protein binders with AlphaProteo</title>
+		<author>
+			<persName><forename type="first">V</forename><surname>Zambaldi</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2409.08022</idno>
+		<ptr target="https://doi.org/10.48550/arXiv.2409.08022" />
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b14">
+	<analytic>
+		<title level="a" type="main">Illuminating protein space with a programmable generative model</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">B</forename><surname>Ingraham</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-023-06728-8</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">623</biblScope>
+			<biblScope unit="page" from="1070" to="1078" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b15">
+	<analytic>
+		<title level="a" type="main">Robust deep learning-based protein sequence design using ProteinMPNN</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Dauparas</surname></persName>
+		</author>
+		<idno type="DOI">10.1126/science.add2187</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Science</title>
+		<imprint>
+			<biblScope unit="volume">378</biblScope>
+			<biblScope unit="page" from="49" to="56" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b16">
+	<monogr>
+		<title level="m" type="main">Ensemble-conditioned protein sequence design with Caliby</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">W</forename><surname>Shuai</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">T</forename><surname>Lu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Bhatti</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Kouba</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P.-S</forename><surname>Huang</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.09.30.679633</idno>
+		<ptr target="https://doi.org/10.1101/2025.09.30.679633" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b17">
+	<analytic>
+		<title level="a" type="main">Highly accurate protein structure prediction with AlphaFold</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Jumper</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-021-03819-2</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">596</biblScope>
+			<biblScope unit="page" from="583" to="589" />
+			<date type="published" when="2021">2021</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b18">
+	<monogr>
+		<title level="m" type="main">Protein complex prediction with AlphaFold-Multimer</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Evans</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2021.10.04.463034</idno>
+		<ptr target="https://doi.org/10.1101/2021.10.04" />
+		<imprint>
+			<date type="published" when="2021">2021</date>
+			<biblScope unit="volume">463034</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b19">
+	<analytic>
+		<title level="a" type="main">Accurate structure prediction of biomolecular interactions with AlphaFold 3</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Abramson</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-024-07487-w</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">630</biblScope>
+			<biblScope unit="page" from="493" to="500" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b20">
+	<analytic>
+		<title level="a" type="main">Improving de novo protein binder design with deep learning</title>
+		<author>
+			<persName><forename type="first">N</forename><forename type="middle">R</forename><surname>Bennett</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41467-023-38328-5</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Communications</title>
+		<imprint>
+			<biblScope unit="volume">14</biblScope>
+			<biblScope unit="page">2625</biblScope>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b21">
+	<monogr>
+		<title level="m" type="main">Predicting experimental success in de novo binder design: A Meta-Analysis of 3,766 experimentally characterised binders</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">D</forename><surname>Overath</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.08.14.670059</idno>
+		<ptr target="https://doi.org/10.1101/2025.08.14.670059" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b22">
+	<analytic>
+		<title level="a" type="main">Massively parallel de novo protein design for targeted therapeutics</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Chevalier</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/nature23912</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">550</biblScope>
+			<biblScope unit="page" from="74" to="79" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b23">
+	<analytic>
+		<title level="a" type="main">Design of protein-binding proteins from the target structure alone</title>
+		<author>
+			<persName><forename type="first">L</forename><surname>Cao</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-022-04654-9</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">605</biblScope>
+			<biblScope unit="page" from="551" to="560" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b24">
+	<analytic>
+		<title level="a" type="main">Autonomous chemical research with large language models</title>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">A</forename><surname>Boiko</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">R</forename><surname>Macknight</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Kline</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">G</forename><surname>Gomes</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-023-06792-0</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">624</biblScope>
+			<biblScope unit="page" from="570" to="578" />
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b25">
+	<analytic>
+		<title level="a" type="main">Augmenting large language models with chemistry tools</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Bran</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename></persName>
+		</author>
+		<idno type="DOI">10.1038/s42256-024-00832-8</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Machine Intelligence</title>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="page" from="525" to="535" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b26">
+	<analytic>
+		<title level="a" type="main">The virtual lab of AI agents designs new SARS-CoV-2 nanobodies</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>Swanson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Wu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">N</forename><forename type="middle">L</forename><surname>Bulaong</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">E</forename><surname>Pak</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Zou</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-025-09442-9</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">646</biblScope>
+			<biblScope unit="page" from="716" to="723" />
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b27">
+	<analytic>
+		<title level="a" type="main">Accelerating scientific discovery with Co-Scientist</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Gottweis</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-026-10644-y</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">655</biblScope>
+			<biblScope unit="page" from="487" to="496" />
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b28">
+	<analytic>
+		<title level="a" type="main">ProtAgents: Protein discovery via large language model multi-agent collaborations combining physics and machine learning</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Ghafarollahi</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">J</forename><surname>Buehler</surname></persName>
+		</author>
+		<idno type="DOI">10.1039/d4dd00013g</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Digital Discovery</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<biblScope unit="page" from="1389" to="1409" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b29">
+	<monogr>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://www.adaptyvbio.com/blog/agents-vs-humans" />
+		<title level="m">Can LLMs design proteins? How AI agents tied 10 human teams at designing TREM2 binders</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b30">
+	<monogr>
+		<title level="m" type="main">Adaptyv x muni hackathon: AI agents vs humans</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">&amp;</forename><surname>Muni</surname></persName>
+		</author>
+		<ptr target="https://proteinbase.com/collections/adaptyv-x-muni-hackathon-ai-agents-vs-humans" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note>ProteinBase collection</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b31">
+	<monogr>
+		<title level="m" type="main">Muni Proteina-Complexa auto research (Proteinbase collection muni-proteina-complex-auto-research</title>
+		<ptr target="https://proteinbase.com/collections/muni-proteina-complex-auto-research" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b32">
+	<monogr>
+		<title level="m" type="main">AutoBinder agent: An MCP-based agent for end-to-end protein binder design</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Ge</surname></persName>
+		</author>
+		<idno type="DOI">10.48550/arXiv.2602.00019</idno>
+		<ptr target="https://doi.org/10.48550/arXiv.2602.00019" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b33">
+	<monogr>
+		<title level="m" type="main">Open Intelligence Hub: An autonomous LLM-agent platform for computational binder design and conjugation-aware prioritization of antibody-drug conjugates</title>
+		<author>
+			<persName><forename type="first">G</forename><surname>Liu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>He</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Sun</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">F</forename><surname>Chen</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="DOI">10.64898/2026.04.21.719907</idno>
+		<ptr target="https://doi.org/10.64898/2026.04.21.719907" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b34">
+	<monogr>
+		<idno type="DOI">10.48550/arXiv.2603.29727</idno>
+		<ptr target="https://doi.org/10.48550/arXiv.2603.29727" />
+		<title level="m">Latent-Y: A lab-validated autonomous agent for de novo drug design</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+		<respStmt>
+			<orgName>Latent Labs Team</orgName>
+		</respStmt>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b35">
+	<monogr>
+		<title level="m" type="main">Driving the Boltz API with agents and integration with Claude Science</title>
+		<author>
+			<persName><surname>Boltz</surname></persName>
+		</author>
+		<ptr target="https://boltz.bio/boltz-claude" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b36">
+	<monogr>
+		<title level="m" type="main">Language modeling materializes a world model of protein biology</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Candido</surname></persName>
+		</author>
+		<idno type="DOI">10.64898/2026.06.03.729735</idno>
+		<ptr target="https://doi.org/10.64898/2026.06.03.729735" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b37">
+	<monogr>
+		<author>
+			<persName><surname>Biohub</surname></persName>
+		</author>
+		<ptr target="https://huggingface.co/biohub/ESMFold2" />
+		<title level="m">ESMFold2 and ESMFold2-Fast: Model weights and the esm inference package</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b38">
+	<monogr>
+		<title level="m" type="main">Science Team et al. Protenix -advancing structure prediction through a comprehensive Al-phaFold3 reproduction</title>
+		<author>
+			<persName><forename type="first">Aml</forename><surname>Bytedance</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Ai</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.01.08.631967</idno>
+		<ptr target="https://doi.org/10.1101/2025.01.08.631967" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b39">
+	<monogr>
+		<title level="m" type="main">Protenix-v2: Broadening the reach of structure prediction and biomolecular design</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Zhang</surname></persName>
+		</author>
+		<idno type="DOI">10.64898/2026.04.10.717613</idno>
+		<ptr target="https://doi.org/10.64898/2026.04.10.717613" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b40">
+	<monogr>
+		<title level="m" type="main">Rēs ipSAE loquuntur: What&apos;s wrong with AlphaFold&apos;s ipTM score and how to fix it</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">L</forename><surname>Dunbrack</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.02.10.637595</idno>
+		<ptr target="https://doi.org/10.1101/2025.02.10.637595" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b41">
+	<analytic>
+		<title level="a" type="main">DockQ: A quality measure for Protein-Protein docking models</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Basu</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Wallner</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0161879</idno>
+	</analytic>
+	<monogr>
+		<title level="j">PLOS ONE</title>
+		<imprint>
+			<biblScope unit="volume">11</biblScope>
+			<biblScope unit="page">161879</biblScope>
+			<date type="published" when="2016">2016</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b42">
+	<analytic>
+		<title level="a" type="main">ColabFold: Making protein folding accessible to all</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Mirdita</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41592-022-01488-1</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Methods</title>
+		<imprint>
+			<biblScope unit="volume">19</biblScope>
+			<biblScope unit="page" from="679" to="682" />
+			<date type="published" when="2022">2022</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b43">
+	<monogr>
+		<title level="m" type="main">Boltz-1 democratizing biomolecular interaction modeling</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Wohlwend</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2024.11.19.624167</idno>
+		<ptr target="https://doi.org/10.1101/2024.11.19.624167" />
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b44">
+	<analytic>
+		<title level="a" type="main">UniProt: The universal protein knowledgebase in 2025</title>
+		<idno type="DOI">10.1093/nar/gkae1010</idno>
+	</analytic>
+	<monogr>
+		<title level="m">The UniProt Consortium</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">53</biblScope>
+			<biblScope unit="page">617</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b45">
+	<monogr>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://www.adaptyvbio.com/blog/benchbb/" />
+		<title level="m">Introducing BenchBB and the community paper of the Protein Design Competition</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b46">
+	<analytic>
+		<ptr target="https://www.adaptyvbio.com/blog/po101" />
+	</analytic>
+	<monogr>
+		<title level="m">Insights from the literature</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="volume">101</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b47">
+	<monogr>
+		<title level="m" type="main">Protein optimization 102: Lessons from the protein design competition (EGFR round 1 results</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://www.adaptyvbio.com/blog/po102/" />
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b48">
+	<monogr>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://www.adaptyvbio.com/blog/po103" />
+		<title level="m">Protein optimization 103: Racing to the top 100</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b49">
+	<monogr>
+		<title level="m" type="main">Protein design competition: Has binder design been solved?</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://www.adaptyvbio.com/blog/po10" />
+		<imprint/>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b50">
+	<monogr>
+		<title/>
+		<author>
+			<persName><forename type="first">/</forename></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b51">
+	<monogr>
+		<title level="m" type="main">Crowdsourced protein design: Lessons from the Adaptyv EGFR binder competition</title>
+		<author>
+			<persName><forename type="first">T.-S</forename><surname>Cotet</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.04.17.648362</idno>
+		<ptr target="https://doi.org/10.1101/2025.04.17.648362" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b52">
+	<monogr>
+		<title level="m" type="main">Adaptyv EGFR competition round 1 (Proteinbase collection adaptyv-egfr-competition-round-1)</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="//proteinbase.com/collections/adaptyv-egfr-competition-round-1" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+	<note>ht tps</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b53">
+	<analytic>
+		<title/>
+		<ptr target="https://proteinbase.com/collections/adaptyv-egfr-competition-round-2" />
+	</analytic>
+	<monogr>
+		<title level="j">Adaptyv Bio. Adaptyv EGFR binder design competition rounds</title>
+		<imprint>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="issue">2</biblScope>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b54">
+	<monogr>
+		<title level="m" type="main">Case study: Designing modular protein sensors using BindCraft</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://www.adaptyvbio.com/blog/mbp" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b55">
+	<monogr>
+		<ptr target="https://proteinbase.com/competitions/bioarena-adaptyv-trem2" />
+		<title level="m">bioArena &amp; Adaptyv Bio. bioArena x Adaptyv hackathon: AI agents for TREM2 binder design</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note>ProteinBase competition page</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b56">
+	<monogr>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://proteinbase.com/competitions/epfl-adaptyv-myostatin" />
+		<title level="m">EPFL Protein Design Week x Adaptyv: Myostatin (GDF-8) binder design</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b57">
+	<monogr>
+		<title level="m" type="main">GEM x Adaptyv Bio 2026 RBX1 binder design competition</title>
+		<ptr target="https://www.gembio.ai/gemadaptyv" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+			<publisher>GEM Workshop &amp; Adaptyv Bio</publisher>
+			<biblScope unit="page">2026</biblScope>
+		</imprint>
+	</monogr>
+	<note>announcement page</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b58">
+	<monogr>
+		<title level="m" type="main">GEM x Adaptyv: RBX1 binder design competition, results</title>
+		<ptr target="https://proteinbase.com/collections/gem-x-adaptyv-rbx1-binder-design-competition-results" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+			<publisher>GEM Workshop &amp; Adaptyv Bio</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b59">
+	<monogr>
+		<ptr target="https://proteinbase.com/competitions/gem-adaptyv-rbx1" />
+		<title level="m">GEM x Adaptyv: RBX1 binder design competition</title>
+		<imprint>
+			<publisher>GEM Workshop &amp; Adaptyv Bio</publisher>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+	<note>ProteinBase competition page</note>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b60">
+	<monogr>
+		<title level="m" type="main">What happened in the Nipah protein design competition so far</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://www.adaptyvbio.com/blog/nipah-submissions/" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b61">
+	<monogr>
+		<title level="m" type="main">Nipah binder competition (competition page, ProteinBase</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://proteinbase.com/competitions/adaptyv-nipah-competition" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b62">
+	<monogr>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://proteinbase.com/collections/nipah-binder-competition-results" />
+		<title level="m">Nipah competition results</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b63">
+	<monogr>
+		<title level="m" type="main">RFdiffusion re-validation collection</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://proteinbase.com/collections/rfdiffusion-re-validation" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b64">
+	<monogr>
+		<title level="m" type="main">BindCraft v1 re-validation collection</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://proteinbase.com/collections/bindcraft1-revalidation" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b65">
+	<monogr>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://proteinbase.com/collections/boltzgen-release" />
+		<title level="m">BoltzGen release designs collection</title>
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b66">
+	<monogr>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Proteinbase</surname></persName>
+		</author>
+		<ptr target="https://proteinbase.com/" />
+		<title level="m">The home of protein design data</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b67">
+	<monogr>
+		<author>
+			<persName><forename type="first">Google</forename><surname>Deepmind</surname></persName>
+		</author>
+		<ptr target="https://deepmind.google/blog/alphaproteo-generates-novel-proteins-for-biology-and-health-research/" />
+		<title level="m">AlphaProteo generates novel proteins for biology and health research</title>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b68">
+	<analytic>
+		<title level="a" type="main">UniRef clusters: A comprehensive and scalable alternative for improving sequence similarity searches</title>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">E</forename><surname>Suzek</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/bioinformatics/btu739</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Bioinformatics</title>
+		<imprint>
+			<biblScope unit="volume">31</biblScope>
+			<biblScope unit="page" from="926" to="932" />
+			<date type="published" when="2014">2014</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b69">
+	<monogr>
+		<title level="m" type="main">Boltz-2: Towards accurate and efficient binding affinity prediction</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Passaro</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.06.14.659707</idno>
+		<ptr target="https://doi.org/10.1101/2025.06.14" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+			<biblScope unit="page">659707</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b70">
+	<monogr>
+		<title level="m" type="main">Chai-1: Decoding the molecular interactions of life</title>
+		<author>
+			<persName><forename type="first">Chai</forename><surname>Discovery</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2024.10.10.615955</idno>
+		<ptr target="https://doi.org/10.1101/2024.10.10" />
+		<imprint>
+			<date type="published" when="2024">2024</date>
+			<biblScope unit="page">615955</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b71">
+	<monogr>
+		<title level="m" type="main">The OpenFold3 Team. OpenFold3-preview. Software release</title>
+		<idno type="DOI">10.5281/zenodo.19485145</idno>
+		<ptr target="https://doi.org/10.5281/zenodo.19485145" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b72">
+	<monogr>
+		<title level="m" type="main">Accelerating biomolecular modeling with AtomWorks and RF3</title>
+		<author>
+			<persName><forename type="first">N</forename><surname>Corley</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.08.14.670328</idno>
+		<ptr target="https://doi.org/10.1101/2025.08.14.670328" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b73">
+	<monogr>
+		<idno type="DOI">10.48550/arXiv.2607.03787</idno>
+		<ptr target="https://doi.org/10.48550/arXiv.2607.03787" />
+		<title level="m">Aureka AI OpenDDE Project. Folding, reasoning, and scaling with open-source drug discovery engine</title>
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b74">
+	<monogr>
+		<title level="m" type="main">AlphaFold3-architecture JAX inference code with ported OpenFold3 weights</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Ovchinnikov</surname></persName>
+		</author>
+		<ptr target="https://github.com/sokrypton/alphafold3" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b75">
+	<monogr>
+		<title level="m" type="main">Mosaic: Composable protein design by gradient optimisation through structure predictors</title>
+		<author>
+			<persName><forename type="first">Escalante</forename><surname>Bio</surname></persName>
+		</author>
+		<ptr target="https://github.com/escalante-bio/mosaic" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b76">
+	<monogr>
+		<title level="m" type="main">HalluDesign: Protein optimization and de novo design via iterative structure hallucination and sequence design</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Fang</surname></persName>
+		</author>
+		<idno type="DOI">10.1101/2025.11.08.686881</idno>
+		<ptr target="https://doi.org/10.1101/2025.11.08.686881" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b77">
+	<analytic>
+		<title level="a" type="main">De novo design of high-affinity binders of bioactive helical peptides</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Vázquez Torres</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-023-06953-1</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">626</biblScope>
+			<biblScope unit="page" from="435" to="442" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b78">
+	<analytic>
+		<title level="a" type="main">Computational design of soluble and functional membrane protein analogues</title>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">A</forename><surname>Goverde</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-024-07601-y</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">631</biblScope>
+			<biblScope unit="page" from="449" to="458" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b79">
+	<monogr>
+		<title level="m" type="main">ESM cambrian: Revealing the mysteries of proteins with unsupervised learning</title>
+		<author>
+			<persName><surname>Evolutionaryscale</surname></persName>
+		</author>
+		<ptr target="https://www.evolutionaryscale.ai/blog/esm-cambrian" />
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b80">
+	<analytic>
+		<title level="a" type="main">Dictionary of protein secondary structure: Pattern recognition of hydrogen-bonded and geometrical features</title>
+		<author>
+			<persName><forename type="first">W</forename><surname>Kabsch</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">C</forename><surname>Sander</surname></persName>
+		</author>
+		<idno type="DOI">10.1002/bip.360221211</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Biopolymers</title>
+		<imprint>
+			<biblScope unit="volume">22</biblScope>
+			<biblScope unit="page" from="2577" to="2637" />
+			<date type="published" when="1983">1983</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b81">
+	<analytic>
+		<title level="a" type="main">Unmasking AlphaFold to integrate experiments and predictions in multimeric complexes</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Mirabello</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Wallner</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Nystedt</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Azinas</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Carroni</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41467-024-52951-w</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Communications</title>
+		<imprint>
+			<biblScope unit="volume">15</biblScope>
+			<biblScope unit="page">8724</biblScope>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b82">
+	<monogr>
+		<title level="m" type="main">IPSAE: Code for the ipSAE interface score</title>
+		<author>
+			<persName><forename type="first">Dunbrack</forename><surname>Lab</surname></persName>
+		</author>
+		<ptr target="https://github.com/DunbrackLab/IPSAE" />
+		<imprint>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b83">
+	<analytic>
+		<title level="a" type="main">DockQ v2: Improved automatic quality measure for protein multimers, nucleic acids, and small molecules</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Mirabello</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><surname>Wallner</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/bioinformatics/btae586</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Bioinformatics</title>
+		<imprint>
+			<biblScope unit="volume">40</biblScope>
+			<biblScope unit="page">586</biblScope>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b84">
+	<analytic>
+		<title level="a" type="main">MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Steinegger</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Söding</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/nbt.3988</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Biotechnology</title>
+		<imprint>
+			<biblScope unit="volume">35</biblScope>
+			<biblScope unit="page" from="1026" to="1028" />
+			<date type="published" when="2017">2017</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b85">
+	<analytic>
+		<title level="a" type="main">TM-align: A protein structure alignment algorithm based on the TM-score</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Zhang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Skolnick</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/nar/gki524</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nucleic Acids Research</title>
+		<imprint>
+			<biblScope unit="volume">33</biblScope>
+			<biblScope unit="page" from="2302" to="2309" />
+			<date type="published" when="2005">2005</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b86">
+	<analytic>
+		<title level="a" type="main">Fast and accurate protein structure search with Foldseek</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Kempen</surname></persName>
+		</author>
+		<author>
+			<persName><surname>Van</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41587-023-01773-0</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Biotechnology</title>
+		<imprint>
+			<biblScope unit="volume">42</biblScope>
+			<biblScope unit="page" from="243" to="246" />
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b87">
+	<monogr>
+		<title level="m" type="main">AlphaFold 3 inference pipeline (source code and model parameters on request)</title>
+		<author>
+			<persName><forename type="first">Google</forename><surname>Deepmind</surname></persName>
+		</author>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b88">
+	<analytic>
+		<title level="a" type="main">Macromolecular modeling and design in Rosetta: Recent methods and frameworks</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">K</forename><surname>Leman</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41592-020-0848-2</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Methods</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="page" from="665" to="680" />
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b89">
+	<analytic>
+		<title level="a" type="main">PyRosetta: A script-based interface for implementing molecular modeling algorithms using Rosetta</title>
+		<author>
+			<persName><forename type="first">S</forename><surname>Chaudhury</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Lyskov</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">J</forename><surname>Gray</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/bioinformatics/btq007</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Bioinformatics</title>
+		<imprint>
+			<biblScope unit="volume">26</biblScope>
+			<biblScope unit="page" from="689" to="691" />
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b90">
+	<analytic>
+		<title level="a" type="main">Simulating 500 million years of evolution with a language model</title>
+		<author>
+			<persName><forename type="first">T</forename><surname>Hayes</surname></persName>
+		</author>
+		<idno type="DOI">10.1126/science.ads0018</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Science</title>
+		<imprint>
+			<biblScope unit="volume">387</biblScope>
+			<biblScope unit="page" from="850" to="858" />
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b91">
+	<analytic>
+		<title level="a" type="main">Analyzing a kinetic titration series using affinity biosensors</title>
+		<author>
+			<persName><forename type="first">R</forename><surname>Karlsson</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">S</forename><surname>Katsamba</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">H</forename><surname>Nordin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">E</forename><surname>Pol</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">G</forename><surname>Myszka</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.ab.2005.09.034</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Analytical Biochemistry</title>
+		<imprint>
+			<biblScope unit="volume">349</biblScope>
+			<biblScope unit="page" from="136" to="147" />
+			<date type="published" when="2006">2006</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b92">
+	<analytic>
+		<title level="a" type="main">Label-Free Detection of Biomolecular Interactions Using BioLayer Interferometry for Kinetic Characterization</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Concepcion</surname></persName>
+		</author>
+		<idno type="DOI">10.2174/138620709789104915</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Combinatorial Chemistry &amp; High Throughput Screening</title>
+		<imprint>
+			<biblScope unit="volume">12</biblScope>
+			<biblScope unit="page" from="791" to="800" />
+			<date type="published" when="2009">2009</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b93">
+	<analytic>
+		<title level="a" type="main">Statistical Aspects of the Analysis of Data From Retrospective Studies of Disease</title>
+		<author>
+			<persName><forename type="first">N</forename><surname>Mantel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">W</forename><surname>Haenszel</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/jnci/22.4.719</idno>
+	</analytic>
+	<monogr>
+		<title level="j">JNCI: Journal of the National Cancer Institute</title>
+		<imprint>
+			<biblScope unit="volume">22</biblScope>
+			<biblScope unit="page" from="719" to="748" />
+			<date type="published" when="1959">1959</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b94">
+	<analytic>
+		<title level="a" type="main">Chi-square tests with one degree of freedom; extensions of the Mantel-Haenszel procedure</title>
+		<author>
+			<persName><forename type="first">N</forename><surname>Mantel</surname></persName>
+		</author>
+		<idno type="DOI">10.1080/01621459.1963.10500879</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of the American Statistical Association</title>
+		<imprint>
+			<biblScope unit="volume">58</biblScope>
+			<biblScope unit="page" from="690" to="700" />
+			<date type="published" when="1963">1963</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b95">
+	<analytic>
+		<title level="a" type="main">SciPy 1.0: fundamental algorithms for scientific computing in Python</title>
+		<author>
+			<persName><forename type="first">P</forename><surname>Virtanen</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41592-019-0686-2</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Methods</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="page" from="261" to="272" />
+			<date type="published" when="2020">2020</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b96">
+	<analytic>
+		<title level="a" type="main">Scikit-learn: Machine learning in Python</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Pedregosa</surname></persName>
+		</author>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Machine Learning Research</title>
+		<imprint>
+			<biblScope unit="volume">12</biblScope>
+			<biblScope unit="page" from="2825" to="2830" />
+			<date type="published" when="2011">2011</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b97">
+	<analytic>
+		<title level="a" type="main">Biopython: freely available Python tools for computational molecular biology and bioinformatics</title>
+		<author>
+			<persName><forename type="first">P</forename><forename type="middle">J A</forename><surname>Cock</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/bioinformatics/btp163</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Bioinformatics</title>
+		<imprint>
+			<biblScope unit="volume">25</biblScope>
+			<biblScope unit="page" from="1422" to="1423" />
+			<date type="published" when="2009">2009</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b98">
+	<analytic>
+		<title level="a" type="main">Matplotlib: A 2D Graphics Environment</title>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">D</forename><surname>Hunter</surname></persName>
+		</author>
+		<idno type="DOI">10.1109/MCSE.2007.55</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Computing in Science &amp; Engineering</title>
+		<imprint>
+			<biblScope unit="volume">9</biblScope>
+			<biblScope unit="page" from="90" to="95" />
+			<date type="published" when="2007">2007</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b99">
+	<analytic>
+		<title level="a" type="main">The structure of tumor necrosis factor-α at 2.6 Å resolution</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">J</forename><surname>Eck</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">R</forename><surname>Sprang</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/s0021-9258(18)71533-0</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Biological Chemistry</title>
+		<imprint>
+			<biblScope unit="volume">264</biblScope>
+			<biblScope unit="page" from="17595" to="17605" />
+			<date type="published" when="1989">1989</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b100">
+	<analytic>
+		<title level="a" type="main">Vascular endothelial growth factor: Crystal structure and functional mapping of the kinase domain receptor binding site</title>
+		<author>
+			<persName><forename type="first">Y</forename><forename type="middle">A</forename><surname>Muller</surname></persName>
+		</author>
+		<idno type="DOI">10.1073/pnas.94.14.7192</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Proceedings of the National Academy of Sciences</title>
+		<imprint>
+			<biblScope unit="volume">94</biblScope>
+			<biblScope unit="page" from="7192" to="7197" />
+			<date type="published" when="1997">1997</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b101">
+	<analytic>
+		<title level="a" type="main">Structure of the human myostatin precursor and determinants of growth factor latency</title>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">R</forename><surname>Cotton</surname></persName>
+		</author>
+		<idno type="DOI">10.15252/embj.201797883</idno>
+	</analytic>
+	<monogr>
+		<title level="j">The EMBO Journal</title>
+		<imprint>
+			<biblScope unit="volume">37</biblScope>
+			<biblScope unit="page" from="367" to="383" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b102">
+	<analytic>
+		<title level="a" type="main">Molecular characterization of latent GDF8 reveals mechanisms of activation</title>
+		<author>
+			<persName><forename type="first">R</forename><forename type="middle">G</forename><surname>Walker</surname></persName>
+		</author>
+		<idno type="DOI">10.1073/pnas.1714622115</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Proceedings of the National Academy of Sciences</title>
+		<imprint>
+			<biblScope unit="volume">115</biblScope>
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b103">
+	<analytic>
+		<title level="a" type="main">Structure of the complex of human programmed death 1, PD-1, and its ligand PD-L1</title>
+		<author>
+			<persName><forename type="first">K</forename><forename type="middle">M</forename><surname>Zak</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.str.2015.09.010</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Structure</title>
+		<imprint>
+			<biblScope unit="volume">23</biblScope>
+			<biblScope unit="page" from="2341" to="2348" />
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b104">
+	<monogr>
+		<title level="m" type="main">Neurodegenerative disease mutations in TREM2 reveal a functional surface and distinct loss-offunction mechanisms</title>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">L</forename><surname>Kober</surname></persName>
+		</author>
+		<idno type="DOI">10.7554/eLife.20391</idno>
+		<imprint>
+			<date type="published" when="2016">2016</date>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="page">20391</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b105">
+	<analytic>
+		<title level="a" type="main">Structural and biophysical studies of the human IL-7/IL-7Rα complex</title>
+		<author>
+			<persName><forename type="first">C</forename><forename type="middle">A</forename><surname>Mcelroy</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">A</forename><surname>Dohm</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">T R</forename><surname>Walsh</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.str.2008.10.019</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Structure</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="page" from="54" to="65" />
+			<date type="published" when="2009">2009</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b106">
+	<analytic>
+		<title level="a" type="main">Crystal structure of nerve growth factor in complex with the ligand-binding domain of the TrkA receptor</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Wiesmann</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">H</forename><surname>Ultsch</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><forename type="middle">H</forename><surname>Bass</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">A</forename><forename type="middle">M</forename><surname>Vos</surname></persName>
+		</author>
+		<author>
+			<persName><surname>De</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/43705</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">401</biblScope>
+			<biblScope unit="page" from="184" to="188" />
+			<date type="published" when="1999">1999</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b107">
+	<analytic>
+		<title level="a" type="main">Crystal structure of the complex of human epidermal growth factor and receptor extracellular domains</title>
+		<author>
+			<persName><forename type="first">H</forename><surname>Ogiso</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/S0092-8674(02)00963-7</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Cell</title>
+		<imprint>
+			<biblScope unit="volume">110</biblScope>
+			<biblScope unit="page" from="775" to="787" />
+			<date type="published" when="2002">2002</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b108">
+	<analytic>
+		<title level="a" type="main">Structural basis of Nipah and Hendra virus attachment to their cell-surface receptor ephrin-B2</title>
+		<author>
+			<persName><forename type="first">T</forename><forename type="middle">A</forename><surname>Bowden</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/nsmb.1435</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Structural &amp; Molecular Biology</title>
+		<imprint>
+			<biblScope unit="volume">15</biblScope>
+			<biblScope unit="page" from="567" to="572" />
+			<date type="published" when="2008">2008</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b109">
+	<analytic>
+		<title level="a" type="main">Host cell recognition by the henipaviruses: Crystal structures of the Nipah g attachment glycoprotein and its complex with ephrin-B3</title>
+		<author>
+			<persName><forename type="first">K</forename><surname>Xu</surname></persName>
+		</author>
+		<idno type="DOI">10.1073/pnas.0804797105</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Proceedings of the National Academy of Sciences</title>
+		<imprint>
+			<biblScope unit="volume">105</biblScope>
+			<biblScope unit="page" from="9953" to="9958" />
+			<date type="published" when="2008">2008</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b110">
+	<analytic>
+		<title level="a" type="main">Structural basis for apoptosis inhibition by Epstein-Barr virus BHRF1</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Kvansakul</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.ppat.1001236</idno>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS Pathogens</title>
+		<imprint>
+			<biblScope unit="volume">6</biblScope>
+			<biblScope unit="page">1001236</biblScope>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b111">
+	<analytic>
+		<title level="a" type="main">Structure of the Cul1-Rbx1-Skp1-F-box Skp2 SCF ubiquitin ligase complex</title>
+		<author>
+			<persName><forename type="first">N</forename><surname>Zheng</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/416703a</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">416</biblScope>
+			<biblScope unit="page" from="703" to="709" />
+			<date type="published" when="2002">2002</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b112">
+	<analytic>
+		<title level="a" type="main">A Cas9-guide RNA complex preorganized for target DNA recognition</title>
+		<author>
+			<persName><forename type="first">F</forename><surname>Jiang</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">K</forename><surname>Zhou</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><surname>Ma</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">S</forename><surname>Gressel</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">A</forename><surname>Doudna</surname></persName>
+		</author>
+		<idno type="DOI">10.1126/science.aab1452</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Science</title>
+		<imprint>
+			<biblScope unit="volume">348</biblScope>
+			<biblScope unit="page" from="1477" to="1481" />
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b113">
+	<analytic>
+		<title level="a" type="main">High-Affinity inhibitors of human NAD+-dependent 15-Hydroxyprostaglandin dehydrogenase: Mechanisms of inhibition and Structure-Activity relationships</title>
+		<author>
+			<persName><forename type="first">F</forename><forename type="middle">H</forename><surname>Niesen</surname></persName>
+		</author>
+		<idno type="DOI">10.1371/journal.pone.0013719</idno>
+	</analytic>
+	<monogr>
+		<title level="j">PLoS ONE</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="page">13719</biblScope>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b114">
+	<monogr>
+		<title level="m" type="main">De novo designed beta barrel fold BBF-14. Protein Data Bank entry 9HAG</title>
+		<author>
+			<persName><forename type="first">M</forename><surname>Pacesa</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">B</forename><forename type="middle">E</forename><surname>Correia</surname></persName>
+		</author>
+		<idno type="DOI">10.2210/pdb9hag/pdb</idno>
+		<imprint>
+			<date type="published" when="2024">2024</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b115">
+	<analytic>
+		<title level="a" type="main">Extensive features of tight oligosaccharide binding revealed in high-resolution structures of the maltodextrin transport/chemosensory receptor</title>
+		<author>
+			<persName><forename type="first">F</forename><forename type="middle">A</forename><surname>Quiocho</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><forename type="middle">C</forename><surname>Spurlino</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">L</forename><forename type="middle">E</forename><surname>Rodseth</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/S0969-2126(97)00253-0</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Structure</title>
+		<imprint>
+			<biblScope unit="volume">5</biblScope>
+			<biblScope unit="page" from="997" to="1015" />
+			<date type="published" when="1997">1997</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b116">
+	<analytic>
+		<title level="a" type="main">Solution of the structure of the TNF-TNFR2 complex</title>
+		<author>
+			<persName><forename type="first">Y</forename><surname>Mukai</surname></persName>
+		</author>
+		<idno type="DOI">10.1126/scisignal.2000954</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Science Signaling</title>
+		<imprint>
+			<biblScope unit="volume">3</biblScope>
+			<date type="published" when="2010">2010</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b117">
+	<analytic>
+		<title level="a" type="main">Molecular basis for the loss-of-function effects of the alzheimer&apos;s disease-associated R47H variant of the immune receptor TREM2</title>
+		<author>
+			<persName><forename type="first">A</forename><surname>Sudom</surname></persName>
+		</author>
+		<idno type="DOI">10.1074/jbc.RA118.002352</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Journal of Biological Chemistry</title>
+		<imprint>
+			<biblScope unit="volume">293</biblScope>
+			<biblScope unit="page" from="12634" to="12646" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b118">
+	<analytic>
+		<title level="a" type="main">Structural and mechanistic insights into nerve growth factor interactions with the TrkA and p75 receptors</title>
+		<author>
+			<persName><forename type="first">T</forename><surname>Wehrman</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.neuron.2006.09.034</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Neuron</title>
+		<imprint>
+			<biblScope unit="volume">53</biblScope>
+			<biblScope unit="page" from="25" to="38" />
+			<date type="published" when="2007">2007</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b119">
+	<analytic>
+		<title level="a" type="main">Crystal structure at 1.7 Å resolution of VEGF in complex with domain 2 of the Flt-1 receptor</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Wiesmann</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/s0092-8674(00)80456-0</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Cell</title>
+		<imprint>
+			<biblScope unit="volume">91</biblScope>
+			<biblScope unit="page" from="695" to="704" />
+			<date type="published" when="1997">1997</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b120">
+	<analytic>
+		<title level="a" type="main">Thermodynamic and structural description of allosterically regulated VEGFR-2 dimerization</title>
+		<author>
+			<persName><forename type="first">M</forename><forename type="middle">S</forename><surname>Brozzo</surname></persName>
+		</author>
+		<idno type="DOI">10.1182/blood-2011-11-390922</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Blood</title>
+		<imprint>
+			<biblScope unit="volume">119</biblScope>
+			<biblScope unit="page" from="1781" to="1788" />
+			<date type="published" when="2012">2012</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b121">
+	<analytic>
+		<title level="a" type="main">The Protein Data Bank</title>
+		<author>
+			<persName><forename type="first">H</forename><forename type="middle">M</forename><surname>Berman</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/nar/28.1.235</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nucleic Acids Research</title>
+		<imprint>
+			<biblScope unit="volume">28</biblScope>
+			<biblScope unit="page" from="235" to="242" />
+			<date type="published" when="2000">2000</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b122">
+	<monogr>
+		<title level="m" type="main">Adaptyv Bio &amp; EPFL Protein Design Week. GDF-8 challenge results (ProteinBase collection, 100 designs from EPFL Protein Design Week tested against the myostatin (GDF-8) latent complex</title>
+		<ptr target="https://proteinbase.com/collections/gdf-8-challenge-results" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b123">
+	<monogr>
+		<title level="m" type="main">Berlin Bio x Adaptyv: 15-PGDH binder design competition (ProteinBase collection, 117 designs from the Berlin Bio x AI hackathon tested against</title>
+		<author>
+			<persName><forename type="first">Adaptyv</forename><surname>Bio</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">&amp;</forename><surname>Berlin</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">Bio</forename></persName>
+		</author>
+		<ptr target="https://proteinbase.com/collections/berlin-bio-x-adaptyv-15-pgdh-binder-design-competition" />
+		<imprint>
+			<date type="published" when="2026">2026</date>
+			<biblScope unit="page">15</biblScope>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b124">
+	<analytic>
+		<title level="a" type="main">Adaptyv Bio &amp; muni. bioArena hackathon</title>
+		<ptr target="https://luma.com/a6t92ohv" />
+	</analytic>
+	<monogr>
+		<title level="m">Silico to In Vitro (TREM2 binder design</title>
+		<meeting><address><addrLine>San Francisco</addrLine></address></meeting>
+		<imprint>
+			<date type="published" when="2026-02">February 2026. 2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b125">
+	<analytic>
+		<title level="a" type="main">Anti-TNF therapy: Past, present and future</title>
+		<author>
+			<persName><forename type="first">C</forename><surname>Monaco</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">J</forename><surname>Nanchahal</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">P</forename><surname>Taylor</surname></persName>
+		</author>
+		<author>
+			<persName><forename type="first">M</forename><surname>Feldmann</surname></persName>
+		</author>
+		<idno type="DOI">10.1093/intimm/dxu102</idno>
+	</analytic>
+	<monogr>
+		<title level="j">International Immunology</title>
+		<imprint>
+			<biblScope unit="volume">27</biblScope>
+			<biblScope unit="page" from="55" to="62" />
+			<date type="published" when="2015">2015</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b126">
+	<analytic>
+		<title level="a" type="main">De novo design of a fluorescence-activating β-barrel</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Dou</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41586-018-0509-0</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature</title>
+		<imprint>
+			<biblScope unit="volume">561</biblScope>
+			<biblScope unit="page" from="485" to="491" />
+			<date type="published" when="2018">2018</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b127">
+	<analytic>
+		<title level="a" type="main">De novo design of small beta barrel proteins</title>
+		<author>
+			<persName><forename type="first">D</forename><forename type="middle">E</forename><surname>Kim</surname></persName>
+		</author>
+		<idno type="DOI">10.1073/pnas.2207974120</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Proceedings of the National Academy of Sciences</title>
+		<imprint>
+			<biblScope unit="volume">120</biblScope>
+			<biblScope unit="page">2207974120</biblScope>
+			<date type="published" when="2023">2023</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b128">
+	<analytic>
+		<title level="a" type="main">Improved protein binder design using β-pairing targeted RFdiffusion</title>
+		<author>
+			<persName><forename type="first">I</forename><surname>Sappington</surname></persName>
+		</author>
+		<idno type="DOI">10.1038/s41467-025-67866-3</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Nature Communications</title>
+		<imprint>
+			<biblScope unit="volume">17</biblScope>
+			<biblScope unit="page">1101</biblScope>
+			<date type="published" when="2026">2026</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+<biblStruct status="extracted" xml:id="b129">
+	<analytic>
+		<title level="a" type="main">De novo design protein binders for MBP and GST tags</title>
+		<author>
+			<persName><forename type="first">J</forename><surname>Zhou</surname></persName>
+		</author>
+		<idno type="DOI">10.1016/j.bbrc.2025.151322</idno>
+	</analytic>
+	<monogr>
+		<title level="j">Biochemical and Biophysical Research Communications</title>
+		<imprint>
+			<biblScope unit="volume">748</biblScope>
+			<biblScope unit="page">151322</biblScope>
+			<date type="published" when="2025">2025</date>
+		</imprint>
+	</monogr>
+</biblStruct>
+
+				</listBibl>
+			</div>
+		</back>
+	</text>
+</TEI>

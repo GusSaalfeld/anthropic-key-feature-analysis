@@ -1,0 +1,12 @@
+Coded features inside HTML blockquotes, Anthropic's articles (scripts/coding/blockquote_check.py, 2026-12-05)
+
+articles: 110 with text, 110 with a reference page; 21 contain blockquotes (77 blockquotes, 8 of them open with a quotation mark)
+first-person pronouns inside blockquotes: 171 of 8319 (2.1%)
+prediction modals inside blockquotes:     21 of 1564 (1.3%)
+
+Sampled will/we rows (Anthropic) inside a blockquote, by sheet id:
+  166 we [[we]]  2026-09-04 formalizing-fermats-last-theorem
+  230 we [[We]]  2026-10-20 claude-scorpion-toxin-binder-design
+
+Counts use the tagger's word lists approximately (contractions split as the tagger splits them); they are for
+sizing the problem, not exact tagger counts.

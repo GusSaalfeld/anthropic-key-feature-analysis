@@ -1,0 +1,148 @@
+﻿team,dimension,feature,side,mean_z,contribution
+alignment,1,[PRIV],+,-0.34,-0.34
+alignment,1,[THATD],+,-0.16,-0.16
+alignment,1,[CONT],+,-0.35,-0.35
+alignment,1,VPRT,+,-0.85,-0.85
+alignment,1,SPP2,+,-0.66,-0.66
+alignment,1,[PROD],+,-0.68,-0.68
+alignment,1,XX0,+,-0.41,-0.41
+alignment,1,DEMP,+,0.3,0.3
+alignment,1,EMPH,+,0.44,0.44
+alignment,1,FPP1,+,0.04,0.04
+alignment,1,PIT,+,0.78,0.78
+alignment,1,[BEMA],+,-1.61,-1.61
+alignment,1,CAUS,+,-0.17,-0.17
+alignment,1,DPAR,+,-0.49,-0.49
+alignment,1,INPR,+,-0.59,-0.59
+alignment,1,AMP,+,-0.43,-0.43
+alignment,1,POMD,+,1.22,1.22
+alignment,1,ANDC,+,1.05,1.05
+alignment,1,[STPR],+,-0.44,-0.44
+alignment,1,NN,-,1.34,-1.34
+alignment,1,AWL,-,1.78,-1.78
+alignment,1,PIN,-,-0.55,0.55
+alignment,1,TTR,-,0.58,-0.58
+alignment,1,JJ,-,0.89,-0.89
+alignment,2,VBD,+,-0.27,-0.27
+alignment,2,TPP3,+,-0.89,-0.89
+alignment,2,[PEAS],+,-0.98,-0.98
+alignment,2,[PUBV],+,-0.62,-0.62
+alignment,2,SYNE,+,-0.66,-0.66
+alignment,2,[PRESP],+,0.96,0.96
+alignment,3,[WHOBJ],+,-0.76,-0.76
+alignment,3,[WHSUB],+,-0.71,-0.71
+alignment,3,PHC,+,0.9,0.9
+alignment,3,NOMZ,+,1.87,1.87
+alignment,3,TIME,-,-0.67,0.67
+alignment,3,PLACE,-,0.4,-0.4
+alignment,3,RB,-,-1.39,1.39
+alignment,4,TO,+,0.97,0.97
+alignment,4,PRMD,+,-0.42,-0.42
+alignment,4,[SUAV],+,0.73,0.73
+alignment,4,COND,+,-0.36,-0.36
+alignment,4,NEMD,+,-0.62,-0.62
+alignment,4,[SPAU],+,-0.61,-0.61
+alignment,5,CONJ,+,2.98,2.98
+alignment,5,[PASS],+,-0.38,-0.38
+alignment,5,[WZPAST],+,-0.08,-0.08
+alignment,5,OSUB,+,1.15,1.15
+alignment,6,THVC,+,-0.03,-0.03
+alignment,6,DEMO,+,0.7,0.7
+economics,1,[PRIV],+,-0.1,-0.1
+economics,1,[THATD],+,-0.28,-0.28
+economics,1,[CONT],+,-0.54,-0.54
+economics,1,VPRT,+,-0.47,-0.47
+economics,1,SPP2,+,-0.58,-0.58
+economics,1,[PROD],+,-0.25,-0.25
+economics,1,XX0,+,-0.9,-0.9
+economics,1,DEMP,+,-0.07,-0.07
+economics,1,EMPH,+,1.09,1.09
+economics,1,FPP1,+,-0.33,-0.33
+economics,1,PIT,+,-0.57,-0.57
+economics,1,[BEMA],+,-1.75,-1.75
+economics,1,CAUS,+,-0.26,-0.26
+economics,1,DPAR,+,-0.48,-0.48
+economics,1,INPR,+,-0.65,-0.65
+economics,1,AMP,+,-0.64,-0.64
+economics,1,POMD,+,0.15,0.15
+economics,1,ANDC,+,1.16,1.16
+economics,1,[STPR],+,-0.38,-0.38
+economics,1,NN,-,2.98,-2.98
+economics,1,AWL,-,1.49,-1.49
+economics,1,PIN,-,0.16,-0.16
+economics,1,TTR,-,0.18,-0.18
+economics,1,JJ,-,1.05,-1.05
+economics,2,VBD,+,-0.84,-0.84
+economics,2,TPP3,+,-0.89,-0.89
+economics,2,[PEAS],+,-1.18,-1.18
+economics,2,[PUBV],+,-0.41,-0.41
+economics,2,SYNE,+,-0.57,-0.57
+economics,2,[PRESP],+,0.88,0.88
+economics,3,[WHOBJ],+,-0.76,-0.76
+economics,3,[WHSUB],+,-0.41,-0.41
+economics,3,PHC,+,1.69,1.69
+economics,3,NOMZ,+,1.16,1.16
+economics,3,TIME,-,-0.66,0.66
+economics,3,PLACE,-,0.61,-0.61
+economics,3,RB,-,-1.93,1.93
+economics,4,TO,+,-0.28,-0.28
+economics,4,PRMD,+,-0.19,-0.19
+economics,4,[SUAV],+,0.55,0.55
+economics,4,COND,+,-0.41,-0.41
+economics,4,NEMD,+,-0.81,-0.81
+economics,4,[SPAU],+,-0.92,-0.92
+economics,5,CONJ,+,1.39,1.39
+economics,5,[PASS],+,-0.47,-0.47
+economics,5,[WZPAST],+,0.2,0.2
+economics,5,OSUB,+,0.83,0.83
+economics,6,THVC,+,-0.01,-0.01
+economics,6,DEMO,+,0.08,0.08
+frontier red team,1,[PRIV],+,-0.18,-0.18
+frontier red team,1,[THATD],+,-0.35,-0.35
+frontier red team,1,[CONT],+,-0.49,-0.49
+frontier red team,1,VPRT,+,-0.69,-0.69
+frontier red team,1,SPP2,+,-0.64,-0.64
+frontier red team,1,[PROD],+,-0.58,-0.58
+frontier red team,1,XX0,+,-0.49,-0.49
+frontier red team,1,DEMP,+,0.27,0.27
+frontier red team,1,EMPH,+,0.01,0.01
+frontier red team,1,FPP1,+,-0.21,-0.21
+frontier red team,1,PIT,+,0.12,0.12
+frontier red team,1,[BEMA],+,-1.6,-1.6
+frontier red team,1,CAUS,+,-0.16,-0.16
+frontier red team,1,DPAR,+,-0.45,-0.45
+frontier red team,1,INPR,+,-0.44,-0.44
+frontier red team,1,AMP,+,-0.6,-0.6
+frontier red team,1,POMD,+,0.86,0.86
+frontier red team,1,ANDC,+,1.03,1.03
+frontier red team,1,[STPR],+,-0.5,-0.5
+frontier red team,1,NN,-,1.95,-1.95
+frontier red team,1,AWL,-,1.51,-1.51
+frontier red team,1,PIN,-,-0.5,0.5
+frontier red team,1,TTR,-,0.71,-0.71
+frontier red team,1,JJ,-,0.98,-0.98
+frontier red team,2,VBD,+,-0.52,-0.52
+frontier red team,2,TPP3,+,-1.01,-1.01
+frontier red team,2,[PEAS],+,-0.87,-0.87
+frontier red team,2,[PUBV],+,-0.47,-0.47
+frontier red team,2,SYNE,+,-0.13,-0.13
+frontier red team,2,[PRESP],+,1.14,1.14
+frontier red team,3,[WHOBJ],+,-0.74,-0.74
+frontier red team,3,[WHSUB],+,-0.74,-0.74
+frontier red team,3,PHC,+,1.24,1.24
+frontier red team,3,NOMZ,+,1.11,1.11
+frontier red team,3,TIME,-,-0.24,0.24
+frontier red team,3,PLACE,-,0.26,-0.26
+frontier red team,3,RB,-,-1.67,1.67
+frontier red team,4,TO,+,0.77,0.77
+frontier red team,4,PRMD,+,-0.16,-0.16
+frontier red team,4,[SUAV],+,0.72,0.72
+frontier red team,4,COND,+,-0.41,-0.41
+frontier red team,4,NEMD,+,-0.69,-0.69
+frontier red team,4,[SPAU],+,-0.55,-0.55
+frontier red team,5,CONJ,+,1.38,1.38
+frontier red team,5,[PASS],+,-0.42,-0.42
+frontier red team,5,[WZPAST],+,-0.11,-0.11
+frontier red team,5,OSUB,+,0.74,0.74
+frontier red team,6,THVC,+,-0.2,-0.2
+frontier red team,6,DEMO,+,0.69,0.69

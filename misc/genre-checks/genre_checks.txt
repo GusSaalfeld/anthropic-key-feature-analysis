@@ -1,0 +1,64 @@
+Per text: median words per paragraph, median words per sentence, paragraphs per 1,000 words, in-text citations per 1,000 words
+(corpus means of the per-text values)
+  Anthropic paragraph  60.3 | sentence 20.1 | paragraphs/1,000 15.5 | citations/1,000  0.18
+  Papers    paragraph  77.9 | sentence 21.8 | paragraphs/1,000 13.1 | citations/1,000  4.64
+  DeepMind  paragraph  46.8 | sentence 22.2 | paragraphs/1,000 19.5 | citations/1,000  0.08
+  SPR       paragraph  61.3 | sentence 24.1 | paragraphs/1,000 17.6 | citations/1,000  0.04
+  MICUSP    (no paragraph breaks in these files) sentence 22.3 | citations/1,000  3.94
+
+Article vs its own paper (20 pairs): d (positive = article higher), pairs where the article is higher
+  words per paragraph          article  61.5 vs paper  77.9 | d -0.61 | article higher in 5/20
+  words per sentence           article  20.7 vs paper  21.8 | d -0.51 | article higher in 6/20
+  citations per 1,000 words    article   0.1 vs paper   4.6 | d -1.24 | article higher in 1/20
+  Anthropic vs SPR     : words per paragraph d -0.04, words per sentence d -1.13
+  Anthropic vs DeepMind: words per paragraph d +1.16, words per sentence d -0.90
+
+Links in the Anthropic articles (110 articles):
+  every hyperlink in the article text (earlier count, includes footnote markers): mean 7.6 per 1,000 words
+        31%  Anthropic's own pages and products
+        23%  other sites (news, government, other labs, video)
+        20%  papers, reports and PDFs
+        19%  same page (footnotes, sections)
+         5%  code and data
+         2%  Wikipedia
+  HYPERLINKED WORDS OR PHRASES (footnote markers and bare URLs excluded): mean 6.3 per 1,000 words, median 4.8, range 0.2-22.2; articles with none 0
+        41%  Anthropic's own pages and products
+        25%  other sites (news, government, other labs, video)
+        25%  papers, reports and PDFs
+         6%  code and data
+         2%  Wikipedia
+  linked phrase length: median 2 words; 1 word 27%, 2-4 words 57%, 5+ words 16%
+  word length inside linked phrases 5.85 letters, against 5.03 in the article text overall
+  generic link text ("here", "the paper", "full report"...): 4%
+  most frequent linked phrases: "claude.ai" 47, "appendix" 39, "here" 35, "working with ai" 8, "here." 8, "claude science" 8, "technical report" 8, "claude code" 7, "prior work" 7, "investigating vault particles with claude" 7, "anthropic interviewer" 7, "full paper" 6, "previous report" 6, "claude mythos preview" 6, "august 31 post" 6
+  random sample of linked phrases (destination):
+      "PrivaCI-Bench" -> papers, reports and PDFs
+      "customers" -> Anthropic's own pages and products
+      "Appendix." -> papers, reports and PDFs
+      "Kepler conjecture" -> Wikipedia
+      "claude.ai" -> Anthropic's own pages and products
+      "cuEquivariance" -> code and data
+      "Claude.ai" -> Anthropic's own pages and products
+      "Claude Science" -> Anthropic's own pages and products
+      "transporting molecules between the nucleus and cytoplasm" -> papers, reports and PDFs
+      "lrand48" -> other sites (news, government, other labs, video)
+      "Progress on provable inference for large language models" -> Anthropic's own pages and products
+      "hotpatches" -> other sites (news, government, other labs, video)
+      "Google’s previous construction" -> papers, reports and PDFs
+      "using Claude as a research assistant" -> Anthropic's own pages and products
+      "Code Review" -> Anthropic's own pages and products
+      "Claude Code’s auto memory" -> Anthropic's own pages and products
+      "CoinGecko API" -> other sites (news, government, other labs, video)
+      "modular bootstrap" -> papers, reports and PDFs
+      "interactive visualizer" -> code and data
+      "Introducing Claude Opus 4.8" -> Anthropic's own pages and products
+      "81,000 open-ended" -> Anthropic's own pages and products
+      "over 29,000 candidate vulnerabilities" -> Anthropic's own pages and products
+      "Societal Impacts" -> Anthropic's own pages and products
+      "commentary" -> papers, reports and PDFs
+      "Lean FRO" -> other sites (news, government, other labs, video)
+      "the Hodgkin-Huxley model" -> other sites (news, government, other labs, video)
+      "Chemical analysis technical report" -> papers, reports and PDFs
+      "simulated cyberattack incidents" -> Anthropic's own pages and products
+      "Project Vend" -> Anthropic's own pages and products
+      "haggled on behalf of colleagues" -> Anthropic's own pages and products

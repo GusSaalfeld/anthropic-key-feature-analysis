@@ -1,0 +1,114 @@
+Biber's (1988) dimensions, scored by MAT. Positive d = higher score in the first-named corpus.
+95% intervals: cluster-robust (CR2; Anthropic's 7 teams as clusters), every other text its own cluster.
+Corpora: Anthropic (110 texts), SPR (2943 texts), MICUSP (153 texts), Papers (20 texts), DeepMind (48 texts), OpenAI (62 texts), Anthropic 2024-25 (55 texts)
+
+Dimension1: Involved vs informational
+  means: Anthropic -9.06 (SD 5.29), SPR -17.04 (SD 5.71), MICUSP -14.07 (SD 5.25), Papers -17.16 (SD 3.97), DeepMind -16.57 (SD 4.77), OpenAI -12.94 (SD 4.70), Anthropic 2024-25 -10.85 (SD 4.99)
+  SPR vs MICUSP                  d = -0.54 [-0.70, -0.38]
+  Anthropic vs SPR               d = +1.45 [+1.07, +1.83]
+  Anthropic vs MICUSP            d = +0.95 [+0.57, +1.33]
+  Anthropic vs Papers            d = +1.73 [+1.20, +2.27]
+  Papers vs MICUSP               d = -0.66 [-1.10, -0.23]
+  Papers vs SPR                  d = -0.02 [-0.40, +0.36]
+  Anthropic vs DeepMind          d = +1.49 [+1.06, +1.93]
+  DeepMind vs SPR                d = +0.09 [-0.18, +0.35]
+  DeepMind vs MICUSP             d = -0.50 [-0.82, -0.18]
+  Anthropic vs OpenAI            d = +0.78 [+0.36, +1.19]
+  OpenAI vs SPR                  d = +0.78 [+0.55, +1.02]
+  OpenAI vs MICUSP               d = +0.23 [-0.07, +0.52]
+  Anthropic vs Anthropic 2024-25 d = +0.35 [-0.28, +0.98]
+  article vs own paper           d = +1.66 [+1.26, +2.29]  (article higher in 20/20 pairs; bootstrap over pairs)
+
+Dimension2: Narrative
+  means: Anthropic -2.05 (SD 1.55), SPR -1.78 (SD 2.08), MICUSP -3.34 (SD 1.67), Papers -2.79 (SD 0.66), DeepMind -1.31 (SD 2.15), OpenAI -2.76 (SD 1.44), Anthropic 2024-25 -3.09 (SD 1.32)
+  SPR vs MICUSP                  d = +0.82 [+0.67, +0.97]
+  Anthropic vs SPR               d = -0.14 [-0.53, +0.24]
+  Anthropic vs MICUSP            d = +0.80 [+0.39, +1.21]
+  Anthropic vs Papers            d = +0.63 [+0.08, +1.18]
+  Papers vs MICUSP               d = +0.43 [+0.10, +0.75]
+  Papers vs SPR                  d = -0.65 [-0.86, -0.45]
+  Anthropic vs DeepMind          d = -0.39 [-0.85, +0.06]
+  DeepMind vs SPR                d = +0.22 [-0.07, +0.52]
+  DeepMind vs MICUSP             d = +1.05 [+0.70, +1.40]
+  Anthropic vs OpenAI            d = +0.47 [+0.02, +0.93]
+  OpenAI vs SPR                  d = -0.54 [-0.75, -0.34]
+  OpenAI vs MICUSP               d = +0.37 [+0.08, +0.66]
+  Anthropic vs Anthropic 2024-25 d = +0.73 [+0.14, +1.32]
+  article vs own paper           d = +0.99 [+0.56, +1.52]  (article higher in 16/20 pairs; bootstrap over pairs)
+
+Dimension3: Explicit reference
+  means: Anthropic +2.59 (SD 1.67), SPR +6.28 (SD 3.53), MICUSP +6.58 (SD 2.80), Papers +4.30 (SD 1.35), DeepMind +4.95 (SD 3.31), OpenAI +4.40 (SD 2.33), Anthropic 2024-25 +3.95 (SD 2.24)
+  SPR vs MICUSP                  d = -0.09 [-0.24, +0.05]
+  Anthropic vs SPR               d = -1.34 [-1.66, -1.01]
+  Anthropic vs MICUSP            d = -1.73 [-2.12, -1.35]
+  Anthropic vs Papers            d = -1.13 [-1.75, -0.50]
+  Papers vs MICUSP               d = -1.04 [-1.39, -0.68]
+  Papers vs SPR                  d = -0.74 [-0.98, -0.50]
+  Anthropic vs DeepMind          d = -0.90 [-1.36, -0.44]
+  DeepMind vs SPR                d = -0.39 [-0.67, -0.11]
+  DeepMind vs MICUSP             d = -0.53 [-0.88, -0.19]
+  Anthropic vs OpenAI            d = -0.90 [-1.35, -0.44]
+  OpenAI vs SPR                  d = -0.63 [-0.83, -0.43]
+  OpenAI vs MICUSP               d = -0.85 [-1.13, -0.56]
+  Anthropic vs Anthropic 2024-25 d = -0.69 [-1.43, +0.05]
+  article vs own paper           d = -1.26 [-1.81, -0.91]  (article higher in 1/20 pairs; bootstrap over pairs)
+
+Dimension4: Overt persuasion
+  means: Anthropic -0.43 (SD 2.30), SPR -2.46 (SD 2.65), MICUSP +0.37 (SD 3.21), Papers -3.74 (SD 2.07), DeepMind +0.10 (SD 2.92), OpenAI -0.67 (SD 2.31), Anthropic 2024-25 +0.05 (SD 2.75)
+  SPR vs MICUSP                  d = -0.96 [-1.14, -0.78]
+  Anthropic vs SPR               d = +0.82 [+0.45, +1.19]
+  Anthropic vs MICUSP            d = -0.28 [-0.62, +0.06]
+  Anthropic vs Papers            d = +1.51 [+0.96, +2.06]
+  Papers vs MICUSP               d = -1.52 [-1.92, -1.11]
+  Papers vs SPR                  d = -0.54 [-0.95, -0.13]
+  Anthropic vs DeepMind          d = -0.20 [-0.63, +0.23]
+  DeepMind vs SPR                d = +0.92 [+0.61, +1.23]
+  DeepMind vs MICUSP             d = -0.09 [-0.41, +0.24]
+  Anthropic vs OpenAI            d = +0.11 [-0.30, +0.52]
+  OpenAI vs SPR                  d = +0.72 [+0.48, +0.96]
+  OpenAI vs MICUSP               d = -0.37 [-0.65, -0.10]
+  Anthropic vs Anthropic 2024-25 d = -0.19 [-0.93, +0.55]
+  article vs own paper           d = +2.07 [+1.45, +3.01]  (article higher in 19/20 pairs; bootstrap over pairs)
+
+Dimension5: Abstract information
+  means: Anthropic +1.98 (SD 1.92), SPR +2.59 (SD 3.08), MICUSP +4.70 (SD 2.71), Papers +3.63 (SD 2.57), DeepMind +0.22 (SD 2.27), OpenAI +1.38 (SD 2.45), Anthropic 2024-25 +2.68 (SD 2.14)
+  SPR vs MICUSP                  d = -0.73 [-0.88, -0.57]
+  Anthropic vs SPR               d = -0.24 [-0.56, +0.09]
+  Anthropic vs MICUSP            d = -1.16 [-1.52, -0.80]
+  Anthropic vs Papers            d = -0.73 [-1.33, -0.13]
+  Papers vs MICUSP               d = -0.41 [-0.89, +0.08]
+  Papers vs SPR                  d = +0.37 [-0.06, +0.79]
+  Anthropic vs DeepMind          d = +0.84 [+0.39, +1.28]
+  DeepMind vs SPR                d = -0.88 [-1.12, -0.63]
+  DeepMind vs MICUSP             d = -1.79 [-2.11, -1.48]
+  Anthropic vs OpenAI            d = +0.27 [-0.14, +0.69]
+  OpenAI vs SPR                  d = -0.44 [-0.66, -0.21]
+  OpenAI vs MICUSP               d = -1.29 [-1.58, -0.99]
+  Anthropic vs Anthropic 2024-25 d = -0.34 [-0.94, +0.25]
+  article vs own paper           d = -0.58 [-1.07, -0.12]  (article higher in 4/20 pairs; bootstrap over pairs)
+
+Dimension6: On-line elaboration
+  means: Anthropic +0.23 (SD 1.10), SPR +0.24 (SD 1.73), MICUSP +0.23 (SD 1.50), Papers -0.38 (SD 1.24), DeepMind -0.74 (SD 1.25), OpenAI +0.06 (SD 1.17), Anthropic 2024-25 +0.48 (SD 1.59)
+  SPR vs MICUSP                  d = +0.01 [-0.14, +0.16]
+  Anthropic vs SPR               d = -0.01 [-0.34, +0.32]
+  Anthropic vs MICUSP            d = -0.00 [-0.36, +0.36]
+  Anthropic vs Papers            d = +0.51 [-0.07, +1.10]
+  Papers vs MICUSP               d = -0.44 [-0.89, +0.01]
+  Papers vs SPR                  d = -0.41 [-0.80, -0.02]
+  Anthropic vs DeepMind          d = +0.82 [+0.38, +1.27]
+  DeepMind vs SPR                d = -0.65 [-0.89, -0.41]
+  DeepMind vs MICUSP             d = -0.70 [-1.01, -0.39]
+  Anthropic vs OpenAI            d = +0.15 [-0.27, +0.58]
+  OpenAI vs SPR                  d = -0.13 [-0.33, +0.08]
+  OpenAI vs MICUSP               d = -0.13 [-0.41, +0.15]
+  Anthropic vs Anthropic 2024-25 d = -0.18 [-0.78, +0.41]
+  article vs own paper           d = +0.69 [+0.37, +1.13]  (article higher in 18/20 pairs; bootstrap over pairs)
+
+Closest text type (Biber 1989), share of texts:
+  Anthropic         General narrative exposition 67%, Learned exposition 12%, Scientific exposition 12%, Involved persuasion 9%
+  SPR               Learned exposition 65%, General narrative exposition 18%, Scientific exposition 16%, Involved persuasion 1%, Imaginative narrative 0%
+  MICUSP            Scientific exposition 50%, Learned exposition 31%, General narrative exposition 15%, Involved persuasion 3%
+  Papers            Learned exposition 65%, Scientific exposition 25%, General narrative exposition 10%
+  DeepMind          Learned exposition 67%, General narrative exposition 29%, Scientific exposition 4%
+  OpenAI            Learned exposition 44%, General narrative exposition 40%, Scientific exposition 13%, Involved persuasion 3%
+  Anthropic 2024-25 General narrative exposition 38%, Learned exposition 25%, Scientific exposition 25%, Involved persuasion 11%

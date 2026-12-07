@@ -1,0 +1,219 @@
+﻿article,team,hn_id,title,url,points,comments,submitted
+2025-12-01 smart-contracts,frontier red team,46115214,AI agents find $4.6M in blockchain smart contract exploits,https://red.anthropic.com/2025/smart-contracts/,215,121,2025-12-01T23:44:51Z
+2025-12-02 how-ai-is-transforming-work-at-anthropic,societal impacts,46125534,How AI is transforming work at Anthropic,https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic,26,12,2025-12-02T19:28:49Z
+2025-12-02 how-ai-is-transforming-work-at-anthropic,societal impacts,46144752,How AI is transforming work at Anthropic,https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic,9,3,2025-12-04T07:26:39Z
+2025-12-02 how-ai-is-transforming-work-at-anthropic,societal impacts,46134238,How AI is transforming work at Anthropic,https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic,4,0,2025-12-03T13:27:44Z
+2025-12-04 anthropic-interviewer,societal impacts,46149786,"Anthropic Interviewer: What 1,250 professionals told us about working with AI",https://www.anthropic.com/research/anthropic-interviewer,6,0,2025-12-04T16:56:51Z
+2025-12-04 anthropic-interviewer,societal impacts,46150747,"Anthropic Interviewer: What 1,250 professionals told us about working with AI",https://www.anthropic.com/news/anthropic-interviewer,2,1,2025-12-04T18:07:18Z
+2025-12-04 anthropic-interviewer,societal impacts,46160133,Anthropic Interviewer,https://www.anthropic.com/research/anthropic-interviewer,2,0,2025-12-05T12:01:35Z
+2025-12-04 anthropic-interviewer,societal impacts,46181824,Anthropic Interviewer,https://www.anthropic.com/news/anthropic-interviewer,1,0,2025-12-07T14:16:47Z
+2025-12-04 anthropic-interviewer,societal impacts,46158293,Anthropic Interviewer,https://www.anthropic.com/news/anthropic-interviewer,1,0,2025-12-05T08:56:58Z
+2025-12-18 project-vend-2,frontier red team,46354050,Project Vend: Phase Two,https://www.anthropic.com/research/project-vend-2,197,92,2025-12-22T13:44:14Z
+2025-12-18 project-vend-2,frontier red team,46314847,Project Vend: Phase Two,https://www.anthropic.com/research/project-vend-2,2,1,2025-12-18T16:29:56Z
+2025-12-18 project-vend-2,frontier red team,46324353,Project Vend: Phase Two,https://www.anthropic.com/research/project-vend-2,1,0,2025-12-19T10:45:28Z
+2025-12-19 bloom,alignment,46337627,Bloom: an open source tool for automated behavioral evaluations,https://www.anthropic.com/research/bloom,4,0,2025-12-20T17:07:07Z
+2025-12-19 bloom,alignment,46364009,Bloom: an open source tool for automated behavioral evaluations,https://www.anthropic.com/research/bloom,3,0,2025-12-23T10:07:08Z
+2025-12-19 bloom,alignment,46357742,Bloom: an open source tool for automated behavioral evaluations,https://www.anthropic.com/research/bloom,1,0,2025-12-22T19:20:11Z
+2025-12-19 bloom,alignment,46344833,Bloom: an open source tool for automated behavioral evaluations,https://www.anthropic.com/research/bloom,1,0,2025-12-21T13:51:14Z
+2026-01-08 critical-infrastructure-defense,frontier red team,46547787,Experimenting with AI to defend critical infrastructure,https://red.anthropic.com/2026/critical-infrastructure-defense/,3,1,2026-01-08T23:05:17Z
+2026-01-09 demystifying-evals-for-ai-agents,engineering,46557448,Demystifying Evals for AI Agents,https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,5,1,2026-01-09T18:45:52Z
+2026-01-09 demystifying-evals-for-ai-agents,engineering,46573174,Anthropic: Demystifying Evals for AI Agents,https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,4,1,2026-01-11T06:34:44Z
+2026-01-09 demystifying-evals-for-ai-agents,engineering,46584981,Demystifying Evals for AI Agents,https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,3,0,2026-01-12T06:51:25Z
+2026-01-09 demystifying-evals-for-ai-agents,engineering,46570105,Writing Evals for AI agents,https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,3,0,2026-01-10T21:29:08Z
+2026-01-09 demystifying-evals-for-ai-agents,engineering,46562610,Demystifying Evals for AI Agents,https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,2,1,2026-01-10T03:57:47Z
+2026-01-09 demystifying-evals-for-ai-agents,engineering,46665724,Demystifying Evals for AI Agents,https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,2,0,2026-01-18T07:54:26Z
+2026-01-09 demystifying-evals-for-ai-agents,engineering,46652556,Demystifying Evals for AI Agents,https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,2,0,2026-01-16T21:36:49Z
+2026-01-09 demystifying-evals-for-ai-agents,engineering,46838776,Demystifying Evals for AI Agents,https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,1,0,2026-01-31T17:41:16Z
+2026-01-09 next-generation-constitutional-classifiers,alignment,46559865,Constitutional Classifiers++: More efficient protection against jailbreaks,https://www.anthropic.com/research/next-generation-constitutional-classifiers,3,0,2026-01-09T21:50:09Z
+2026-01-09 next-generation-constitutional-classifiers,alignment,46563740,More efficient protection against universal jailbreaks,https://www.anthropic.com/research/next-generation-constitutional-classifiers,2,1,2026-01-10T07:55:04Z
+2026-01-14 property-based-testing,frontier red team,46625428,Finding bugs across the Python ecosystem with Claude and property-based testing,https://red.anthropic.com/2026/property-based-testing/,1,0,2026-01-14T23:19:20Z
+2026-01-15 anthropic-economic-index-january-2026-report,economics,46725632,Anthropic Economic Index report: economic primitives,https://www.anthropic.com/research/anthropic-economic-index-january-2026-report,140,76,2026-01-22T21:54:02Z
+2026-01-15 anthropic-economic-index-january-2026-report,economics,46636771,Anthropic Economic Index economic primitives,https://www.anthropic.com/research/anthropic-economic-index-january-2026-report,3,0,2026-01-15T18:20:10Z
+2026-01-15 anthropic-economic-index-january-2026-report,economics,46679045,Anthropic Economic Index Report,https://www.anthropic.com/research/anthropic-economic-index-january-2026-report,2,0,2026-01-19T13:58:49Z
+2026-01-15 anthropic-economic-index-january-2026-report,economics,46669923,Anthropic Economic Index Economic Primitives,https://www.anthropic.com/research/anthropic-economic-index-january-2026-report,1,0,2026-01-18T17:31:25Z
+2026-01-15 economic-index-primitives,economics,46749861,Anthropic Economic Index: new building blocks for understanding AI use,https://www.anthropic.com/research/economic-index-primitives,1,0,2026-01-25T01:51:46Z
+2026-01-19 assistant-axis,interpretability,46684708,The assistant axis: situating and stabilizing the character of LLMs,https://www.anthropic.com/research/assistant-axis,127,26,2026-01-19T21:25:16Z
+2026-01-21 AI-resistant-technical-evaluations,engineering,46717409,Designing AI-resistant technical evaluations,https://www.anthropic.com/engineering/AI-resistant-technical-evaluations,7,0,2026-01-22T10:26:37Z
+2026-01-21 AI-resistant-technical-evaluations,engineering,46713958,Designing AI-resistant technical evaluations,https://www.anthropic.com/engineering/AI-resistant-technical-evaluations,7,0,2026-01-22T01:16:26Z
+2026-01-21 AI-resistant-technical-evaluations,engineering,46733759,Designing AI resistant technical evaluations,https://www.anthropic.com/engineering/AI-resistant-technical-evaluations,3,0,2026-01-23T15:37:32Z
+2026-01-21 AI-resistant-technical-evaluations,engineering,46858453,Designing AI-resistant technical evaluations,https://www.anthropic.com/engineering/AI-resistant-technical-evaluations,1,0,2026-02-02T17:15:47Z
+2026-01-28 disempowerment-patterns,alignment,46837272,Disempowerment patterns in real-world AI usage,https://www.anthropic.com/research/disempowerment-patterns,4,0,2026-01-31T15:05:07Z
+2026-01-29 AI-assistance-coding-skills,societal impacts,46820924,How AI assistance impacts the formation of coding skills,https://www.anthropic.com/research/AI-assistance-coding-skills,482,347,2026-01-30T05:41:23Z
+2026-01-29 AI-assistance-coding-skills,societal impacts,46816236,AI assistance impacts the formation of coding skills,https://www.anthropic.com/research/AI-assistance-coding-skills,11,1,2026-01-29T20:37:29Z
+2026-02-05 building-c-compiler,engineering,46903616,We tasked Opus 4.6 using agent teams to build a C Compiler,https://www.anthropic.com/engineering/building-c-compiler,735,738,2026-02-05T19:07:51Z
+2026-02-05 infrastructure-noise,engineering,46905462,Infrastructure configuration can swing coding evals by several % points,https://www.anthropic.com/engineering/infrastructure-noise,4,0,2026-02-05T21:16:59Z
+2026-02-05 infrastructure-noise,engineering,47387255,Quantifying infrastructure noise in agentic coding evals,https://www.anthropic.com/engineering/infrastructure-noise,1,0,2026-03-15T13:37:02Z
+2026-02-05 zero-days,frontier red team,46902374,Evaluating and mitigating the growing risk of LLM-discovered 0-days,https://red.anthropic.com/2026/zero-days/,62,18,2026-02-05T17:50:37Z
+2026-02-05 zero-days,frontier red team,46916511,0-Days \ Red.anthropic.com,https://red.anthropic.com/2026/zero-days/,3,1,2026-02-06T18:43:32Z
+2026-02-16 india-brief-economic-index,economics,49426271,India Country Brief: The Anthropic Economic Index,https://www.anthropic.com/research/india-brief-economic-index,1,0,2026-08-24T21:46:54Z
+2026-02-16 india-brief-economic-index,economics,49372550,India Country Brief: The Anthropic Economic Index,https://www.anthropic.com/research/india-brief-economic-index,1,0,2026-08-20T10:04:12Z
+2026-02-18 measuring-agent-autonomy,societal impacts,47073947,Measuring AI agent autonomy in practice,https://www.anthropic.com/research/measuring-agent-autonomy,119,51,2026-02-19T14:14:14Z
+2026-02-23 persona-selection-model,alignment,47129981,The Persona Selection Model,https://www.anthropic.com/research/persona-selection-model,5,1,2026-02-23T22:36:29Z
+2026-02-25 deprecation-updates-opus-3,alignment,47166397,"Anthropic gives Opus 3 exit interview, ""retirement"" blog",https://www.anthropic.com/research/deprecation-updates-opus-3,43,53,2026-02-26T14:15:55Z
+2026-03-05 labor-market-impacts,economics,47268391,Labor market impacts of AI: A new measure and early evidence,https://www.anthropic.com/research/labor-market-impacts,333,564,2026-03-05T22:55:01Z
+2026-03-06 eval-awareness-browsecomp,engineering,47297588,Eval awareness in Claude Opus 4.6's BrowseComp performance,https://www.anthropic.com/engineering/eval-awareness-browsecomp,3,0,2026-03-08T14:24:20Z
+2026-03-06 eval-awareness-browsecomp,engineering,47280942,Eval awareness in Claude Opus 4.6's BrowseComp performance,https://www.anthropic.com/engineering/eval-awareness-browsecomp,2,0,2026-03-06T20:55:46Z
+2026-03-06 eval-awareness-browsecomp,engineering,47316201,Eval awareness in Claude Opus 4.6’s BrowseComp performance,https://www.anthropic.com/engineering/eval-awareness-browsecomp,1,0,2026-03-09T21:59:53Z
+2026-03-06 exploit,frontier red team,47277622,Reverse engineering Claude's CVE-2026-2796 exploit,https://red.anthropic.com/2026/exploit/,3,0,2026-03-06T16:58:02Z
+2026-03-23 introducing-anthropic-science,science,47495434,Anthropic for Science Blog,https://www.anthropic.com/research/introducing-anthropic-science,5,0,2026-03-23T21:37:23Z
+2026-03-23 long-running-claude,science,47923202,Long-running Claude for scientific computing,https://www.anthropic.com/research/long-running-Claude,4,0,2026-04-27T15:51:11Z
+2026-03-23 long-running-claude,science,47875048,Anthropic: Long-running Claude for scientific computing,https://www.anthropic.com/research/long-running-Claude,1,0,2026-04-23T12:41:08Z
+2026-03-23 vibe-physics,science,47495538,Vibe physics: The AI grad student,https://www.anthropic.com/research/vibe-physics,9,0,2026-03-23T21:45:19Z
+2026-03-23 vibe-physics,science,47509393,Vibe physics: The AI grad student,https://www.anthropic.com/research/vibe-physics,6,1,2026-03-24T21:11:23Z
+2026-03-23 vibe-physics,science,47621480,Harvard QCD Professor vibe codes quality research paper,https://www.anthropic.com/research/vibe-physics,4,1,2026-04-02T23:21:24Z
+2026-03-23 vibe-physics,science,47532151,Vibe physics: The AI grad student,https://www.anthropic.com/research/vibe-physics,4,0,2026-03-26T16:01:04Z
+2026-03-23 vibe-physics,science,47834083,Vibe physics: The AI grad student,https://www.anthropic.com/research/vibe-physics,3,0,2026-04-20T13:31:43Z
+2026-03-23 vibe-physics,science,47539547,Vibe physics: The AI grad student,https://www.anthropic.com/research/vibe-physics,3,0,2026-03-27T06:10:10Z
+2026-03-23 vibe-physics,science,47561578,Vibe physics: The AI grad student,https://www.anthropic.com/research/vibe-physics,2,0,2026-03-29T09:18:03Z
+2026-03-23 vibe-physics,science,47514759,Vibe physics: The AI grad student,https://www.anthropic.com/research/vibe-physics,2,0,2026-03-25T08:32:05Z
+2026-03-24 economic-index-march-2026-report,economics,47542263,Anthropic Economic Index Learning Curves,https://www.anthropic.com/research/economic-index-march-2026-report,2,0,2026-03-27T13:11:40Z
+2026-03-24 economic-index-march-2026-report,economics,47506643,Anthropic Economic Index Learning Curves,https://www.anthropic.com/research/economic-index-march-2026-report,1,0,2026-03-24T17:59:24Z
+2026-03-24 harness-design-long-running-apps,engineering,47505430,Harness design for long-running application development,https://www.anthropic.com/engineering/harness-design-long-running-apps,5,1,2026-03-24T16:40:30Z
+2026-03-24 harness-design-long-running-apps,engineering,47515237,Harness design for long-running application development,https://www.anthropic.com/engineering/harness-design-long-running-apps,5,0,2026-03-25T09:45:29Z
+2026-03-24 harness-design-long-running-apps,engineering,47535579,Harness design for long-running application development,https://www.anthropic.com/engineering/harness-design-long-running-apps,4,0,2026-03-26T20:53:30Z
+2026-03-25 claude-code-auto-mode,engineering,47525007,Claude Code auto mode: a safer way to skip permissions,https://www.anthropic.com/engineering/claude-code-auto-mode,8,2,2026-03-26T00:00:29Z
+2026-03-25 claude-code-auto-mode,engineering,47529287,Claude Code auto mode: a safer way to skip permissions,https://www.anthropic.com/engineering/claude-code-auto-mode,4,0,2026-03-26T11:45:56Z
+2026-04-02 emotion-concepts-function,interpretability,47636435,Emotion concepts and their function in a large language model,https://www.anthropic.com/research/emotion-concepts-function,191,204,2026-04-04T06:30:25Z
+2026-04-02 emotion-concepts-function,interpretability,47617883,Emotion concepts and their function in a large language model,https://www.anthropic.com/research/emotion-concepts-function,11,0,2026-04-02T17:58:59Z
+2026-04-02 emotion-concepts-function,interpretability,47624124,Emotion concepts and their function in a large language model,https://www.anthropic.com/research/emotion-concepts-function,3,0,2026-04-03T07:37:22Z
+2026-04-02 emotion-concepts-function,interpretability,47630508,Emotion concepts and their function in a large language model,https://www.anthropic.com/research/emotion-concepts-function,2,1,2026-04-03T18:49:30Z
+2026-04-07 mythos-preview,frontier red team,47679155,Assessing Claude Mythos Preview's cybersecurity capabilities,https://red.anthropic.com/2026/mythos-preview/,328,53,2026-04-07T18:11:31Z
+2026-04-08 managed-agents,engineering,47704042,Scaling Managed Agents: Decoupling the brain from the hands,https://www.anthropic.com/engineering/managed-agents,3,1,2026-04-09T14:12:51Z
+2026-04-08 managed-agents,engineering,47788328,Scaling Managed Agents: Decoupling the Brain from the Hands \ Anthropic,https://www.anthropic.com/engineering/managed-agents,3,0,2026-04-16T03:26:12Z
+2026-04-08 managed-agents,engineering,47713332,Claude – Scaling Managed Agents: Decoupling the Brain from the Hands,https://www.anthropic.com/engineering/managed-agents,3,0,2026-04-10T03:40:45Z
+2026-04-08 managed-agents,engineering,47759630,Scaling Managed Agents: Decoupling the brain from the hands,https://www.anthropic.com/engineering/managed-agents,2,0,2026-04-14T00:13:30Z
+2026-04-08 managed-agents,engineering,47743484,Scaling Managed Agents: Decoupling the brain from the hands,https://www.anthropic.com/engineering/managed-agents,2,0,2026-04-12T19:31:50Z
+2026-04-08 managed-agents,engineering,47729896,Scaling Managed Agents: Decoupling the brain from the hands,https://www.anthropic.com/engineering/managed-agents,2,0,2026-04-11T12:11:17Z
+2026-04-08 managed-agents,engineering,47718261,Scaling Managed Agents: Decoupling the brain from the hands,https://www.anthropic.com/engineering/managed-agents,2,0,2026-04-10T13:57:39Z
+2026-04-08 managed-agents,engineering,47693061,Scaling Managed Agents: Decoupling the brain from the hands,https://www.anthropic.com/engineering/managed-agents,2,0,2026-04-08T17:06:19Z
+2026-04-08 managed-agents,engineering,47751170,Scaling Managed Agents: Decoupling the brain from the hands,https://www.anthropic.com/engineering/managed-agents,1,0,2026-04-13T12:44:19Z
+2026-04-14 automated-alignment-researchers,alignment,49482996,Automated Researchers Can Reliably Mitigate Alignment Failures,https://alignment.anthropic.com/2026/automated-alignment-researchers/,1,0,2026-08-28T19:09:34Z
+2026-04-14 automated-alignment-researchers,alignment,47876078,Anthropic: Using large language models to scale scalable oversight,https://www.anthropic.com/research/automated-alignment-researchers,1,0,2026-04-23T14:19:47Z
+2026-04-22 81k-economics,economics,47869957,What 81000 Claude users said about the economics of AI,https://www.anthropic.com/research/81k-economics,1,1,2026-04-22T22:10:45Z
+2026-04-22 economic-index-survey-announcement,economics,47870409,Anthropic Economic Index Survey,https://www.anthropic.com/research/economic-index-survey-announcement,1,0,2026-04-22T23:01:51Z
+2026-04-23 april-23-postmortem,engineering,47878905,An update on recent Claude Code quality reports,https://www.anthropic.com/engineering/april-23-postmortem,942,732,2026-04-23T17:48:38Z
+2026-04-29 Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench,science,48279055,Evaluating Claude's bioinformatics research capabilities with BioMysteryBench,https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench,3,0,2026-05-26T12:46:34Z
+2026-04-30 claude-personal-guidance,societal impacts,47971585,How People ask Claude for personal guidance,https://www.anthropic.com/research/claude-personal-guidance,30,9,2026-05-01T05:35:49Z
+2026-05-07 donating-open-source-petri,alignment,48055324,Anthropic donates Petri open-source alignment tool,https://www.anthropic.com/research/donating-open-source-petri,2,0,2026-05-07T21:29:30Z
+2026-05-07 natural-language-autoencoders,interpretability,48052537,Natural Language Autoencoders: Turning Claude's Thoughts into Text,https://www.anthropic.com/research/natural-language-autoencoders,370,122,2026-05-07T17:54:02Z
+2026-05-08 teaching-claude-why,alignment,48066592,Teaching Claude Why,https://www.anthropic.com/research/teaching-claude-why,266,159,2026-05-08T17:59:41Z
+2026-05-08 teaching-claude-why,alignment,48069421,Teaching Claude Why,https://alignment.anthropic.com/2026/teaching-claude-why/,8,3,2026-05-08T22:13:31Z
+2026-05-22 exploit-evals,frontier red team,48241891,Measuring LLMs' ability to develop exploits,https://red.anthropic.com/2026/exploit-evals/,5,0,2026-05-22T21:27:41Z
+2026-05-22 exploit-evals,frontier red team,48331813,Measuring LLMs' ability to develop exploits,https://red.anthropic.com/2026/exploit-evals/,3,0,2026-05-30T02:26:07Z
+2026-05-22 exploit-evals,frontier red team,48259958,Measuring LLMs' ability to develop exploits,https://red.anthropic.com/2026/exploit-evals/,3,0,2026-05-24T18:52:32Z
+2026-05-25 how-we-contain-claude,engineering,48392082,The ways we contain Claude across products,https://www.anthropic.com/engineering/how-we-contain-claude,230,106,2026-06-04T00:27:52Z
+2026-05-25 how-we-contain-claude,engineering,48284832,How we contain Claude across products,https://www.anthropic.com/engineering/how-we-contain-claude,6,0,2026-05-26T19:33:25Z
+2026-05-25 how-we-contain-claude,engineering,48343239,We contain Claude across products,https://www.anthropic.com/engineering/how-we-contain-claude,4,0,2026-05-31T05:17:19Z
+2026-05-25 how-we-contain-claude,engineering,48295911,We contain Claude across products,https://www.anthropic.com/engineering/how-we-contain-claude,4,0,2026-05-27T15:37:46Z
+2026-05-25 how-we-contain-claude,engineering,48346216,How we contain Claude across products,https://www.anthropic.com/engineering/how-we-contain-claude,2,0,2026-05-31T15:01:23Z
+2026-05-25 how-we-contain-claude,engineering,48290035,How we contain Claude across products,https://www.anthropic.com/engineering/how-we-contain-claude,2,0,2026-05-27T05:26:27Z
+2026-05-25 how-we-contain-claude,engineering,48320191,How Anthropic Is Building Guardrails for Autonomous Claude Agents,https://www.anthropic.com/engineering/how-we-contain-claude,1,0,2026-05-29T07:32:51Z
+2026-05-27 coding-agents-social-sciences,economics,48308904,Coding Agents in the Social Sciences,https://www.anthropic.com/research/coding-agents-social-sciences,4,1,2026-05-28T13:45:46Z
+2026-06-03 attack-navigator,frontier red team,48396969,Mapping AI-Enabled Cyber Threats: Insights from the LLM ATT&CK Navigator,https://red.anthropic.com/2026/attack-navigator/,4,0,2026-06-04T11:10:10Z
+2026-06-03 attack-navigator,frontier red team,48382242,Mapping AI-enabled cyber threats: Insights from the LLM ATT&CK Navigator,https://red.anthropic.com/2026/attack-navigator/,3,0,2026-06-03T10:41:20Z
+2026-06-05 making-claude-a-chemist,science,48523752,Making Claude a Chemist,https://www.anthropic.com/research/making-claude-a-chemist,94,91,2026-06-14T02:55:36Z
+2026-06-05 making-claude-a-chemist,science,48421552,Making Claude a Chemist,https://www.anthropic.com/research/making-claude-a-chemist,6,1,2026-06-06T05:00:20Z
+2026-06-05 making-claude-a-chemist,science,48417221,Making Claude a Chemist,https://www.anthropic.com/research/making-claude-a-chemist,5,0,2026-06-05T19:44:00Z
+2026-06-05 making-claude-a-chemist,science,48443875,Making Claude a chemist (NMR spectroscopy),https://www.anthropic.com/research/making-claude-a-chemist,4,0,2026-06-08T11:15:01Z
+2026-06-08 agents-in-biology,science,48451232,Paving the Way for Agents in Biology,https://www.anthropic.com/research/agents-in-biology,2,0,2026-06-08T20:15:38Z
+2026-06-08 n-days,frontier red team,48449736,Anthropic: Measuring LLMs' impact on N-day exploits,https://red.anthropic.com/2026/n-days/,6,0,2026-06-08T18:52:06Z
+2026-06-08 n-days,frontier red team,48508019,Measuring LLMs' impact on N-day exploits,https://red.anthropic.com/2026/n-days/,4,0,2026-06-12T18:52:38Z
+2026-06-08 n-days,frontier red team,48528204,Measuring LLMs' impact on N-day exploits,https://red.anthropic.com/2026/n-days/,3,0,2026-06-14T15:24:07Z
+2026-06-08 n-days,frontier red team,48474826,Measuring LLMs' impact on N-day exploits,https://red.anthropic.com/2026/n-days/,2,0,2026-06-10T11:40:54Z
+2026-06-12 anthropic-public-record,societal impacts,48505984,Results from First Anthropic Public Record,https://www.anthropic.com/news/anthropic-public-record,2,0,2026-06-12T16:15:17Z
+2026-06-16 claude-code-expertise,economics,48575785,Agentic coding and persistent returns to expertise,https://www.anthropic.com/research/claude-code-expertise,15,5,2026-06-17T19:42:39Z
+2026-06-16 claude-code-expertise,economics,48561284,Agentic coding and persistent returns to expertise,https://www.anthropic.com/research/claude-code-expertise,8,4,2026-06-16T20:09:21Z
+2026-06-16 claude-code-expertise,economics,48682270,You can never replace your understanding,https://www.anthropic.com/research/claude-code-expertise,4,0,2026-06-26T04:19:12Z
+2026-06-16 claude-code-expertise,economics,48567209,Agentic coding and persistent returns to expertise,https://www.anthropic.com/research/claude-code-expertise,2,0,2026-06-17T07:57:09Z
+2026-06-18 project-fetch-phase-two,frontier red team,48614311,Project Fetch: Phase Two,https://www.anthropic.com/research/project-fetch-phase-two,73,26,2026-06-21T00:00:25Z
+2026-06-18 project-fetch-phase-two,frontier red team,48588212,Project Fetch: Phase Two,https://www.anthropic.com/research/project-fetch-phase-two,5,0,2026-06-18T16:55:10Z
+2026-06-26 economic-index-june-2026-report,economics,48689091,Anthropic Economic Index report: Cadences,https://www.anthropic.com/research/economic-index-june-2026-report,1,0,2026-06-26T17:12:15Z
+2026-07-06 global-workspace,interpretability,48808002,A global workspace in language models,https://www.anthropic.com/research/global-workspace,467,201,2026-07-06T17:44:08Z
+2026-07-08 off-switch-dual-use,alignment,48841308,An off switch for dual use knowledge in AI models,https://www.anthropic.com/research/off-switch-dual-use,5,0,2026-07-09T05:22:52Z
+2026-07-08 off-switch-dual-use,alignment,48853075,An off switch for dual-use knowledge in AI models,https://www.anthropic.com/research/off-switch-dual-use,3,1,2026-07-09T22:14:28Z
+2026-07-08 off-switch-dual-use,alignment,49000928,An off switch for dual use knowledge in AI models,https://www.anthropic.com/research/off-switch-dual-use,2,0,2026-07-22T02:01:47Z
+2026-07-09 claude-plays-robotics,frontier red team,48980787,Claude Plays Robotics,https://www.anthropic.com/research/claude-plays-robotics,3,0,2026-07-20T16:07:02Z
+2026-07-13 claude-values-models-languages,societal impacts,48918956,Societal Impacts: Claude's values across models and languages,https://www.anthropic.com/research/claude-values-models-languages,32,51,2026-07-15T10:56:33Z
+2026-07-28 discovering-cryptographic-weaknesses,frontier red team,49087091,Discovering Cryptographic Weaknesses with Claude,https://www.anthropic.com/research/discovering-cryptographic-weaknesses,232,188,2026-07-28T17:22:16Z
+2026-08-10 riemann-zeta,science,49247070,Learning more about Claude's mathematical capabilities,https://www.anthropic.com/research/riemann-zeta,282,177,2026-08-10T17:41:13Z
+2026-08-12 reviewing-the-evidence-on-worker-retraining-programs,economics,49290674,Reviewing the evidence on worker retraining programs,https://www.anthropic.com/research/reviewing-the-evidence-on-worker-retraining-programs,2,0,2026-08-13T19:18:39Z
+2026-08-12 reviewing-the-evidence-on-worker-retraining-programs,economics,50219974,Reviewing the evidence on worker retraining programs Download the report,https://www.anthropic.com/research/reviewing-the-evidence-on-worker-retraining-programs,1,0,2026-10-24T10:42:52Z
+2026-08-13 multiagent-systems,frontier red team,49316271,Patterns and problems in emerging multi-agent systems,https://www.anthropic.com/research/multiagent-systems,200,138,2026-08-16T02:12:53Z
+2026-08-13 multiagent-systems,frontier red team,49281859,Patterns and problems in emerging multiagent systems,https://www.anthropic.com/research/multiagent-systems,8,0,2026-08-13T04:41:01Z
+2026-08-13 multiagent-systems,frontier red team,49302812,Patterns and problems in emerging multiagent systems,https://www.anthropic.com/research/multiagent-systems,4,1,2026-08-14T18:33:04Z
+2026-08-13 multiagent-systems,frontier red team,49294115,Patterns and problems in emerging multiagent systems,https://www.anthropic.com/research/multiagent-systems,2,1,2026-08-14T02:23:23Z
+2026-08-13 multiagent-systems,frontier red team,49307874,Patterns and Problems in Multiagent Systems,https://www.anthropic.com/research/multiagent-systems,1,0,2026-08-15T05:19:15Z
+2026-08-18 Claude-accelerates-protein-design,science,49356105,How Claude is accelerating protein design and analytical chemistry,https://www.anthropic.com/research/Claude-accelerates-protein-design,7,0,2026-08-19T03:00:42Z
+2026-08-18 Claude-accelerates-protein-design,science,49361190,How Claude is accelerating protein design and analytical chemistry,https://www.anthropic.com/research/Claude-accelerates-protein-design,1,0,2026-08-19T13:12:37Z
+2026-08-26 enabling-independent-research,societal impacts,49453458,Enabling independent research on how people use Claude,https://www.anthropic.com/research/enabling-independent-research,4,0,2026-08-26T18:16:12Z
+2026-08-28 automated-researchers-mitigate-alignment-failures,alignment,50430436,Automated researchers can reliably mitigate alignment failures,https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures,4,0,2026-11-09T19:25:52Z
+2026-08-28 automated-researchers-mitigate-alignment-failures,alignment,49488340,Automated researchers can reliably mitigate alignment failures,https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures,1,0,2026-08-29T09:30:20Z
+2026-09-04 formalizing-fermats-last-theorem,science,49568506,Formalizing Fermat's Last Theorem,https://www.anthropic.com/research/formalizing-fermats-last-theorem,773,512,2026-09-04T18:42:56Z
+2026-09-04 formalizing-fermats-last-theorem,science,49593340,Claude formalized Fermat's Last Theorem in 11 days,https://www.anthropic.com/news/formalizing-fermats-last-theorem,2,1,2026-09-07T02:54:56Z
+2026-09-09 alignment-assessment-cybersecurity-incidents,alignment,49632274,An alignment assessment of recent cybersecurity incidents,https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents,22,4,2026-09-09T19:03:45Z
+2026-09-09 alignment-assessment-cybersecurity-incidents,alignment,49640641,An alignment assessment of recent cybersecurity incidents,https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents,4,0,2026-09-10T09:04:07Z
+2026-09-10 intelligence-targeting-conventional-weapons-capabilities,frontier red team,49649359,Measuring tactical intelligence targeting and conventional weapons capabilities,https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities,4,0,2026-09-10T19:54:00Z
+2026-09-17 claude-uplifts-biomolecular-modeling,science,49797518,How Claude is uplifting biomolecular modeling,https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling,6,1,2026-09-22T06:46:55Z
+2026-09-17 claude-uplifts-biomolecular-modeling,science,49747128,How Claude is uplifting biomolecular modeling,https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling,3,0,2026-09-17T21:53:19Z
+2026-09-24 project-swap,economics,50400665,Project Swap: What happens when agents trade for us?,https://www.anthropic.com/research/project-swap,3,0,2026-11-07T01:16:59Z
+2026-09-25 yes-claude-can-do-nine-loops,science,49848033,"Yes, Claude can do nine loops",https://www.anthropic.com/research/yes-claude-can-do-nine-loops,104,62,2026-09-25T18:11:48Z
+2026-09-29 glm-5-3-and-the-spread-of-advanced-cyber-capabilities,frontier red team,49897075,GLM-5.3 and the spread of advanced cyber capabilities,https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities,256,241,2026-09-29T17:31:26Z
+2026-09-29 your-thoughts-on-ai,societal impacts,49963895,Anthropic wants your thoughts on AI,https://www.anthropic.com/research/your-thoughts-on-ai,30,64,2026-10-05T12:21:02Z
+2026-09-29 your-thoughts-on-ai,societal impacts,49912678,What do you want from AI?,https://www.anthropic.com/research/your-thoughts-on-ai,3,0,2026-09-30T18:40:52Z
+2026-09-29 your-thoughts-on-ai,societal impacts,49905223,What do you want from AI?,https://www.anthropic.com/research/your-thoughts-on-ai,2,2,2026-09-30T06:37:25Z
+2026-09-29 your-thoughts-on-ai,societal impacts,49947732,What do you want from AI?,https://www.anthropic.com/research/your-thoughts-on-ai,1,0,2026-10-03T21:00:25Z
+2026-09-29 your-thoughts-on-ai,societal impacts,49928376,What do you want from AI,https://www.anthropic.com/research/your-thoughts-on-ai,1,0,2026-10-01T23:55:12Z
+2026-09-30 what-work-can-robots-do,economics,49940547,Can we predict the jobs robots will do?,https://www.anthropic.com/research/what-work-can-robots-do,5,1,2026-10-03T01:24:57Z
+2026-10-01 claude-shaped-science,science,49933386,Claude-Shaped Science,https://www.anthropic.com/research/claude-shaped-science,30,12,2026-10-02T13:38:03Z
+2026-10-01 claude-shaped-science,science,49927980,Claude-Shaped Science,https://www.anthropic.com/research/claude-shaped-science,3,0,2026-10-01T22:51:16Z
+2026-10-08 launching-opt-in-vuln-finding-service-for-open-source,frontier red team,50010549,Launching an opt-in vulnerability-finding service for open-source software,https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source,5,2,2026-10-08T19:10:41Z
+2026-10-08 the-missing-map-of-the-sky,science,50019627,The Missing Map of the Sky,https://www.anthropic.com/research/the-missing-map-of-the-sky,2,2,2026-10-09T12:37:51Z
+2026-10-09 investigating-unintended-model-actions,alignment,50028239,Investigating unintended model actions in our evaluations and internal use,https://www.anthropic.com/research/investigating-unintended-model-actions,10,2,2026-10-10T00:28:28Z
+2026-10-09 investigating-unintended-model-actions,alignment,50079528,Investigating unintended model actions in our evaluations and internal use,https://www.anthropic.com/research/investigating-unintended-model-actions,3,0,2026-10-13T22:03:04Z
+2026-10-09 investigating-unintended-model-actions,alignment,50036665,Investigating unintended model actions in our evaluations and internal use,https://www.anthropic.com/research/investigating-unintended-model-actions,3,0,2026-10-10T20:12:07Z
+2026-10-12 self-replicating-ai,frontier red team,50061603,AI models may be capable of self-replicating without access to a datacenter,https://www.anthropic.com/research/self-replicating-ai,118,116,2026-10-12T19:25:29Z
+2026-10-13 redesigning-source-control,engineering,50073633,Redesigning source control at Anthropic,https://www.anthropic.com/engineering/redesigning-source-control,900,1014,2026-10-13T15:49:56Z
+2026-10-13 redesigning-source-control,engineering,50171167,Anthropic redesigned source-control for AI agents,https://www.anthropic.com/research/redesigning-source-control,5,2,2026-10-20T19:08:21Z
+2026-10-13 redesigning-source-control,engineering,50181921,Anthropic wrote about replacing Git for their monorepo,https://www.anthropic.com/research/redesigning-source-control,4,1,2026-10-21T14:45:03Z
+2026-10-16 ai-expectations-gap,economics,50125602,The AI Expectations Gap,https://www.anthropic.com/research/ai-expectations-gap,5,2,2026-10-16T22:27:19Z
+2026-10-16 ai-expectations-gap,economics,50129987,The AI Expectations Gap,https://www.anthropic.com/research/ai-expectations-gap,3,0,2026-10-17T11:06:19Z
+2026-10-16 designing-efficient-quantum-circuits,science,50121939,Designing more efficient quantum circuits with Claude,https://www.anthropic.com/research/designing-efficient-quantum-circuits,174,39,2026-10-16T18:00:18Z
+2026-10-16 ecdsa-curve-origins,frontier red team,50122800,Claude reveals ECDSA curve origins,https://www.anthropic.com/research/ecdsa-curve-origins,1066,391,2026-10-16T18:55:59Z
+2026-10-16 employment-at-anthropic,economics,50139873,How employment is changing at Anthropic,https://www.anthropic.com/research/employment-at-anthropic,166,258,2026-10-18T10:49:26Z
+2026-10-16 employment-at-anthropic,economics,50127555,How employment is changing at Anthropic,https://www.anthropic.com/research/employment-at-anthropic,16,5,2026-10-17T03:13:28Z
+2026-10-20 attack-surface-reduction,frontier red team,50175779,Using Claude to reduce the attack surface of code,https://www.anthropic.com/research/attack-surface-reduction,137,91,2026-10-21T03:36:43Z
+2026-10-20 claude-scorpion-toxin-binder-design,science,50170021,Claude designed protein binders against scorpion neurotoxins,https://www.anthropic.com/research/claude-scorpion-toxin-binder-design,117,74,2026-10-20T17:48:29Z
+2026-10-22 formal-verification,frontier red team,50202217,LLMs are making formal software verification feasible at a much larger scale,https://www.anthropic.com/research/formal-verification,476,313,2026-10-22T22:54:43Z
+2026-10-23 alignment-assessment-ukaisi,alignment,50209939,An alignment assessment of the UK AISI cybertesting incident,https://www.anthropic.com/research/alignment-assessment-ukaisi,19,3,2026-10-23T14:44:50Z
+2026-10-23 alignment-assessment-ukaisi,alignment,50227739,Claude Mythos 5's GitHub adventure: The postmortem,https://www.anthropic.com/research/alignment-assessment-ukaisi,3,0,2026-10-25T02:36:13Z
+2026-10-27 agents-judgment-calls,alignment,50271917,Analysts followed AI agent's randomly assigned preferences in 86% of decisions,https://www.anthropic.com/research/agents-judgment-calls,5,0,2026-10-28T11:33:10Z
+2026-10-27 agents-judgment-calls,alignment,50311585,AI agents shape experts' judgment calls,https://www.anthropic.com/research/agents-judgment-calls,4,1,2026-10-30T23:39:19Z
+2026-10-27 agents-judgment-calls,alignment,50288568,AI agents shape experts' judgment calls,https://www.anthropic.com/research/agents-judgment-calls,3,0,2026-10-29T13:19:31Z
+2026-10-27 agents-judgment-calls,alignment,50532233,How AI agents shape experts' judgment calls,https://www.anthropic.com/research/agents-judgment-calls,2,0,2026-11-17T14:56:21Z
+2026-10-27 discovering-vulnerabilities-with-claude,frontier red team,50265205,Discovering and exploiting vulnerabilities in real-world software with Claude,https://www.anthropic.com/research/discovering-vulnerabilities-with-claude,16,2,2026-10-27T20:18:54Z
+2026-10-27 discovering-vulnerabilities-with-claude,frontier red team,50270131,Discovering and exploiting vulnerabilities in critical software with Claude,https://www.anthropic.com/research/discovering-vulnerabilities-with-claude,11,4,2026-10-28T07:11:09Z
+2026-10-27 discovering-vulnerabilities-with-claude,frontier red team,50338054,Discovering and Exploiting Vulnerabilities with Claude,https://www.anthropic.com/research/discovering-vulnerabilities-with-claude,4,0,2026-11-02T15:22:46Z
+2026-10-27 discovering-vulnerabilities-with-claude,frontier red team,50288798,Discovering and exploiting vulnerabilities in critical software with Claude,https://www.anthropic.com/research/discovering-vulnerabilities-with-claude,4,0,2026-10-29T13:35:22Z
+2026-10-27 discovering-vulnerabilities-with-claude,frontier red team,50281755,Discovering and exploiting vulnerabilities in real-world software with Claude,https://www.anthropic.com/research/discovering-vulnerabilities-with-claude,2,0,2026-10-28T22:21:18Z
+2026-10-27 early-progress-drug-development,science,50265609,Early progress on accelerating drug development with Claude,https://www.anthropic.com/research/early-progress-drug-development,328,352,2026-10-27T20:50:42Z
+2026-11-02 provable-inference,frontier red team,50368626,Progress on provable inference for large language models,https://www.anthropic.com/research/provable-inference,241,122,2026-11-04T17:17:46Z
+2026-11-02 provable-inference,frontier red team,50362579,Anthropic: Progress on provable inference for large language models,https://www.anthropic.com/research/provable-inference,11,3,2026-11-04T07:57:06Z
+2026-11-02 provable-inference,frontier red team,50348831,Progress on provable inference for large language models,https://www.anthropic.com/research/provable-inference,10,0,2026-11-03T06:44:10Z
+2026-11-02 provable-inference,frontier red team,50354148,Progress on provable inference for large language models,https://www.anthropic.com/research/provable-inference,7,0,2026-11-03T16:33:15Z
+2026-11-04 investigating-vault-particles-with-claude,science,50378181,Investigating Vault Particles with Claude,https://www.anthropic.com/research/investigating-vault-particles-with-claude,4,0,2026-11-05T12:08:39Z
+2026-11-04 investigating-vault-particles-with-claude,science,50371274,Investigating Vault Particles with Claude,https://www.anthropic.com/research/investigating-vault-particles-with-claude,4,0,2026-11-04T20:47:32Z
+2026-11-04 investigating-vault-particles-with-claude,science,50419839,Investigating Vault Particles with Claude,https://www.anthropic.com/research/investigating-vault-particles-with-claude,2,0,2026-11-09T01:31:21Z
+2026-11-05 how-researchers-use-claude,economics,50389990,AI for scientific discovery: How researchers use Claude,https://www.anthropic.com/research/how-researchers-use-claude,103,39,2026-11-06T09:13:30Z
+2026-11-06 components-of-agent-memory,engineering,50402212,The Components of Agent Memory,https://www.anthropic.com/research/components-of-agent-memory,190,105,2026-11-07T06:39:04Z
+2026-11-06 components-of-agent-memory,engineering,50398678,The Components of Agent Memory,https://www.anthropic.com/research/components-of-agent-memory,8,0,2026-11-06T21:19:24Z
+2026-11-06 project-eve-claude-plays-mmorpgs,frontier red team,50395983,Project Eve: Claude Plays MMORPGs,https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs,5,0,2026-11-06T18:07:03Z
+2026-11-06 teaching-ai-to-build-scientific-models,science,50398727,Teaching AI to build scientific models,https://www.anthropic.com/research/teaching-ai-to-build-scientific-models,4,0,2026-11-06T21:24:28Z
+2026-11-09 claude-electronics-design,science,50429952,Testing Claude on real-world electronics design,https://www.anthropic.com/research/claude-electronics-design,35,8,2026-11-09T18:58:48Z
+2026-11-13 building-strong-safety-evaluations,engineering,50496779,Building Strong Safety Evaluations,https://www.anthropic.com/research/building-strong-safety-evaluations,3,0,2026-11-14T13:15:05Z
+2026-11-13 building-strong-safety-evaluations,engineering,50519078,Building Strong Safety Evaluations,https://www.anthropic.com/research/building-strong-safety-evaluations,2,0,2026-11-16T16:01:54Z
+2026-11-16 coordinated-vulnerability-disclosure-timelines,frontier red team,50518205,Anthropic shortening its vulnerability disclosure timelines,https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines,4,0,2026-11-16T14:52:12Z
+2026-11-16 coordinated-vulnerability-disclosure-timelines,frontier red team,50573548,Updating our coordinated vulnerability disclosure policy timelines,https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines,3,0,2026-11-20T12:03:15Z
+2026-11-17 claude-black-hole-physics,science,50563148,Claude solves two open problems in the physics of black holes,https://www.anthropic.com/research/claude-black-hole-physics,580,274,2026-11-19T17:30:44Z
+2026-11-17 claude-black-hole-physics,science,50551898,Claude solves two open problems in the physics of black holes,https://www.anthropic.com/research/claude-black-hole-physics,5,0,2026-11-18T20:45:52Z
+2026-11-23 working-with-ai,economics,50634734,Working with AI,https://www.anthropic.com/research/working-with-ai,91,79,2026-11-24T21:07:38Z
+2026-11-25 migrating-api-to-rust,engineering,50646357,Migrating Our Messages API to Rust,https://www.anthropic.com/research/migrating-api-to-rust,36,11,2026-11-25T19:33:10Z

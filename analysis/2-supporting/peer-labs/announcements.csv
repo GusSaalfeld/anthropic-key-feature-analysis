@@ -1,0 +1,221 @@
+﻿corpus,folder,text,announcement,borderline,reason
+Anthropic,alignment,2025-12-19 bloom,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-01-09 next-generation-constitutional-classifiers,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-01-28 disempowerment-patterns,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-02-23 persona-selection-model,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-02-25 deprecation-updates-opus-3,no,yes,"policy update, not a product or programme"
+Anthropic,alignment,2026-04-14 automated-alignment-researchers,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-05-07 donating-open-source-petri,yes,,donation of an open-source tool to another organisation
+Anthropic,alignment,2026-05-08 teaching-claude-why,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-07-08 off-switch-dual-use,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-08-28 automated-researchers-mitigate-alignment-failures,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-09-09 alignment-assessment-cybersecurity-incidents,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-10-09 investigating-unintended-model-actions,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-10-23 alignment-assessment-ukaisi,no,,"research report, essay or analysis"
+Anthropic,alignment,2026-10-27 agents-judgment-calls,no,,"research report, essay or analysis"
+Anthropic,economics,2026-01-15 anthropic-economic-index-january-2026-report,no,,"research report, essay or analysis"
+Anthropic,economics,2026-01-15 economic-index-primitives,no,,"research report, essay or analysis"
+Anthropic,economics,2026-02-16 india-brief-economic-index,no,,"research report, essay or analysis"
+Anthropic,economics,2026-03-05 labor-market-impacts,no,,"research report, essay or analysis"
+Anthropic,economics,2026-03-24 economic-index-march-2026-report,no,,"research report, essay or analysis"
+Anthropic,economics,2026-03-31 how-australia-uses-claude,no,yes,title: findings; opening mentions a new office
+Anthropic,economics,2026-04-22 81k-economics,no,,"research report, essay or analysis"
+Anthropic,economics,2026-04-22 economic-index-survey-announcement,yes,,launches a new monthly survey (programme)
+Anthropic,economics,2026-05-27 coding-agents-social-sciences,no,,"research report, essay or analysis"
+Anthropic,economics,2026-06-16 claude-code-expertise,no,,"research report, essay or analysis"
+Anthropic,economics,2026-06-26 economic-index-june-2026-report,no,,"research report, essay or analysis"
+Anthropic,economics,2026-07-14 how-canada-uses-claude,no,,"research report, essay or analysis"
+Anthropic,economics,2026-08-12 reviewing-the-evidence-on-worker-retraining-programs,no,,"research report, essay or analysis"
+Anthropic,economics,2026-09-24 project-swap,no,,"research report, essay or analysis"
+Anthropic,economics,2026-09-30 what-work-can-robots-do,no,,"research report, essay or analysis"
+Anthropic,economics,2026-10-16 ai-expectations-gap,no,,"research report, essay or analysis"
+Anthropic,economics,2026-10-16 employment-at-anthropic,no,,"research report, essay or analysis"
+Anthropic,economics,2026-10-16 expectations-for-the-future,no,,"research report, essay or analysis"
+Anthropic,economics,2026-11-05 how-researchers-use-claude,no,,"research report, essay or analysis"
+Anthropic,economics,2026-11-23 working-with-ai,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2025-12-01 smart-contracts,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2025-12-18 project-vend-2,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-01-08 critical-infrastructure-defense,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-01-14 property-based-testing,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-01-16 cyber-toolkits-update,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-02-05 zero-days,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-03-06 exploit,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-04-07 mythos-preview,no,yes,assesses a model announced the same day; the text itself is a capability assessment
+Anthropic,frontier red team,2026-04-09 trustworthy-agents,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-05-22 exploit-evals,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-06-03 attack-navigator,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-06-08 n-days,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-06-18 project-fetch-phase-two,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-07-09 claude-plays-robotics,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-07-24 project-pilot,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-07-28 discovering-cryptographic-weaknesses,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-08-13 multiagent-systems,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-09-10 intelligence-targeting-conventional-weapons-capabilities,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-09-29 glm-5-3-and-the-spread-of-advanced-cyber-capabilities,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-10-08 launching-opt-in-vuln-finding-service-for-open-source,yes,,launches a service
+Anthropic,frontier red team,2026-10-12 self-replicating-ai,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-10-16 ecdsa-curve-origins,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-10-20 attack-surface-reduction,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-10-22 formal-verification,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-10-27 discovering-vulnerabilities-with-claude,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-11-02 provable-inference,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-11-06 project-eve-claude-plays-mmorpgs,no,,"research report, essay or analysis"
+Anthropic,frontier red team,2026-11-16 coordinated-vulnerability-disclosure-timelines,no,yes,policy update
+Anthropic,interpretability,2026-01-19 assistant-axis,no,,"research report, essay or analysis"
+Anthropic,interpretability,2026-03-13 diff-tool,no,,"research report, essay or analysis"
+Anthropic,interpretability,2026-04-02 emotion-concepts-function,no,,"research report, essay or analysis"
+Anthropic,interpretability,2026-05-07 natural-language-autoencoders,no,,"research report, essay or analysis"
+Anthropic,interpretability,2026-07-06 global-workspace,no,,"research report, essay or analysis"
+Anthropic,societal impacts,2025-12-02 how-ai-is-transforming-work-at-anthropic,no,,"research report, essay or analysis"
+Anthropic,societal impacts,2025-12-04 anthropic-interviewer,yes,yes,launches a tool (title also promises findings) - borderline
+Anthropic,societal impacts,2026-01-29 AI-assistance-coding-skills,no,,"research report, essay or analysis"
+Anthropic,societal impacts,2026-02-18 measuring-agent-autonomy,no,,"research report, essay or analysis"
+Anthropic,societal impacts,2026-04-30 claude-personal-guidance,no,,"research report, essay or analysis"
+Anthropic,societal impacts,2026-06-12 anthropic-public-record,no,,"research report, essay or analysis"
+Anthropic,societal impacts,2026-07-13 claude-values-models-languages,no,,"research report, essay or analysis"
+Anthropic,societal impacts,2026-08-26 enabling-independent-research,no,yes,reports a completed pilot programme
+Anthropic,societal impacts,2026-09-29 your-thoughts-on-ai,yes,,launches a study and invites participation
+Anthropic,science,2026-03-23 introducing-anthropic-science,yes,,new blog (publication venue)
+Anthropic,science,2026-03-23 long-running-claude,no,,"research report, essay or analysis"
+Anthropic,science,2026-03-23 vibe-physics,no,,"research report, essay or analysis"
+Anthropic,science,2026-04-29 Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench,no,,"research report, essay or analysis"
+Anthropic,science,2026-06-05 making-claude-a-chemist,no,,"research report, essay or analysis"
+Anthropic,science,2026-06-08 agents-in-biology,no,,"research report, essay or analysis"
+Anthropic,science,2026-08-10 riemann-zeta,no,,"research report, essay or analysis"
+Anthropic,science,2026-08-18 Claude-accelerates-protein-design,no,,"research report, essay or analysis"
+Anthropic,science,2026-09-04 formalizing-fermats-last-theorem,no,,"research report, essay or analysis"
+Anthropic,science,2026-09-17 claude-uplifts-biomolecular-modeling,no,,"research report, essay or analysis"
+Anthropic,science,2026-09-25 yes-claude-can-do-nine-loops,no,,"research report, essay or analysis"
+Anthropic,science,2026-10-01 claude-shaped-science,no,,"research report, essay or analysis"
+Anthropic,science,2026-10-08 the-missing-map-of-the-sky,no,,"research report, essay or analysis"
+Anthropic,science,2026-10-16 designing-efficient-quantum-circuits,no,,"research report, essay or analysis"
+Anthropic,science,2026-10-20 claude-scorpion-toxin-binder-design,no,,"research report, essay or analysis"
+Anthropic,science,2026-10-27 early-progress-drug-development,no,,"research report, essay or analysis"
+Anthropic,science,2026-11-04 investigating-vault-particles-with-claude,no,,"research report, essay or analysis"
+Anthropic,science,2026-11-06 teaching-ai-to-build-scientific-models,no,,"research report, essay or analysis"
+Anthropic,science,2026-11-09 claude-electronics-design,no,,"research report, essay or analysis"
+Anthropic,science,2026-11-17 claude-black-hole-physics,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-01-09 demystifying-evals-for-ai-agents,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-01-21 AI-resistant-technical-evaluations,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-02-05 building-c-compiler,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-02-05 infrastructure-noise,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-03-06 eval-awareness-browsecomp,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-03-24 harness-design-long-running-apps,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-03-25 claude-code-auto-mode,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-04-08 managed-agents,no,yes,engineering write-up of a product
+Anthropic,engineering,2026-04-23 april-23-postmortem,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-05-25 how-we-contain-claude,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-10-13 redesigning-source-control,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-11-06 components-of-agent-memory,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-11-13 building-strong-safety-evaluations,no,,"research report, essay or analysis"
+Anthropic,engineering,2026-11-25 migrating-api-to-rust,no,,"research report, essay or analysis"
+OpenAI,openai,2025-12-03 how-confessions-can-keep-language-models-honest,no,,"research report, essay or analysis"
+OpenAI,openai,2025-12-08 the-state-of-enterprise-ai-2025-report,no,,"research report, essay or analysis"
+OpenAI,openai,2025-12-11 gpt-5-2-for-science-and-math,no,yes,"model-linked, but the text reports results"
+OpenAI,openai,2025-12-16 accelerating-biological-research-in-the-wet-lab,no,,"research report, essay or analysis"
+OpenAI,openai,2025-12-16 frontierscience,no,,"research report, essay or analysis"
+OpenAI,openai,2025-12-18 evaluating-chain-of-thought-monitorability,no,,"research report, essay or analysis"
+OpenAI,openai,2026-02-05 gpt-5-lowers-protein-synthesis-cost,no,,"research report, essay or analysis"
+OpenAI,openai,2026-02-13 new-result-theoretical-physics,no,,"research report, essay or analysis"
+OpenAI,openai,2026-02-13 scaling-social-science-research,no,yes,open-source research toolkit (as Bloom)
+OpenAI,openai,2026-02-18 introducing-evmbench,no,,"research report, essay or analysis"
+OpenAI,openai,2026-02-19 advancing-independent-research-ai-alignment,yes,,announces a $7.5M grant (funding)
+OpenAI,openai,2026-02-20 first-proof-submissions,no,,"research report, essay or analysis"
+OpenAI,openai,2026-02-23 why-we-no-longer-evaluate-swe-bench-verified,no,,"research report, essay or analysis"
+OpenAI,openai,2026-03-04 extending-single-minus-amplitudes-to-gravitons,no,,"research report, essay or analysis"
+OpenAI,openai,2026-03-05 reasoning-models-chain-of-thought-controllability,no,,"research report, essay or analysis"
+OpenAI,openai,2026-03-10 instruction-hierarchy-challenge,no,,"research report, essay or analysis"
+OpenAI,openai,2026-03-19 how-we-monitor-internal-coding-agents-misalignment,no,,"research report, essay or analysis"
+OpenAI,openai,2026-03-25 our-approach-to-the-model-spec,no,,"research report, essay or analysis"
+OpenAI,openai,2026-04-22 introducing-openai-privacy-filter,yes,,releases a product model
+OpenAI,openai,2026-04-29 where-the-goblins-came-from,no,,"research report, essay or analysis"
+OpenAI,openai,2026-05-12 what-parameter-golf-taught-us,no,,"research report, essay or analysis"
+OpenAI,openai,2026-05-20 model-disproves-discrete-geometry-conjecture,no,,"research report, essay or analysis"
+OpenAI,openai,2026-05-29 strengthening-societal-resilience-with-rosalind-biodefense,yes,,announces access programmes
+OpenAI,openai,2026-06-04 chatgpt-memory-dreaming,yes,,rolls out a product feature
+OpenAI,openai,2026-06-16 deployment-simulation,no,,"research report, essay or analysis"
+OpenAI,openai,2026-06-17 introducing-life-sci-bench,no,,"research report, essay or analysis"
+OpenAI,openai,2026-06-30 introducing-genebench-pro,no,,"research report, essay or analysis"
+OpenAI,openai,2026-07-08 separating-signal-from-noise-coding-evaluations,no,,"research report, essay or analysis"
+OpenAI,openai,2026-07-15 unlocking-self-improvement-gpt-red,no,,"research report, essay or analysis"
+OpenAI,openai,2026-07-28 scientific-computing-agentic-ai,no,,"research report, essay or analysis"
+OpenAI,openai,2026-07-29 chatgpt-for-academic-researchers,yes,,access programme
+OpenAI,openai,2026-07-29 how-two-settings-tripled-our-arc-agi-3-scores,no,,"research report, essay or analysis"
+OpenAI,openai,2026-08-01 ten-advances-in-mathematics,no,,"research report, essay or analysis"
+OpenAI,openai,2026-08-18 pacing-model-development-cyber-capabilities,no,,"research report, essay or analysis"
+OpenAI,openai,2026-08-26 hugging-face-incident-and-the-road-ahead,no,,"research report, essay or analysis"
+OpenAI,openai,2026-09-06 an-alien-mind,no,,"research report, essay or analysis"
+OpenAI,openai,2026-09-06 research-acceleration-view-inside-openai,no,,"research report, essay or analysis"
+OpenAI,openai,2026-09-08 navier-stokes-solution,no,,"research report, essay or analysis"
+OpenAI,openai,2026-09-16 model-misalignment-reporting-framework,no,yes,policy framework with reports
+OpenAI,openai,2026-09-23 introducing-mentalhealthbench,no,,"research report, essay or analysis"
+OpenAI,openai,2026-10-06 advancing-computer-use-with-ironclad,yes,,partnership programme
+OpenAI,openai,2026-10-06 sharing-ai-progress-in-mathematics,no,yes,title: research progress; opening update mentions funding
+OpenAI,openai,2026-10-15 introducing-the-rosalind-academic-plan,yes,,access programme
+OpenAI,openai,2026-10-19 low-resource-programming-languages,yes,yes,product capability of the latest models - borderline
+OpenAI,openai,2026-10-21 scaling-ai-research-for-complex-biological-data,no,,"research report, essay or analysis"
+OpenAI,openai,2026-10-23 securing-our-frontier-model-training-environment,no,,"research report, essay or analysis"
+OpenAI,openai,2026-10-26 building-scientific-understanding-with-academic-communities,no,,"research report, essay or analysis"
+OpenAI,openai,2026-10-26 chatgpt-expanding-world-of-work,no,yes,data release presented as research
+OpenAI,openai,2026-10-29 how-we-detect-frontier-model-misalignment,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-02 lifeval,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-03 accelerating-engineering-for-the-physical-world,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-04 a-thousand-fewer-paths-to-root,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-06 measuring-how-ai-agents-handle-wet-lab-science,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-15 our-new-blog-for-science,yes,,new blog (publication venue)
+OpenAI,openai,2026-11-15 step-toward-defining-the-standard-model,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-16 science-at-the-frontier,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-18 advancing-chip-design-with-our-models,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-18 research-acceleration-jagged-frontier,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-20 introducing-medchembench,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-22 perplexity-and-intelligence,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-24 gpt-6-models-demonstrate-intrinsic-protein-design-capabilities,no,,"research report, essay or analysis"
+OpenAI,openai,2026-11-24 searching-for-distant-planets-with-astra,no,,"research report, essay or analysis"
+DeepMind,deepmind,2025-12-04 engineering-more-resilient-crops-for-a-warming-climate,no,,"research report, essay or analysis"
+DeepMind,deepmind,2025-12-09 facts-benchmark-suite-systematically-evaluating-the-factuality-of-large-language-models,no,,benchmark released as research
+DeepMind,deepmind,2025-12-10 strengthening-our-partnership-with-the-uk-government-to-support-prosperity-and-security-in-the-ai-era,yes,,partnership programme
+DeepMind,deepmind,2025-12-11 deepening-our-partnership-with-the-uk-ai-security-institute,yes,,partnership programme
+DeepMind,deepmind,2025-12-18 google-deepmind-supports-us-department-of-energy-on-genesis,yes,,partnership in a national programme
+DeepMind,deepmind,2025-12-19 gemma-scope-2-helping-the-ai-safety-community-deepen-understanding-of-complex-language-model-behavior,no,yes,open-source research tool (as Bloom)
+DeepMind,deepmind,2026-01-22 d4rt-teaching-ai-to-see-the-world-in-four-dimensions,no,yes,introduces a research model; not stated as made available
+DeepMind,deepmind,2026-02-11 accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think,no,,"research report, essay or analysis"
+DeepMind,deepmind,2026-02-18 accelerating-discovery-in-india-through-ai-powered-science-and-education,yes,,partnership programme
+DeepMind,deepmind,2026-03-10 10-years-of-alphago,no,,"research report, essay or analysis"
+DeepMind,deepmind,2026-03-26 protecting-people-from-harmful-manipulation,no,,research findings with a measurement toolkit
+DeepMind,deepmind,2026-04-22 partnering-with-industry-leaders-to-accelerate-ai-transformation,yes,,partnership programme
+DeepMind,deepmind,2026-04-23 decoupled-diloco,no,,"research report, essay or analysis"
+DeepMind,deepmind,2026-04-27 announcing-our-partnership-with-the-republic-of-korea,yes,,partnership programme
+DeepMind,deepmind,2026-04-30 ai-co-clinician,no,yes,"announces a research initiative, not a product or access programme"
+DeepMind,deepmind,2026-05-07 alphaevolve-impact,no,,"research report, essay or analysis"
+DeepMind,deepmind,2026-05-12 ai-pointer,no,,research prototype under development
+DeepMind,deepmind,2026-05-19 accelerating-discovery-of-liver-disease-mechanisms,no,,case study of research use (Co-Scientist series)
+DeepMind,deepmind,2026-05-19 co-scientist-a-multi-agent-ai-partner-to-accelerate-research,yes,,launches a product for researchers
+DeepMind,deepmind,2026-05-19 fast-tracking-genetic-leads-to-reverse-cellular-aging,no,,case study of research use (Co-Scientist series)
+DeepMind,deepmind,2026-05-19 finding-the-molecular-switches-behind-new-infectious-diseases,no,,case study of research use (Co-Scientist series)
+DeepMind,deepmind,2026-05-19 how-weathernext-helped-the-national-hurricane-center-better-predict-hurricane-melissas-historic-landfall-in-j,no,,"research report, essay or analysis"
+DeepMind,deepmind,2026-05-19 opening-new-paths-in-aging-research,no,,case study of research use (Co-Scientist series)
+DeepMind,deepmind,2026-05-19 uncovering-repurposed-medicines-to-fight-liver-fibrosis,no,,case study of research use (Co-Scientist series)
+DeepMind,deepmind,2026-05-19 uniting-biological-toolkits-for-a-new-approach-to-als,no,,case study of research use (Co-Scientist series)
+DeepMind,deepmind,2026-05-20 strengthening-singapores-ai-future-a-new-national-partnership,yes,,partnership programme
+DeepMind,deepmind,2026-06-09 measuring-the-impact-of-learning-with-ai-in-sierra-leone-and-beyond,no,,research findings (randomised trial)
+DeepMind,deepmind,2026-06-11 investing-in-multi-agent-ai-safety-research,yes,,funding call
+DeepMind,deepmind,2026-06-16 unlocking-uk-house-building-with-ai-accelerated-planning,yes,,government prototype built in partnership
+DeepMind,deepmind,2026-06-18 securing-the-future-of-ai-agents,no,,"research report, essay or analysis"
+DeepMind,deepmind,2026-07-14 empowering-indias-next-generation-of-innovators-with-atl-saathi,yes,,launches a product pilot
+DeepMind,deepmind,2026-07-16 our-approach-to-bioresilience,no,,"research report, essay or analysis"
+DeepMind,deepmind,2026-08-06 weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones,no,yes,research result; model open-sourced with it
+DeepMind,deepmind,2026-08-21 from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games,yes,yes,title: retrospective; opening announces partnerships with game developers - borderline
+DeepMind,deepmind,2026-08-27 piloting-the-worlds-first-double-blind-ai-evaluations,no,,evaluation method presented as research
+DeepMind,deepmind,2026-09-08 alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome,no,yes,research resource released with a paper
+DeepMind,deepmind,2026-09-23 advancing-private-ai-compute-with-secure-server-side-memory,no,yes,engineering write-up of a product (as managed-agents)
+DeepMind,deepmind,2026-09-30 introducing-synthid-bio,no,,research proof of concept
+DeepMind,deepmind,2026-10-14 on-device-ai-scam-detection-mddi,yes,,collaboration with a government on a product model
+DeepMind,deepmind,2026-10-15 accelerating-antimicrobial-discovery,no,yes,use case of an existing product; nothing new made available
+DeepMind,deepmind,2026-10-22 beyond-tree-cover-mapping-the-worlds-forest-types,no,,research dataset (map) presented as research
+DeepMind,deepmind,2026-10-31 speeding-up-planning-decisions-with-ai,yes,yes,title and lead report results; opening announces a wider rollout - borderline
+DeepMind,deepmind,2026-11-03 agentic-cheminformatics-with-google-antigravity,yes,yes,new product skills shown in a use case - borderline
+DeepMind,deepmind,2026-11-10 introducing-alphaproof-code,no,,"research report, essay or analysis"
+DeepMind,deepmind,2026-11-11 alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease,yes,yes,announces a new model as a tool for scientists - borderline
+DeepMind,deepmind,2026-11-13 opening-the-datasets-behind-our-ai-weather-models,no,yes,data release presented as research
+DeepMind,deepmind,2026-11-23 finding-faster-quantum-algorithms-with-agents-and-formal-verification,no,,"research report, essay or analysis"
+DeepMind,deepmind,2026-11-25 interpreting-mass-spectra-with-google-antigravity,yes,yes,new product skills shown in a use case - borderline

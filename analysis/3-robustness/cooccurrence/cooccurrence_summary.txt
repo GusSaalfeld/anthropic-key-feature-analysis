@@ -1,0 +1,60 @@
+Co-occurrence of the major key features across the 110 Anthropic articles (Spearman rho).
+rho > 0: rise and fall together; rho < 0: one is frequent where the other is rare. Notable: |rho| >= 0.30.
+"within teams" = after removing team differences. "!" = partly technical word senses (read examples first).
+
+Groups found by clustering (average rho >= 0.25 within a group; unnamed - naming them is the analyst's job):
+  Group A (mean rho +0.31): emphatics, seem/appear
+  Group B (mean rho +0.37): phrasal coordination, place adverbials !
+  Group C (mean rho +0.50): word length, attributive adjectives
+  Group D (mean rho +0.48): prepositions, all nouns, proper nouns !
+  Group E (mean rho +0.28): present-participle clauses, passives
+  Group F (mean rho +0.31): first-person pronouns, to-infinitives, demonstrative pronouns, contractions, prediction modals
+  Group G (mean rho +0.81): be as main verb, predicative adjectives
+  Group H (mean rho +0.32): pro-verb do, third-person pronouns, wh-clauses
+  Group I (mean rho +0.32): conditional clauses, stranded prepositions, adverbs, possibility modals, negation
+  Group J (mean rho +0.27): that-clauses after verbs, public verbs !
+  Group K (mean rho +0.37): perfect aspect, pronoun it, past tense
+  Not grouped (no partner at that level): clausal and, place nouns !, pied-piping relatives, time adverbials, split auxiliaries, necessity modals, omitted that, the
+
+Each feature's strongest partners (all texts; within-teams value in brackets):
+  clausal and                  with: -
+  emphatics                    with: seem/appear +0.31 (+0.24)
+  seem/appear                  with: emphatics +0.31 (+0.24)
+  place nouns !                with: place adverbials ! +0.34 (+0.35)
+  phrasal coordination         with: all nouns +0.38 (+0.30); place adverbials ! +0.37 (+0.35)   | against: past tense -0.41 (-0.39); the -0.33 (-0.29); omitted that -0.32 (-0.34)
+  place adverbials !           with: phrasal coordination +0.37 (+0.35); place nouns ! +0.34 (+0.35); all nouns +0.33 (+0.29)   | against: perfect aspect -0.31 (-0.30)
+  word length                  with: all nouns +0.50 (+0.61); attributive adjectives +0.50 (+0.54)   | against: pronoun it -0.45 (-0.56); stranded prepositions -0.40 (-0.40); wh-clauses -0.38 (-0.48)
+  attributive adjectives       with: word length +0.50 (+0.54)   | against: wh-clauses -0.34 (-0.32); conditional clauses -0.32 (-0.34); public verbs ! -0.31 (-0.32)
+  prepositions                 with: all nouns +0.45 (+0.28); proper nouns ! +0.36 (+0.21)   | against: contractions -0.57 (-0.43); negation -0.53 (-0.38); conditional clauses -0.47 (-0.47)
+  all nouns                    with: proper nouns ! +0.61 (+0.56); word length +0.50 (+0.61); prepositions +0.45 (+0.28); phrasal coordination +0.38 (+0.30)   | against: pronoun it -0.61 (-0.46); adverbs -0.60 (-0.53); negation -0.59 (-0.50)
+  proper nouns !               with: all nouns +0.61 (+0.56); prepositions +0.36 (+0.21)   | against: negation -0.49 (-0.40); adverbs -0.45 (-0.41); stranded prepositions -0.36 (-0.33)
+  pied-piping relatives        with: -
+  present-participle clauses   with: -
+  passives                     with: -
+  time adverbials              with: prediction modals +0.34 (+0.31); perfect aspect +0.30 (+0.25)
+  split auxiliaries            with: possibility modals +0.40 (+0.38); prediction modals +0.34 (+0.38)
+  first-person pronouns        with: to-infinitives +0.39 (+0.36); contractions +0.36 (+0.37); prediction modals +0.32 (+0.41); omitted that +0.31 (+0.19)   | against: all nouns -0.36 (-0.33); the -0.35 (-0.34); attributive adjectives -0.31 (-0.26)
+  to-infinitives               with: first-person pronouns +0.39 (+0.36); contractions +0.38 (+0.26); adverbs +0.33 (+0.18); pronoun it +0.32 (+0.08)   | against: all nouns -0.47 (-0.30); prepositions -0.32 (-0.10)
+  demonstrative pronouns       with: prediction modals +0.34 (+0.37); contractions +0.33 (+0.36); negation +0.32 (+0.27); be as main verb +0.30 (+0.32)   | against: all nouns -0.37 (-0.32); prepositions -0.31 (-0.30)
+  contractions                 with: prediction modals +0.45 (+0.58); conditional clauses +0.39 (+0.34); to-infinitives +0.38 (+0.26); possibility modals +0.38 (+0.26)   | against: prepositions -0.57 (-0.43); all nouns -0.45 (-0.33); word length -0.36 (-0.39)
+  prediction modals            with: contractions +0.45 (+0.58); split auxiliaries +0.34 (+0.38); time adverbials +0.34 (+0.31); demonstrative pronouns +0.34 (+0.37)   | against: word length -0.36 (-0.36); all nouns -0.32 (-0.43); attributive adjectives -0.30 (-0.34)
+  necessity modals             with: -
+  omitted that                 with: first-person pronouns +0.31 (+0.19); negation +0.30 (+0.27)   | against: phrasal coordination -0.32 (-0.34)
+  be as main verb              with: predicative adjectives +0.81 (+0.83); negation +0.32 (+0.31); demonstrative pronouns +0.30 (+0.32)   | against: all nouns -0.40 (-0.40)
+  predicative adjectives       with: be as main verb +0.81 (+0.83); negation +0.34 (+0.31); adverbs +0.31 (+0.26)   | against: all nouns -0.44 (-0.40)
+  pro-verb do                  with: third-person pronouns +0.33 (+0.34); adverbs +0.32 (+0.42)
+  third-person pronouns        with: wh-clauses +0.39 (+0.34); pro-verb do +0.33 (+0.34); adverbs +0.33 (+0.34)   | against: proper nouns ! -0.31 (-0.42)
+  wh-clauses                   with: third-person pronouns +0.39 (+0.34); adverbs +0.39 (+0.33); stranded prepositions +0.32 (+0.36); conditional clauses +0.32 (+0.31)   | against: word length -0.38 (-0.48); attributive adjectives -0.34 (-0.32)
+  conditional clauses          with: possibility modals +0.39 (+0.34); contractions +0.39 (+0.34); wh-clauses +0.32 (+0.31)   | against: prepositions -0.47 (-0.47); all nouns -0.41 (-0.36); word length -0.36 (-0.37)
+  stranded prepositions        with: negation +0.40 (+0.40); wh-clauses +0.32 (+0.36)   | against: word length -0.40 (-0.40); proper nouns ! -0.36 (-0.33); all nouns -0.33 (-0.34)
+  adverbs                      with: negation +0.46 (+0.38); pronoun it +0.43 (+0.31); wh-clauses +0.39 (+0.33); third-person pronouns +0.33 (+0.34)   | against: all nouns -0.60 (-0.53); proper nouns ! -0.45 (-0.41); prepositions -0.43 (-0.30)
+  possibility modals           with: negation +0.46 (+0.38); split auxiliaries +0.40 (+0.38); conditional clauses +0.39 (+0.34); contractions +0.38 (+0.26)   | against: prepositions -0.41 (-0.29); all nouns -0.39 (-0.27)
+  negation                     with: possibility modals +0.46 (+0.38); adverbs +0.46 (+0.38); pronoun it +0.42 (+0.29); stranded prepositions +0.40 (+0.40)   | against: all nouns -0.59 (-0.50); prepositions -0.53 (-0.38); proper nouns ! -0.49 (-0.40)
+  that-clauses after verbs     with: -
+  public verbs !               with: -   | against: attributive adjectives -0.31 (-0.32)
+  the                          with: pronoun it +0.35 (+0.26)   | against: first-person pronouns -0.35 (-0.34); phrasal coordination -0.33 (-0.29)
+  perfect aspect               with: past tense +0.43 (+0.41); time adverbials +0.30 (+0.25)   | against: place adverbials ! -0.31 (-0.30); all nouns -0.30 (-0.29)
+  pronoun it                   with: past tense +0.43 (+0.29); adverbs +0.43 (+0.31); negation +0.42 (+0.29); contractions +0.37 (+0.17)   | against: all nouns -0.61 (-0.46); word length -0.45 (-0.56); prepositions -0.40 (-0.19)
+  past tense                   with: pronoun it +0.43 (+0.29); perfect aspect +0.43 (+0.41)   | against: all nouns -0.44 (-0.35); phrasal coordination -0.41 (-0.39)
+
+Team differences: mean |change| when team differences are removed = 0.05; pairs changing by 0.20 or more: 10 of 741.

@@ -1,0 +1,31 @@
+# Claude's codes for the we sheet's rows 51-75 (sheet order): the held-out test set, under we codebook 2.3
+# (2026-12-05), made before the author coded these rows, from the sheet lines only. No rule changes after this.
+# Format: id code.
+# id 296: indirect speech ("..., Zelano noted"): the reporting verb is a visible cue, so Q under the rule as written.
+# id 263: the quotation opens after the pronoun - no cue; coded by who is meant (people at large).
+# id 276: no visible cue in the line - coded by who is meant (the research team).
+206 N
+196 F
+215 N
+266 Q
+282 Q
+217 F
+299 Q
+168 F
+208 F
+177 F
+179 F
+237 F
+261 Q
+224 F
+220 F
+276 F
+279 Q
+247 F
+288 Q
+263 N
+170 F
+200 Q
+165 F
+296 Q
+275 Q
