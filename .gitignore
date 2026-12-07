@@ -16,7 +16,7 @@ __pycache__/
 # archived web pages and PDFs: the pages are not shared, but their manifests (URL, retrieval time, SHA-256) are
 /corpus/anthropic-2025-26/reference-html/*
 !/corpus/anthropic-2025-26/reference-html/manifest.csv
-!/corpus/anthropic-2025-26/reference-html/README.txt
+!/corpus/anthropic-2025-26/reference-html/README.md
 /corpus/anthropic-2024-25/reference-html/*
 !/corpus/anthropic-2024-25/reference-html/manifest.csv
 /corpus/*/html/
@@ -28,9 +28,6 @@ __pycache__/
 
 # texts and tagged texts (MAT's *_MAT.txt, MAT's Stanford output ST_*, MFTE's tagged files); MAT's tables are tracked
 /corpus/**/*.txt
-!/corpus/README.txt
-!/corpus/anthropic-2024-25/README.txt
-!/corpus/anthropic-2025-26/reference-html/README.txt
 **/ST_*/
 /corpus/tagger-output/mfte/**/MFTE_Tagged/
 /corpus/tagger-output/mfte/**/POS_Tagged/

@@ -42,7 +42,7 @@ The texts are not in the repository ([WITHHELD.md](WITHHELD.md)). To rebuild the
 | Anthropic, DeepMind and OpenAI pages | `python scripts/collect/fetch_pages.py <manifest>` downloads them again (one request per second) from `corpus/anthropic-2025-26/reference-html/manifest.csv`, `corpus/anthropic-2024-25/reference-html/manifest.csv` or `corpus/<lab>/raw/manifest.csv`, and compares each page's SHA-256 with the copy analysed. Pages change or disappear, so a "changed" page is not the one analysed. Then run steps 0 and 1 below. |
 | Press releases and student reports | `python scripts/collect/get_corpora.py` downloads both public sources at the versions used (SHA-256 checked; about 360 MB), rebuilds the texts with the study's scripts, and checks all 6,499 against `corpus/corpus_checksums.csv`. |
 
-The main corpus's articles were found on the seven team pages and the sitemap (`corpus/anthropic-2025-26/reference-html/README.txt`) and
+The main corpus's articles were found on the seven team pages and the sitemap (`corpus/anthropic-2025-26/reference-html/README.md`) and
 archived with curl; the manifest records every address.
 
 With the texts in place and MAT and MFTE rerun (steps 2 and 2b), `Rscript -e "targets::tar_make()"` without
@@ -93,13 +93,13 @@ Hand-made inputs: `analysis/data/` (the chapter's Figure 8.1 values, the theme d
 
 | Document | What it covers |
 |---|---|
-| [`corpus/README.txt`](corpus/README.txt) | every corpus, the method, the replication check, corrections |
+| [`corpus/README.md`](corpus/README.md) | every corpus, the method, the replication check, corrections |
 | [`analysis/1-core/methods-and-limitations.md`](analysis/1-core/methods-and-limitations.md) | the methods for the paper, every decision with its date, the limitations, Claude's role |
 | [`analysis/2-supporting/peer-labs/prespecified-checks.md`](analysis/2-supporting/peer-labs/prespecified-checks.md) | checks whose decision rules were written before their results |
 | [`analysis/3-robustness/validation/validation-summary.md`](analysis/3-robustness/validation/validation-summary.md) | each assumption tested, in order, with verdicts and fixes |
 | [`misc/writing/appendix_extraction.md`](misc/writing/appendix_extraction.md) | how every corpus was extracted |
-| [`corpus/anthropic-2025-26/reference-html/README.txt`](corpus/anthropic-2025-26/reference-html/README.txt) | the archived article pages and their manifest |
-| [`corpus/anthropic-2024-25/README.txt`](corpus/anthropic-2024-25/README.txt) | the previous year's articles (27 Nov 2024 – 26 Nov 2025) |
+| [`corpus/anthropic-2025-26/reference-html/README.md`](corpus/anthropic-2025-26/reference-html/README.md) | the archived article pages and their manifest |
+| [`corpus/anthropic-2024-25/README.md`](corpus/anthropic-2024-25/README.md) | the previous year's articles (27 Nov 2024 – 26 Nov 2025) |
 | [`scripts/frozen/README.md`](scripts/frozen/README.md) | checks computed once and no longer rerun |
 | [`misc/literature/`](misc/literature/) | four notes on the literature behind the paper's claims |
 

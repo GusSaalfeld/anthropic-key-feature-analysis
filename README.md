@@ -145,11 +145,11 @@ More detail, including a full rebuild from the texts: [REPRODUCING.md](REPRODUCI
 1. **Corpus selection.** Every article Anthropic's seven research teams published in the study year, found on the
    team pages and the sitemap and archived byte for byte. The two comparison corpora were rebuilt from public
    sources with Batchelor & Smith's selection criteria; the peer labs and paired papers were collected the same way.
-   → [`corpus/`](corpus/) ([its README](corpus/README.txt)); the archived pages' manifest:
+   → [`corpus/`](corpus/) ([its README](corpus/README.md)); the archived pages' manifest:
    [`corpus/anthropic-2025-26/reference-html/`](corpus/anthropic-2025-26/reference-html/)
 2. **Corpus cleaning.** Each page reduced to its prose: no navigation, references, credits, contact details or
    boilerplate, with every removal logged. All corpora are cleaned to one standard.
-   → [`scripts/collect/`](scripts/collect/), [`corpus/README.txt`](corpus/README.txt)
+   → [`scripts/collect/`](scripts/collect/), [`corpus/README.md`](corpus/README.md)
 3. **Tagging.** Every text tagged by two taggers: MAT 1.3.3 (Biber's 1988 features and dimensions) and MFTE 1.6.0.2.
    MFTE uses a different part-of-speech tagger but feature rules revised from MAT's, so it is a partial cross-check,
    not a fully independent one.

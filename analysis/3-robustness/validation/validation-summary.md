@@ -2,7 +2,7 @@
 
 Each assumption the analysis rests on, in the order the analysis depends on it: the test, the result, and
 what changed. The numbers come from `validation.py` (report: `validation_report.txt`, CSVs alongside) and
-from the checks run during the study (documented in `corpus/README.txt`). Effect sizes are Cohen's d
+from the checks run during the study (documented in `corpus/README.md`). Effect sizes are Cohen's d
 (positive = more frequent in the first-named corpus); "key" means |d| > 0.5, as in Batchelor & Smith (2026).
 
 ## 1. The corpus is the population it claims to be

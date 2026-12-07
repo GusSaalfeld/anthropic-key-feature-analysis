@@ -16,7 +16,7 @@ Builds (about 360 MB of downloads into corpus/downloads/, which git ignores; a f
   corpus/press-releases/uncleaned/  the same releases, uncleaned   (scripts/collect/build_spr_variants.py)
   corpus/press-releases/ai-topic/   460 press releases about AI    (scripts/collect/build_spr_variants.py)
 The press releases are selected by the release IDs in corpus/press-releases/eurekalert_sample.csv (drawn at random from the
-30,634 eligible releases, corpus/README.txt); the AI releases by the rule in build_spr_variants.py.
+30,634 eligible releases, corpus/README.md); the AI releases by the rule in build_spr_variants.py.
 
 Usage, from the project root (needs requirements.txt: pandas, pyarrow):
   python scripts/collect/get_corpora.py                    download (if needed), build, check
