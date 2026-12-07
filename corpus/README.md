@@ -210,7 +210,8 @@ enzyme system" (23 Sep 2026).
 
 **Text conversion** ([`to_txt.py`](../scripts/collect/to_txt.py)): header details, bylines, credits, reference
 lists, code and pre blocks, tables and chart labels removed; titles, headings, captions and footnotes kept.
-Quotations are 2.6% of the words (press releases 22%), so the analysed voice is the authors' own.
+Quotations are 2.6% of the words (press releases 22%), so the analysed voice is the authors' own. Step by step,
+from web page to text: [anthropic_corpus_steps.md](anthropic-2025-26/anthropic_corpus_steps.md).
 
 **Extraction cross-check** ([`compare_trafilatura.py`](../scripts/frozen/compare_trafilatura.py),
 [`extraction-check.txt`](../analysis/3-robustness/extraction-check.txt)): about 90% line agreement with Trafilatura
