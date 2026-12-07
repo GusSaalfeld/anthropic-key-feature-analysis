@@ -8,15 +8,15 @@ science reports and two peer AI labs.**
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey)](LICENSE-content.md)
 [![R 4.6.2](https://img.shields.io/badge/R-4.6.2-276DC3)](renv.lock)
 
-This study tags every research article Anthropic published in one year (110 articles, 27 Nov 2025 – 27 Nov 2026)
-for about 80 grammatical and lexical features, and asks which features set them apart. It replicates the key feature
-analysis of Batchelor & Smith (2026), which compared science press releases with student science reports, and adds
-Anthropic's articles as a third register.
+This study tags every research article that Anthropic's seven research teams published in one year (110 articles,
+27 Nov 2025 – 27 Nov 2026) for 76 grammatical and lexical features, and asks which features set them apart. It
+replicates the key feature analysis of Batchelor & Smith (2026), which compared science press releases with student
+science reports, and adds Anthropic's articles as a third register.
 
-![Biber's Dimension 1 and Dimension 4 scores for every text in six corpora, with corpus means](analysis/1-core/figures/fig3_dimensions.png)
+![Biber's Dimension 1 and Dimension 4 scores for every Anthropic article, science press release and student science report, with corpus means](analysis/1-core/figures/fig3_dimensions.png)
 <sub>Every text on two of Biber's (1988) dimensions. On Dimension 1 (involved vs informational), Anthropic's articles
-(mean −9.1) sit well to the involved side of press releases (−17.0), student reports (−14.1), Google DeepMind's
-blog posts (−16.6) and the research papers they report (−17.2).</sub>
+(mean −9.1) sit well to the involved side of both press releases (−17.0) and student reports (−14.1). On Dimension 4
+(overt persuasion) they fall between the two (−0.4, against −2.5 and +0.4).</sub>
 
 > [!NOTE]
 > This is an **exploratory analysis**. The themes below are drafts, and the single-feature results are a screen, not
@@ -37,10 +37,19 @@ blog posts (−16.6) and the research papers they report (−17.2).</sub>
 
 The **core comparison** is Anthropic's articles against science press releases and student science reports
 ([`analysis/1-core/`](analysis/1-core/)). The **supporting comparisons** test the themes, never define them:
-two peer AI labs, Anthropic's previous year, and the research papers behind 20 of the articles
-([`analysis/2-supporting/`](analysis/2-supporting/)).
+two peer AI labs, Anthropic's previous year, the research papers behind 20 of the articles, and press releases
+about AI ([`analysis/2-supporting/`](analysis/2-supporting/)).
 
 ## At a glance
+
+**Main results**
+
+- **Replication.** All 22 of Batchelor & Smith's key features differ in the same direction in the rebuilt corpora
+  (r = 0.95 with the chapter's effect sizes); 14 of the 22 reach the key cut-off (|d| > 0.5).
+- **Against press releases**, 32 of the 76 features are key, 15 of them robust. **Against student reports**, 37 are
+  key, 12 robust.
+- **Overall style.** The articles are far more involved than either register on Biber's Dimension 1 (d = +1.45
+  against press releases, +0.95 against student reports).
 
 **Corpora**
 
@@ -52,25 +61,27 @@ two peer AI labs, Anthropic's previous year, and the research papers behind 20 o
 | Google DeepMind and OpenAI research posts | 48 + 62 | 140,607 | peer AI labs, same year |
 | The papers behind 20 of the articles | 20 | 194,728 | how the articles relate to their own papers |
 | Anthropic research articles, 2024–25 | 55 | 128,044 | is the style stable? |
+| Science press releases about AI (EurekAlert!) | 460 | 289,827 | is it the topic? |
 
 **Draft themes** (features grouped by what they do, from the key features against press releases and student reports)
 
-| # | Theme | Status |
-|---|---|---|
-| 1 | First-hand reporting: *we*, few named sources | Supported; shared with the peer labs |
-| 2 | Conversational involvement: *it*, *do*, pronouns, adverbs | Supported (strongest); distinct from both peer labs |
-| 3 | Less nominal, more clausal wording | Supported |
-| 4 | Varied vocabulary in short words | Supported; word length distinct from both peer labs |
-| 5 | No "scientific style": few passives | Supported; shared with the peer labs |
-| 6 | Stance expressing forecasts, plans and suppositions | Partly supported |
+| # | Theme | Status | Against the peer labs (DeepMind, OpenAI) |
+|---|---|---|---|
+| 1 | First-hand reporting: *we*, few named sources | Supported | shared with both |
+| 2 | Conversational involvement: *it*, *do*, pronouns, adverbs | Supported (strongest) | *it*, *do* and pronouns distinct from both |
+| 3 | Less nominal, more clausal wording | Supported | attributive adjectives, lexical density, phrasal coordination distinct from both |
+| 4 | Varied vocabulary in short words | Supported | word length distinct from both |
+| 5 | No "scientific style": few passives | Supported | shared with both |
+| 6 | Stance expressing forecasts, plans and suppositions | Partly supported | none distinct from both |
 
-The full argument, feature by feature: [draft themes](analysis/1-core/themes.md). The numbers in words are built by
-the pipeline from [`misc/writing/results.qmd`](misc/writing/results.qmd) (to `results.md`, `.html` and `.docx`).
+The full argument, feature by feature, is in the [draft themes](analysis/1-core/themes.md). The results write-up is
+generated by the pipeline from [`misc/writing/results.qmd`](misc/writing/results.qmd), so every number in it comes
+from the current outputs (rendered to `results.md`, `.html` and `.docx`).
 
 ## Download and reproduce
 
 The repository holds every tagger count for every text, so the whole analysis reruns from a clone, with no texts
-needed. It takes about 30 minutes.
+needed. It takes about 20 minutes on a laptop.
 
 **1. Download** the repository: click **Code → Download ZIP** above and unzip it, or
 
@@ -139,17 +150,19 @@ More detail, including a full rebuild from the texts: [REPRODUCING.md](REPRODUCI
 2. **Corpus cleaning.** Each page reduced to its prose: no navigation, references, credits, contact details or
    boilerplate, with every removal logged. All corpora are cleaned to one standard.
    → [`scripts/collect/`](scripts/collect/), [`corpus/README.txt`](corpus/README.txt)
-3. **Tagging.** Every text tagged by two independent taggers: MAT 1.3.3 (Biber's 1988 features and dimensions) and
-   MFTE 1.6.0.2 (a second tagger, so that no result depends on one tool).
+3. **Tagging.** Every text tagged by two taggers: MAT 1.3.3 (Biber's 1988 features and dimensions) and MFTE 1.6.0.2.
+   MFTE uses a different part-of-speech tagger but feature rules revised from MAT's, so it is a partial cross-check,
+   not a fully independent one.
    → MAT's statistics sit beside each corpus (`corpus/<corpus>/MAT_*/Statistics/`), MFTE's in
    [`corpus/tagger-output/mfte/`](corpus/tagger-output/mfte/); how MFTE was run: [`scripts/mfte/`](scripts/mfte/)
 4. **Key feature analysis.** Cohen's d for every feature and comparison, with cluster-robust 95% intervals (articles
    clustered by research team) and Cliff's delta. A feature is *key* when |d| > 0.5, as in the chapter. Key features
    are then grouped by function into themes.
    → [`scripts/analysis/`](scripts/analysis/), [`analysis/`](analysis/)
-5. **Additional checks.** Checks with decision rules written before their results: the peer labs, a topic-matched set
-   of AI press releases, body text only, a second text extractor, leave-one-team-out, split halves, the earlier
-   year, Holm's correction, and hand-coded samples of what the features do.
+5. **Additional checks.** The peer labs, a topic-matched set of AI press releases, body text only, a second text
+   extractor, leave-one-team-out, split halves, the earlier year, Holm's correction, and hand-coded samples of what
+   the features do. Most decision rules were written before the results were seen; the
+   [methods log](analysis/1-core/methods-and-limitations.md) records each decision and whether it came after a result.
    → [prespecified checks](analysis/2-supporting/peer-labs/prespecified-checks.md),
    [`analysis/3-robustness/`](analysis/3-robustness/), [`analysis/4-coding/`](analysis/4-coding/)
 
@@ -167,7 +180,7 @@ Four top-level folders, plus the pipeline and environment files at the root.
 | &nbsp;&nbsp;[`data/`](analysis/data/) | the per-text tables every result is computed from, and the hand-made inputs (theme definitions, the chapter's values) |
 | &nbsp;&nbsp;[`drafts/`](analysis/drafts/) | earlier drafts and superseded outputs, kept for the record |
 | [`corpus/`](corpus/) | the corpora's sources, selection lists, manifests and tagger statistics (the texts are not shared) |
-| [`scripts/`](scripts/) | the code: `analysis/` (R, run by [`_targets.R`](_targets.R)), `collect/`, `coding/`, `mfte/`, `tests/`, `frozen/` |
+| [`scripts/`](scripts/) | the code: `analysis/` (R, run by [`_targets.R`](_targets.R)), `collect/`, `coding/`, `mfte/`, `tests/`, `frozen/`, `tools/` |
 | [`misc/`](misc/) | the results document, literature notes, an exploratory Hacker News check, genre checks |
 
 ## What is not shared
