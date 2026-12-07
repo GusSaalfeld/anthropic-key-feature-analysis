@@ -28,7 +28,8 @@
   lexical-diversity feature.
 
   No feature uses a word list built for this study (`approximation_checks.txt`, section 1). MFTE also re-measures
-  most MAT features independently and adds features MAT lacks (`mfte_report.txt`).
+  most MAT features with a different part-of-speech tagger and partly revised rules (it derives from MAT's
+  implementation of Biber 1988, so it is not fully independent) and adds features MAT lacks (`mfte_report.txt`).
 - **Dimensions.** Biber's dimensions are scored by MAT and recomputed with MFTE's counts
   (`multidimensional-analysis.md`).
 - **Coded samples** check what a feature means where reading showed mixed senses:

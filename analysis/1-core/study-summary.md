@@ -19,7 +19,7 @@ key features describe how the articles are written, not how readers respond.
 - **Supporting corpora** (test the themes, never define them): DeepMind (48 posts) and OpenAI (62 posts) from the
   same year; Anthropic's previous year (55 articles); 20 articles paired with their own research paper; 460
   press releases about AI (a topic check).
-- **Measurement:** two taggers, MAT (Biber 1988 features and dimensions) and MFTE (an independent re-count); 76
+- **Measurement:** two taggers, MAT (Biber 1988 features and dimensions) and MFTE (a second tagger, partly independent of MAT: a different part-of-speech tagger, but feature rules revised from MAT's); 76
   features; nothing counted outside the taggers.
 - **Statistics:** Cohen's d (the chapter's formula), key = |d| > 0.5; Cliff's delta beside it; cluster-robust (CR2)
   95% intervals with the teams as clusters; "robust" = the interval is wholly beyond 0.5. The analysis runs in R as

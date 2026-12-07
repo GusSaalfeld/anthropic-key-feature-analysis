@@ -57,7 +57,8 @@ subheadings, citations and references, figures and tables, and formulae".
   not public.
 - This study uses MAT 1.3.3 for Biber's (1988) 67 features and dimensions, and MFTE 1.6.0.2 for the three Biber
   (2006) semantic classes the chapter uses (communication verbs, place nouns, time adjectives). MFTE also serves as
-  an independent second tagger.
+  a second tagger, partly independent of MAT: it uses a different part-of-speech tagger (Stanza), but its feature
+  rules are a revision of MAT's implementation of Biber (1988), so agreement is a partial check.
 - Known definitional differences:
   - *Be able to.* The chapter's Table 8.5 lists *able* at 0.09 per 1,000 words among the student reports' predicative
     adjectives. MAT counts it as a predicative adjective in every corpus (0.49-0.64 per 1,000 words), so the Biber
