@@ -28,6 +28,7 @@ __pycache__/
 
 # texts and tagged texts (MAT's *_MAT.txt, MAT's Stanford output ST_*, MFTE's tagged files); MAT's tables are tracked
 /corpus/**/*.txt
+!/corpus/anthropic-research-page/*.txt
 **/ST_*/
 /corpus/tagger-output/mfte/**/MFTE_Tagged/
 /corpus/tagger-output/mfte/**/POS_Tagged/
