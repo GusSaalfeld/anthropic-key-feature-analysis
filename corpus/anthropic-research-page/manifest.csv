@@ -1,3 +1,0 @@
-file,url,final_url,retrieved,http_status,bytes,sha256
-"research-2026-12-07.html",https://www.anthropic.com/research,https://www.anthropic.com/research,2026-12-07T22:55:27Z,200,360336,aaf5493fa895fba9844bef7c1497e42d1acaa5890487e4ac5857f45e63f32353
-"research-2026-12-07.txt",(text of the .html; scripts/collect/research_page_text.py),,,,9871,85efcd6515f6440fa4f201ed1a0486ccea4b422a84b0e5adafd3e1f95ea68bb2

@@ -34,9 +34,6 @@ Other folders, all for checks:
 - `extraction-check/`: body-only and Trafilatura re-extractions (check D);
 - `tagger-output/mfte/`: MFTE's output for every corpus.
 
-Not a corpus: [`anthropic-research-page/`](anthropic-research-page/) holds a dated copy of Anthropic's research index
-page (7 Dec 2026), the one archived page that is shared, kept as the record for citations.
-
 MAT's output sits beside each corpus's texts, in `MAT_<folder>/Statistics/`. Only the lists, manifests, logs and
 tagger statistics are in the repository; the texts are not ([WITHHELD.md](../WITHHELD.md);
 [`get_corpora.py`](../scripts/collect/get_corpora.py) rebuilds the press releases and student reports).

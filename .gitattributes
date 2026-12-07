@@ -1,5 +1,2 @@
 # shell scripts run in WSL: always Unix line endings
 *.sh text eol=lf
-
-# dated page copy: keep the exact bytes, so the SHA-256 in its manifest matches on every system
-corpus/anthropic-research-page/research-* -text

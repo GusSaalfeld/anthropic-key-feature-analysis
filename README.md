@@ -188,9 +188,7 @@ Four top-level folders, plus the pipeline and environment files at the root.
 The texts themselves, because they are other people's writing:
 
 - **Anthropic, DeepMind and OpenAI pages** are public; their manifests record every URL and SHA-256, and
-  [`scripts/collect/fetch_pages.py`](scripts/collect/fetch_pages.py) downloads them again. One exception: a dated
-  copy of Anthropic's research index page, kept as the record for citations
-  ([`corpus/anthropic-research-page/`](corpus/anthropic-research-page/)).
+  [`scripts/collect/fetch_pages.py`](scripts/collect/fetch_pages.py) downloads them again.
 - **Press releases**: EurekAlert!'s [terms](https://www.eurekalert.org/terms) forbid redistribution without written
   permission. **Student reports**: MICUSP is free for study, research and teaching, not for republishing.
   [`scripts/collect/get_corpora.py`](scripts/collect/get_corpora.py) rebuilds both exactly.
